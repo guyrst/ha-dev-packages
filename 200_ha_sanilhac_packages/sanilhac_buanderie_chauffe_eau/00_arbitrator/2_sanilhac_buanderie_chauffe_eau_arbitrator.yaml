@@ -1,0 +1,263 @@
+# =====================================================================
+# Rôle du package : Hub d'arbitrage et de synchronisation
+# Ce module centralise les demandes de différents packages complémentaires
+# pour piloter une entité cible unique via un système de priorités.
+# =====================================================================
+
+
+#
+# ces entités sont destinées au test local de l'engine
+#
+input_text:
+  sanilhac_buanderie_chauffe_eau_arbitrator_test_01_arbitrator_request:
+    name: sanilhac_buanderie_chauffe_eau_arbitrator_test_01_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  sanilhac_buanderie_chauffe_eau_arbitrator_test_02_arbitrator_request:
+    name: sanilhac_buanderie_chauffe_eau_arbitrator_test_02_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+
+#
+# entité cible de l'arbitrage
+#
+  sanilhac_buanderie_chauffe_eau_target:
+    name: sanilhac_buanderie_chauffe_eau_target
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    #initial: "switch.sanilhac_buanderie_chauffe_eau"
+
+  sanilhac_buanderie_chauffe_eau_target_friendly_name:
+    name: sanilhac_buanderie_chauffe_eau_target_friendly_name
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+input_boolean:
+    sanilhac_buanderie_chauffe_eau_arbitrator_synchro:
+      name: sanilhac_buanderie_chauffe_eau_arbitrator_synchro
+      
+    sanilhac_buanderie_chauffe_eau_arbitrator_enabled:
+      name: sanilhac_buanderie_chauffe_eau_arbitrator_enabled
+
+
+
+
+template:
+  - sensor: 
+      - name: sanilhac_buanderie_chauffe_eau_arbitrator_request_change
+        unique_id: "sanilhac_buanderie_chauffe_eau_arbitrator_request_change"
+        state: >-
+          {% set sanilhac_buanderie_chauffe_eau = 'input_text.sanilhac_buanderie_chauffe_eau_' %}
+          {% set suffix = '_arbitrator_request' %}
+          {% set ns = namespace(states=[]) %}
+
+          {% for entity in states.input_text %}
+            {% if entity.entity_id.startswith(sanilhac_buanderie_chauffe_eau)
+                  and entity.entity_id.endswith(suffix) %}
+              {% set ns.states = ns.states + [
+                entity.state
+              ] %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.states | sort | join('|')}}
+
+      - name: sanilhac_buanderie_chauffe_eau_target_state
+        unique_id: sanilhac_buanderie_chauffe_eau_target_state
+        state: >
+          {{ states(states('input_text.sanilhac_buanderie_chauffe_eau_target'))}}
+
+
+
+
+automation:
+  - alias: sanilhac_buanderie_chauffe_eau_arbitrator_engine
+    id: sanilhac_buanderie_chauffe_eau_arbitrator_engine
+    description: "Arbitrage des priorités et synchronisation du switch physique"
+    mode: restart
+
+    triggers:
+      - trigger: state
+        entity_id:
+          - sensor.sanilhac_buanderie_chauffe_eau_arbitrator_request_change
+          
+      - trigger: template
+        value_template: >
+           {{ states(states('input_text.sanilhac_buanderie_chauffe_eau_target')) }}
+
+      - trigger: time_pattern
+        minutes: "/1"
+        id: "time_pattern"
+
+    conditions: 
+      - condition: template
+        value_template: >-
+          {% if trigger.id == 'time_pattern' %}
+            {{ is_state('input_boolean.sanilhac_buanderie_chauffe_eau_arbitrator_synchro', 'on') }}
+          {% else %}
+            true
+          {% endif %}
+
+      - condition: state
+        entity_id: input_boolean.sanilhac_buanderie_chauffe_eau_arbitrator_enabled
+        state: "on"
+
+    actions:
+      - variables:
+
+          current_target_state: >
+            {{ states(states('input_text.sanilhac_buanderie_chauffe_eau_target')) }}
+
+          request_list: >-
+            {% set sanilhac_buanderie_chauffe_eau = 'input_text.sanilhac_buanderie_chauffe_eau_' %}
+            {% set suffix = '_arbitrator_request' %}
+            {% set ns = namespace(items=[]) %}
+
+            {% for entity in states.input_text %}
+              {% if entity.entity_id.startswith(sanilhac_buanderie_chauffe_eau)
+                    and entity.entity_id.endswith(suffix) %}
+                {% set ns.items = ns.items + [
+                  entity.entity_id ~ ':' ~ entity.state
+                ] %}
+              {% endif %}
+            {% endfor %}
+
+            {{ ns.items | sort }}
+
+          active_requests: >-
+            {% set ns = namespace(entities={}) %}
+
+            {% for entity in states.input_text
+              | selectattr(
+                  'entity_id',
+                  'match',
+                  '^input_text\.sanilhac_buanderie_chauffe_eau.*_arbitrator_request$'
+                )
+            %}
+              {% set ns.entities = dict(
+                ns.entities,
+                **{entity.entity_id: entity.state}
+              ) %}
+            {% endfor %}
+
+            {{ ns.entities }}
+
+          decoded_requests: >-
+            {% set ns = namespace(items=[]) %}
+
+            {% for entity_id, value in active_requests.items() %}
+              {% set parts = value.split('_', 1) %}
+
+              {% if parts | length == 2 %}
+                {% set ns.items = ns.items + [{
+                  'entity_id': entity_id,
+                  'priority': parts[0] | int(-1),
+                  'command': parts[1]
+                }] %}
+              {% endif %}
+            {% endfor %}
+
+            {{ ns.items }}
+
+          max_priority: >-
+            {% set active = decoded_requests
+              | selectattr('priority', 'gt', 0)
+              | list %}
+
+            {% if active | length > 0 %}
+              {{ active | map(attribute='priority') | max }}
+            {% else %}
+              0
+            {% endif %}
+
+          winning_requests: >-
+            {{ decoded_requests
+              | selectattr('priority', 'equalto', max_priority | int)
+              | list }}
+
+          winning_commands: >-
+            {{ winning_requests
+              | map(attribute='command')
+              | unique
+              | list }}
+
+          arbitration_command: >-
+            {{ winning_commands[0] if winning_commands | length == 1
+              else 'conflict' }}
+
+          target_entity: >-
+            {{ states(
+              'input_text.sanilhac_buanderie_chauffe_eau_target'
+            ) | trim }}
+
+      - action: scene.create
+        data:
+          scene_id: sanilhac_buanderie_chauffe_eau_arbitrator_dynamic
+          entities: >-
+            {{
+              {
+                target_entity: {
+                  'state': arbitration_command
+                }
+              }
+            }}
+
+      - action: scene.turn_on
+        target:
+          entity_id: scene.sanilhac_buanderie_chauffe_eau_arbitrator_dynamic
+
+  # - alias: sanilhac_buanderie_chauffe_eau_arbitrator_startup_engine
+  #   id: sanilhac_buanderie_chauffe_eau_arbitrator_startup_engine
+  #   description: initailisation de certaines variables unknown
+  #   triggers:
+  #     - trigger: homeassistant
+  #       event: start
+  #   conditions:
+  #     []
+  #   actions:
+  #     - if:
+  #         - condition: template
+  #           value_template: >
+  #             {{ is_state('input_text.sanilhac_buanderie_chauffe_eau_target', 'unknown') or states('input_text.sanilhac_buanderie_chauffe_eau_target') != state_attr('sensor.sanilhac_buanderie_chauffe_eau_arbitrator_package', 'request_target') }}
+  #       then:
+  #         - action: input_text.set_value
+  #           target:
+  #             entity_id: input_text.sanilhac_buanderie_chauffe_eau_target
+  #           data:
+  #             value: >
+  #               {{ state_attr('sensor.sanilhac_buanderie_chauffe_eau_arbitrator_package', 'request_target') }}
+
+
+
+
+
+
+scene:
+  - name: "sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_enabled"
+    id: "sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_enabled"
+    entities:
+      automation.sanilhac_buanderie_chauffe_eau_arbitrator_engine: "on"
+
+  - name: "sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_disabled"
+    id: "sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_disabled"
+    entities:
+      automation.sanilhac_buanderie_chauffe_eau_arbitrator_engine: "off"
+
+  - name: "sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_parameters"
+    id: "sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_parameters"
+    entities:
+      input_text.ha_wide_displayer_01: "sanilhac_buanderie_chauffe_eau"
+      input_text.ha_wide_displayer_02: "switch.sanilhac_buanderie_chauffe_eau"
+
+
+
+
+
+

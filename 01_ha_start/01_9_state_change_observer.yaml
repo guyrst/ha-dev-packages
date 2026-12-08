@@ -1,0 +1,32 @@
+# automation:
+#   - alias: "ha_wide_state_changes_observer"
+#     id: "ha_wide_state_changes_observer"
+#     mode: queued
+#     max: 100
+#     triggers:
+
+#       # - trigger: event
+#       #   event_type: state_changed
+#     # conditions:
+#     #   - condition: template
+#     #     value_template: >
+#     #       {% set object_id = trigger.event.data.entity_id.split('.')[1] %}
+#     #       {% set prefixes = state_attr('input_select.ha_wide_home_entities_list_04', 'options') %}
+#     #       {{ object_id is match('^(' ~ prefixes | join('|') ~ ')') }}
+#     actions:
+#       - variables:
+#           entity_id: "{{trigger.event.data.entity_id}}"
+#           from_state: "{{trigger.event.data.old_state.state}}"
+#           to_state: "{{trigger.event.data.new_state.state}}"
+
+# homeassistant:
+#   customize:
+#     automation.ha_wide_state_changes_observer:
+#       friendly_name: "ha wide state observer"
+#       package_order: 10
+#       package_chapter: "01.9 state observer" 
+#       card_ui: "render_navigate"
+
+
+
+      

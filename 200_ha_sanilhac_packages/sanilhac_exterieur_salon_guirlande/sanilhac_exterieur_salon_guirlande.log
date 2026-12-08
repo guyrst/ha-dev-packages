@@ -1,0 +1,20 @@
+=== Début du traitement - Wed Nov 18 10:39:39 CET 2026 ===
+Répertoire de travail : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande
+Remplacement de 'prefix' par 'sanilhac_exterieur_salon_guirlande'
+--------------------------------------------------
+[INFO] Début de l'analyse du contenu des fichiers...
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/2_prefix_arbitrator.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/9_prefix_arbitrator_customize.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/10_time_program/8_sanilhac_exterieur_salon_guirlande_time_program_scenes.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/10_time_program/3_sanilhac_exterieur_salon_guirlande_time_program_sets_selection.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/10_time_program/sanilhac_exterieur_salon_guirlande--time_program.md
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/10_time_program/2_sanilhac_exterieur_salon_guirlande_time_program.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/10_time_program/1_sanilhac_exterieur_salon_guirlande_time_program_package_sensor.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/10_time_program/9_sanilhac_exterieur_salon_guirlande_time_program_customize.yaml
+[INFO] Début du renommage des fichiers et dossiers...
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml -> /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/1_sanilhac_exterieur_salon_guirlandee_arbitrator_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/2_prefix_arbitrator.yaml -> /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/2_sanilhac_exterieur_salon_guirlande_arbitrator.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/9_prefix_arbitrator_customize.yaml -> /root/homeassistant/packages/home/sanilhac_exterieur_salon_guirlande/00_arbitrator/9_sanilhac_exterieur_salon_guirlande_arbitrator_customize.yaml
+--------------------------------------------------
+=== Fin du traitement - Wed Nov 18 10:39:39 CET 2026 ===

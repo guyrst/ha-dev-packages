@@ -1,0 +1,94 @@
+template:
+  - binary_sensor:
+      - name: prefix_time_range_active
+        state: >
+          {% set schedule = states('input_text.prefix_time_program_start_list') %}
+          {% set now_min = now().hour * 60 + now().minute %}
+
+          {% set sunrise = states('input_datetime.ha_wide_sunrise_today')[:5] %}
+          {% set sunset  = states('input_datetime.ha_wide_sunset_today')[:5] %}
+
+          {% macro hhmm_to_min(t) %}
+            {% set p = t.split(':') %}
+            {{ p[0]|int * 60 + p[1]|int }}
+          {% endmacro %}
+
+          {% macro resolve_time(expr) %}
+            {% set expr = expr|trim %}
+
+            {% if expr.startswith('sunrise') %}
+              {% set base = hhmm_to_min(sunrise)|int %}
+
+              {% if '+' in expr %}
+                {% set offset = expr.split('+')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base + p[0]|int * 60 + p[1]|int }}
+
+              {% elif '-' in expr %}
+                {% set offset = expr.split('-')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base - (p[0]|int * 60 + p[1]|int) }}
+
+              {% else %}
+                {{ base }}
+              {% endif %}
+
+            {% elif expr.startswith('sunset') %}
+              {% set base = hhmm_to_min(sunset)|int %}
+
+              {% if '+' in expr %}
+                {% set offset = expr.split('+')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base + p[0]|int * 60 + p[1]|int }}
+
+              {% elif '-' in expr %}
+                {% set offset = expr.split('-')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base - (p[0]|int * 60 + p[1]|int) }}
+
+              {% else %}
+                {{ base }}
+              {% endif %}
+
+            {% else %}
+              {{ hhmm_to_min(expr)|int }}
+            {% endif %}
+          {% endmacro %}
+
+          {% set active = namespace(value=false) %}
+
+          {% for range in schedule.split('],') %}
+
+            {% set r = range
+                |replace('[','')
+                |replace(']','')
+                |trim %}
+
+            {% set parts = r.split(',') %}
+
+            {% if parts|length == 2 %}
+
+              {% set start = resolve_time(parts[0])|int %}
+              {% set stop  = resolve_time(parts[1])|int %}
+
+              {% if start <= stop %}
+
+                {% if now_min >= start and now_min <= stop %}
+                  {% set active.value = true %}
+                {% endif %}
+
+              {% else %}
+
+                {# franchissement minuit #}
+
+                {% if now_min >= start or now_min <= stop %}
+                  {% set active.value = true %}
+                {% endif %}
+
+              {% endif %}
+
+            {% endif %}
+
+          {% endfor %}
+
+          {{ active.value }}

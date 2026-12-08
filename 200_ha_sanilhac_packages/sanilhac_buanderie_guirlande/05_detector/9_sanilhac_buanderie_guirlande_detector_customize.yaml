@@ -1,0 +1,59 @@
+homeassistant:
+  customize:
+    sensor.sanilhac_buanderie_guirlande_detector_package:
+      friendly_name: "0 package infos"
+      package_order: 0
+      package_chapter: "05-détecteur de présence"
+
+    input_boolean.sanilhac_buanderie_guirlande_detector_enabled:
+      friendly_name: "0 module enabled"
+      package_order: 5
+      package_chapter: "05-détecteur de présence"    
+
+
+    input_text.sanilhac_buanderie_guirlande_detector_sensor_entity:
+      friendly_name: "10 detector entity_id"
+      package_order: 10
+      package_chapter: "05-détecteur de présence"
+      required: true
+
+
+    input_text.sanilhac_buanderie_guirlande_detector_sensor_on_state:
+      friendly_name: "20 on state"
+      package_order: 20
+      package_chapter: "05-détecteur de présence"
+      required: true
+
+    input_text.sanilhac_buanderie_guirlande_detector_sensor_off_state:
+      friendly_name: "30 off state"
+      package_order: 30
+      package_chapter: "05-détecteur de présence"
+      required: true
+
+    input_text.sanilhac_buanderie_guirlande_detector_request_on_state:
+      friendly_name: "40 request on state"
+      package_order: 40
+      package_chapter: "05-détecteur de présence"
+      required: true
+
+    input_text.sanilhac_buanderie_guirlande_detector_request_off_state:
+      friendly_name: "50 request off state"
+      package_order: 50
+      package_chapter: "05-détecteur de présence"
+      required: true
+
+    input_text.sanilhac_buanderie_guirlande_detector_request_is_disabled_state:
+      friendly_name: "60 request is disabled"
+      package_order: 60
+      package_chapter: "05-détecteur de présence"
+      required: true
+
+    input_text.sanilhac_buanderie_guirlande_detector_arbitrator_request:
+      friendly_name: "70 request"
+      package_order: 70
+      package_chapter: "05-détecteur de présence"
+
+    automation.sanilhac_buanderie_guirlande_detector_engine:
+      friendly_name: "80 logique de pilotage"
+      package_order: 80
+      package_chapter: "05-détecteur de présence"

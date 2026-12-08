@@ -1,0 +1,41 @@
+{% set prefix = 'sanilhac_buanderie_chauffe_eau' %}
+{% set postfix = 'package' %}
+
+{% set matching = states
+  | selectattr('entity_id', 'search', prefix)
+  | selectattr('entity_id', 'search', postfix ~ '$')
+  | map(attribute='entity_id')
+  | list
+  | sort %}
+
+{% for eid in matching %}
+  {% set object_id = eid.split('.', 1)[1] %}
+  {% set short_name = object_id
+    | replace(prefix, '')
+    | replace(postfix, '')
+    | regex_replace('_+', '_')
+    | trim('_') %}
+- `{{ eid }}` → **{{ short_name }}** ({{ states(eid) }})
+{% endfor %}
+
+
+
+{%- set prefix = 'sanilhac_buanderie_chauffe_eau' -%}
+{%- set postfix = 'package' -%}
+
+{% set matching = states
+  | selectattr('entity_id', 'search', prefix)
+  | selectattr('entity_id', 'search', postfix ~ '$')
+  | map(attribute='entity_id')
+  | list
+  | sort %}
+
+{%- for eid in matching -%}
+  {%- set object_id = eid.split('.', 1)[1] -%}
+  {%- set short_name = object_id
+    | replace(prefix, '')
+    | replace(postfix, '')
+    | regex_replace('_+', '_')
+    | trim('_') %}
+{{ short_name }}
+{%- endfor -%}

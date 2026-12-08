@@ -1,0 +1,17 @@
+template:
+  - sensor:
+      - name: "sanilhac_sdb1_chauffe_eau_arbitrator_package"
+        unique_id: sanilhac_sdb1_chauffe_eau_arbitrator_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "sanilhac_sdb1_chauffe_eau"
+          sub_function_id: "arbitrator"
+
+
+# homeassistant:
+#   customize:
+#     switch.sanilhac_sdb1_chauffe_eau:
+#       friendly_name: equipement arbitré
+#       package_order: 0
+#       package_chapter: "00 arbitrator"    

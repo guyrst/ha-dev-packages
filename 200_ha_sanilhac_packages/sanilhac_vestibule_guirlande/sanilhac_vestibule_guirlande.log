@@ -1,0 +1,26 @@
+=== Début du traitement - Wed Nov 18 08:41:20 CET 2026 ===
+Répertoire de travail : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande
+Remplacement de 'prefix' par 'sanilhac_vestibule_guirlande'
+--------------------------------------------------
+[INFO] Début de l'analyse du contenu des fichiers...
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/2_prefix_arbitrator.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/9_prefix_arbitrator_customize.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/prefix--time_program.md
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/8_prefix_time_program_scenes.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/2_prefix_time_program.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/1_prefix_time_program_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/9_prefix_time_program_customize.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/3_prefix_time_program_sets_selection.yaml
+[INFO] Début du renommage des fichiers et dossiers...
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/1_sanilhac_vestibule_guirlandee_arbitrator_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/2_prefix_arbitrator.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/2_sanilhac_vestibule_guirlande_arbitrator.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/9_prefix_arbitrator_customize.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/00_arbitrator/9_sanilhac_vestibule_guirlande_arbitrator_customize.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/prefix--time_program.md -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/sanilhac_vestibule_guirlande--time_program.md
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/8_prefix_time_program_scenes.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/8_sanilhac_vestibule_guirlande_time_program_scenes.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/2_prefix_time_program.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/2_sanilhac_vestibule_guirlande_time_program.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/1_prefix_time_program_package_sensor.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/1_sanilhac_vestibule_guirlande_time_program_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/9_prefix_time_program_customize.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/9_sanilhac_vestibule_guirlande_time_program_customize.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/3_prefix_time_program_sets_selection.yaml -> /root/homeassistant/packages/home/sanilhac_vestibule_guirlande/10_time_program/3_sanilhac_vestibule_guirlande_time_program_sets_selection.yaml
+--------------------------------------------------
+=== Fin du traitement - Wed Nov 18 08:41:20 CET 2026 ===

@@ -1,0 +1,17 @@
+template:
+  - sensor:
+      - name: "sanilhac_buanderie_guirlande_arbitrator_package"
+        unique_id: sanilhac_buanderie_guirlande_arbitrator_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "sanilhac_buanderie_guirlande"
+          sub_function_id: "arbitrator"
+
+
+# homeassistant:
+#   customize:
+#     switch.sanilhac_buanderie_guirlande:
+#       friendly_name: equipement arbitré
+#       package_order: 0
+#       package_chapter: "00 arbitrator"    

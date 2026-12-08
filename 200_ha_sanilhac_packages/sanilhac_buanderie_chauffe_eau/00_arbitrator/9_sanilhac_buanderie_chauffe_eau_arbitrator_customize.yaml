@@ -1,0 +1,79 @@
+homeassistant:
+  customize:
+    sensor.sanilhac_buanderie_chauffe_eau_arbitrator_package:
+      friendly_name: "#00.005 package"
+      package_order: 5
+      package_chapter: "00 arbitrator"  
+
+    input_boolean.sanilhac_buanderie_chauffe_eau_arbitrator_enabled:
+      friendly_name: "#00.007 enabled/disabled"
+      package_order: 7
+      package_chapter: "00 arbitrator"            
+
+
+    input_text.sanilhac_buanderie_chauffe_eau_target:
+      friendly_name: "#00.010  target id"
+      package_order: 10
+      package_chapter: "00 arbitrator"
+      card_id: "render_green_border" 
+
+    sensor.sanilhac_buanderie_chauffe_eau_target_state:
+      friendly_name: "#00.012  target state"
+      package_order: 12
+      package_chapter: "00 arbitrator"
+  
+
+    input_text.sanilhac_buanderie_chauffe_eau_target_friendly_name: 
+      friendly_name: "#00.015 target friendly_name"
+      package_order: 15
+      package_chapter: "00 arbitrator" 
+
+    input_text.sanilhac_buanderie_chauffe_eau_arbitrator_test_01_arbitrator_request:
+      friendly_name: "#00.020 requête de test N°1"
+      package_order: 20
+      package_chapter: "00 arbitrator"
+
+    input_text.sanilhac_buanderie_chauffe_eau_arbitrator_test_02_arbitrator_request:
+      friendly_name: "#00.030 requête de test N°2"
+      package_order: 30
+      package_chapter: "00 arbitrator"
+
+    input_boolean.sanilhac_buanderie_chauffe_eau_arbitrator_synchro:
+      friendly_name: "#00.040 synchro minute"
+      package_order: 40
+      package_chapter: "00 arbitrator"
+
+
+    automation.sanilhac_buanderie_chauffe_eau_arbitrator_engine:
+      friendly_name: "#00.050 - engine"
+      package_order: 50
+      package_chapter: "00 arbitrator"
+      card_id: "render_navigate"
+
+    # automation.sanilhac_buanderie_chauffe_eau_arbitrator_startup_engine:
+    #   friendly_name: 60) - initialisation contextuelle
+    #   package_order: 60
+    #   package_chapter: "00 arbitrator"
+    #   card_id: "render_navigate"
+
+    scene.sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_enabled:
+      friendly_name: "#00.070 mode enabled"
+      package_order: 70
+      package_chapter: "00 arbitrator"
+
+    scene.sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_disabled:
+      friendly_name: "#00.080 mode disabled"
+      package_order: 80
+      package_chapter: "00 arbitrator"
+
+    scene.sanilhac_buanderie_chauffe_eau_arbitrator_scene_mode_parameters:
+      friendly_name: "#00.090 mode parameters"
+      package_order: 90
+      package_chapter: "00 arbitrator"
+
+
+    sensor.sanilhac_buanderie_chauffe_eau_arbitrator_request_change:
+      friendly_name: "#00.100  request_list"
+      package_order: 100
+      package_chapter: "00 arbitrator"
+

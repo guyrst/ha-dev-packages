@@ -1,0 +1,17 @@
+template:
+  - sensor:
+      - name: "sanilhac_chambre_2_volet_arbitrator_package"
+        unique_id: sanilhac_chambre_2_volet_arbitrator_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "sanilhac_chambre_2_volet"
+          sub_function_id: "arbitrator"
+
+
+# homeassistant:
+#   customize:
+#     switch.sanilhac_chambre_2_volet:
+#       friendly_name: equipement arbitré
+#       package_order: 0
+#       package_chapter: "00 arbitrator"    

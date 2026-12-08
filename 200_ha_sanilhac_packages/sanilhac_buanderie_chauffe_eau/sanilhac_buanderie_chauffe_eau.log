@@ -1,0 +1,26 @@
+=== Début du traitement - Wed Nov 18 10:19:45 CET 2026 ===
+Répertoire de travail : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau
+Remplacement de 'prefix' par 'sanilhac_buanderie_chauffe_eau'
+--------------------------------------------------
+[INFO] Début de l'analyse du contenu des fichiers...
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/2_prefix_arbitrator.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/9_prefix_arbitrator_customize.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/prefix--time_program.md
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/8_prefix_time_program_scenes.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/2_prefix_time_program.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/1_prefix_time_program_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/9_prefix_time_program_customize.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/3_prefix_time_program_sets_selection.yaml
+[INFO] Début du renommage des fichiers et dossiers...
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/1_sanilhac_buanderie_chauffe_eaue_arbitrator_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/2_prefix_arbitrator.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/2_sanilhac_buanderie_chauffe_eau_arbitrator.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/9_prefix_arbitrator_customize.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/00_arbitrator/9_sanilhac_buanderie_chauffe_eau_arbitrator_customize.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/prefix--time_program.md -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/sanilhac_buanderie_chauffe_eau--time_program.md
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/8_prefix_time_program_scenes.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/8_sanilhac_buanderie_chauffe_eau_time_program_scenes.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/2_prefix_time_program.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/2_sanilhac_buanderie_chauffe_eau_time_program.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/1_prefix_time_program_package_sensor.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/1_sanilhac_buanderie_chauffe_eau_time_program_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/9_prefix_time_program_customize.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/9_sanilhac_buanderie_chauffe_eau_time_program_customize.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/3_prefix_time_program_sets_selection.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_chauffe_eau/10_time_program/3_sanilhac_buanderie_chauffe_eau_time_program_sets_selection.yaml
+--------------------------------------------------
+=== Fin du traitement - Wed Nov 18 10:19:45 CET 2026 ===

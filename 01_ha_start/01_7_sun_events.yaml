@@ -1,0 +1,54 @@
+input_datetime:
+  ha_wide_sunrise_today:
+    name: "ha_wide_sunrise_today"
+    has_date: false
+    has_time: true
+
+  ha_wide_sunset_today:
+    name: "ha_wide_sunset_today"
+    has_date: false
+    has_time: true
+
+automation:
+  - alias: ha_wide_sun_events_engine
+    id: "ha_wide_sun_events_engine"
+    mode: single
+    triggers:
+      - trigger: time
+        at: "00:01:00"
+
+    actions:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.ha_wide_sunrise_today
+        data:
+          datetime: >
+            {{ as_datetime(state_attr('sun.sun', 'next_rising'))
+               .astimezone()
+               .strftime('%Y-%m-%d %H:%M:%S') }}
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.ha_wide_sunset_today
+        data:
+          datetime: >
+            {{ as_datetime(state_attr('sun.sun', 'next_setting'))
+               .astimezone()
+               .strftime('%Y-%m-%d %H:%M:%S') }}
+
+homeassistant:
+  customize:
+    input_datetime.ha_wide_sunrise_today:
+      friendly_name: "#01.7.00 sunrise today"
+      package_order: 0
+      package_chapter: "01.7-sun"
+
+    input_datetime.ha_wide_sunset_today:
+      friendly_name: "#01.7.10 sunset today"
+      package_order: 10
+      package_chapter: "01.7-sun"
+
+    automation.ha_wide_sun_events_engine:
+      friendly_name: "#01.7.20 sun engine"
+      package_order: 20
+      package_chapter: "01.7-sun"
+      card_ui: "render_navigate" 

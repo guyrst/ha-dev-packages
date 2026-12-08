@@ -1,0 +1,29 @@
+input_boolean:
+  ha_wide_dashboard_refresh:
+    name: "ha_wide_dashboard_refresh"
+    initial: off
+automation:
+  - alias: "ha_wide_dashboard_refresh_engine"
+    id: "ha_wide_dashboard_refresh_engine"
+    description: "Bascule l'état de l'input_boolean.dashboard_refresh toutes les secondes pour synchroniser les cartes dynamiques."
+    trigger:
+      - platform: time_pattern
+        seconds: "/1"
+    actions:
+      - action: input_boolean.toggle
+        target:
+          entity_id: input_boolean.ha_wide_dashboard_refresh
+    mode: single
+
+homeassistant:
+  customize:
+    input_boolean.ha_wide_dashboard_refresh:
+      friendly_name: "#01.5.00 refresh button"
+      package_order: 0
+      package_chapter: "01.5-dashboard"
+
+    automation.ha_wide_dashboard_refresh_engine:      
+      friendly_name: "#01.5.10 refresh engine"
+      package_order: 10
+      package_chapter: "01.5-dashboard"
+

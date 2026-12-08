@@ -1,0 +1,210 @@
+
+input_boolean:
+    sanilhac_sdb1_chauffe_eau_time_program_enabled:
+      name: "sanilhac_sdb1_chauffe_eau_time_program_enabled"
+
+input_text:
+  sanilhac_sdb1_chauffe_eau_time_program_start_list:
+    name: "Heures de début (Liste)"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+
+  sanilhac_sdb1_chauffe_eau_time_program_arbitrator_request:
+    name: "time_program_request"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+
+  sanilhac_sdb1_chauffe_eau_time_program_on_request:
+    name: "sanilhac_sdb1_chauffe_eau_time_program_on_request"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+  sanilhac_sdb1_chauffe_eau_time_program_off_request:
+    name: "sanilhac_sdb1_chauffe_eau_time_program_off_request"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+  sanilhac_sdb1_chauffe_eau_time_program_disable_request:
+    name: "sanilhac_sdb1_chauffe_eau_time_program_disable_request"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+
+
+
+template:
+  - binary_sensor:
+      - name: "sanilhac_sdb1_chauffe_eau_time_program_is_on"
+        unique_id: "sanilhac_sdb1_chauffe_eau_time_program_is_on"
+        state: >-
+          {% set schedule = states('input_text.sanilhac_sdb1_chauffe_eau_time_program_start_list') %}
+          {% set now_min = now().hour * 60 + now().minute %}
+
+          {% set sunrise = states('input_datetime.ha_wide_sunrise_today')[:5] %}
+          {% set sunset  = states('input_datetime.ha_wide_sunset_today')[:5] %}
+
+          {% macro hhmm_to_min(t) %}
+            {% set p = t.split(':') %}
+            {{ p[0]|int * 60 + p[1]|int }}
+          {% endmacro %}
+
+          {% macro resolve_time(expr) %}
+            {% set expr = expr|trim %}
+
+            {% if expr.startswith('sunrise') %}
+              {% set base = hhmm_to_min(sunrise)|int %}
+
+              {% if '+' in expr %}
+                {% set offset = expr.split('+')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base + p[0]|int * 60 + p[1]|int }}
+
+              {% elif '-' in expr %}
+                {% set offset = expr.split('-')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base - (p[0]|int * 60 + p[1]|int) }}
+
+              {% else %}
+                {{ base }}
+              {% endif %}
+
+            {% elif expr.startswith('sunset') %}
+              {% set base = hhmm_to_min(sunset)|int %}
+
+              {% if '+' in expr %}
+                {% set offset = expr.split('+')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base + p[0]|int * 60 + p[1]|int }}
+
+              {% elif '-' in expr %}
+                {% set offset = expr.split('-')[1] %}
+                {% set p = offset.split(':') %}
+                {{ base - (p[0]|int * 60 + p[1]|int) }}
+
+              {% else %}
+                {{ base }}
+              {% endif %}
+
+            {% else %}
+              {{ hhmm_to_min(expr)|int }}
+            {% endif %}
+          {% endmacro %}
+
+          {% set active = namespace(value=false) %}
+
+          {% for range in schedule.split('],') %}
+
+            {% set r = range
+                |replace('[','')
+                |replace(']','')
+                |trim %}
+
+            {% set parts = r.split(',') %}
+
+            {% if parts|length == 2 %}
+
+              {% set start = resolve_time(parts[0])|int %}
+              {% set stop  = resolve_time(parts[1])|int %}
+
+              {% if start <= stop %}
+
+                {% if now_min >= start and now_min <= stop %}
+                  {% set active.value = true %}
+                {% endif %}
+
+              {% else %}
+
+                {# franchissement minuit #}
+
+                {% if now_min >= start or now_min <= stop %}
+                  {% set active.value = true %}
+                {% endif %}
+
+              {% endif %}
+
+            {% endif %}
+
+          {% endfor %}
+
+          {{ active.value }}
+
+automation:
+  - alias: sanilhac_sdb1_chauffe_eau_time_program_engine
+    id: sanilhac_sdb1_chauffe_eau_time_program_engine
+    description: "Gestion des plages horaires via listes dynamiques"
+
+    triggers:
+      - trigger: homeassistant
+        event: start
+
+      - trigger: state
+        entity_id: 
+          - binary_sensor.sanilhac_sdb1_chauffe_eau_time_program_is_on
+          - input_boolean.sanilhac_sdb1_chauffe_eau_time_program_enabled
+
+      - trigger: time_pattern
+        minutes: "/1"
+        id: time_pattern
+
+    conditions:
+      []
+    actions:
+      - variables:
+          is_enabled: >-
+            {{ is_state(
+              'input_boolean.sanilhac_sdb1_chauffe_eau_time_program_enabled',
+              'on'
+            ) }}            
+
+          doit_etre_on: >-
+            {{ is_state(
+              'binary_sensor.sanilhac_sdb1_chauffe_eau_time_program_is_on',
+              'on'
+            ) }}
+
+          target_on_state: >-
+            {{ states('input_text.sanilhac_sdb1_chauffe_eau_time_program_on_request')}}
+
+          target_off_state: >-
+            {{ states('input_text.sanilhac_sdb1_chauffe_eau_time_program_off_request')}}
+
+          disable_request: >
+            {{ states('input_text.sanilhac_sdb1_chauffe_eau_time_program_disable_request')}}
+
+
+
+
+          etat_actuel: >-
+            {{ states('input_text.sanilhac_sdb1_chauffe_eau_time_program_arbitrator_request') }}
+
+          valeur_souhaitee: >-
+            {% if not is_enabled %}
+              {{ disable_request }}
+            {% elif doit_etre_on %}
+              {{ target_on_state }}
+            {% else %}
+              {{ target_off_state }}
+            {% endif %}
+
+      # {{ target_on_state if doit_etre_on else target_off_state }}
+
+      # On n'agit que si l'état actuel diffère de la valeur souhaitée.
+      - condition: template
+        value_template: >
+          {{ etat_actuel != valeur_souhaitee }}
+
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.sanilhac_sdb1_chauffe_eau_time_program_arbitrator_request
+        data:
+          value: "{{ valeur_souhaitee }}"
+
+    mode: single
+

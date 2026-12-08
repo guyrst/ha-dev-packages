@@ -1,0 +1,20 @@
+=== Début du traitement - Mon Nov 23 05:33:29 CET 2026 ===
+Répertoire de travail : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil
+Remplacement de 'prefix' par 'sanilhac_mezzanine_pare_soleil'
+--------------------------------------------------
+[INFO] Début de l'analyse du contenu des fichiers...
+[CONTENU] Modification : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/2_prefix_arbitrator.yaml
+[CONTENU] Modification : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/9_prefix_arbitrator_customize.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/10_time_program/sanilhac_mezzanine_pare_soleil--time_program.md
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/10_time_program/8_sanilhac_mezzanine_pare_soleil_time_program_scenes.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/10_time_program/3_sanilhac_mezzanine_pare_soleil_time_program_sets_selection.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/10_time_program/2_sanilhac_mezzanine_pare_soleil_time_program.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/10_time_program/9_sanilhac_mezzanine_pare_soleil_time_program_customize.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/10_time_program/1_sanilhac_mezzanine_pare_soleil_time_program_package_sensor.yaml
+[INFO] Début du renommage des fichiers et dossiers...
+[RENOMMAGE] /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml -> /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/1_sanilhac_mezzanine_pare_soleile_arbitrator_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/2_prefix_arbitrator.yaml -> /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/2_sanilhac_mezzanine_pare_soleil_arbitrator.yaml
+[RENOMMAGE] /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/9_prefix_arbitrator_customize.yaml -> /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_mezzanine_pare_soleil/00_arbitrator/9_sanilhac_mezzanine_pare_soleil_arbitrator_customize.yaml
+--------------------------------------------------
+=== Fin du traitement - Mon Nov 23 05:33:29 CET 2026 ===

@@ -1,0 +1,170 @@
+input_boolean:
+    sanilhac_buanderie_occupancy_occupancy_enabled:
+      name: "sanilhac_buanderie_occupancy_occupancy_enabled"
+
+
+
+
+
+automation:
+  - alias: "sanilhac_buanderie_occupancy_occupancy_monitor"
+    id: "sanilhac_buanderie_occupancy_occupancy_monitor"
+    description: ""
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.sanilhac_buanderie_occupancy
+        to: "on"
+        id: "on"
+      - trigger: state
+        entity_id: binary_sensor.sanilhac_buanderie_occupancy
+        to: "off"
+        id: "off"
+    conditions: []
+
+    actions:
+      - variables:
+          is_enabled: "{{states('input_boolean.sanilhac_buanderie_occupancy_occupancy_enabled')}}"
+          turn_on_request: "{{ state_attr('sensor.sanilhac_buanderie_occupancy_occupancy_package', 'request_on_state') }}"
+          turn_off_request: "{{ state_attr('sensor.sanilhac_buanderie_occupancy_occupancy_package', 'request_off_state') }}"
+          disabled_request: "{{ state_attr('sensor.sanilhac_buanderie_occupancy_occupancy_package', 'is_disabled_state') }}"
+          target_entities: "{{ state_attr('sensor.sanilhac_buanderie_occupancy_occupancy_package', 'target_list') | from_json | default([]) }}"
+
+      - repeat:
+          for_each: "{{ target_entities }}"
+          sequence:
+            - variables:
+                target_entity: "{{ repeat.item }}"
+                live_request: "{{ states(target_entity) }}"
+
+            - choose:
+                - conditions:
+                    - condition: template
+                      value_template: "{{ is_enabled != on}}"
+                  sequence:
+                    - action: input_text.set_value
+                      target:
+                        entity_id: "{{ target_entity }}"
+                      data:
+                        value: "{{ disabled_request }}"                    
+
+                - conditions:
+                    - condition: template
+                      value_template: >
+                        {{ trigger.id == 'on' and (live_request != turn_on_request) }}
+                  sequence:
+                    - action: input_text.set_value
+                      target:
+                        entity_id: "{{ target_entity }}"
+                      data:
+                        value: "{{ turn_on_request }}"
+
+                - conditions:
+                    - condition: template
+                      value_template: >
+                        {{ trigger.id == 'off' and (live_request != turn_off_request) }}
+                  sequence:
+                    - action: input_text.set_value
+                      target:
+                        entity_id: "{{ target_entity }}"
+                      data:
+                        value: "{{ turn_off_request }}"
+
+              default:
+                - action: input_text.set_value
+                  target:
+                    entity_id: "{{ target_entity }}"
+                  data:
+                    value: "{{ turn_off_request }}"
+
+    mode: single
+
+
+
+
+
+
+
+    # actions:
+    #   - variables:
+    #       turn_on_request: "{{state_attr('sensor.sanilhac_buanderie_occupancy_occupancy_package','request_on_state')}}"
+    #       turn_off_request: "{{state_attr('sensor.sanilhac_buanderie_occupancy_occupancy_package','request_off_state')}}"
+    #       live_request: "{{states('input_text.sanilhac_buanderie_occupancy_occupancy_arbitrator_request')}}"
+
+
+    #   - choose:
+    #       - conditions:
+    #           - condition: template
+    #             value_template: >
+    #               {{ trigger.id == 'on' and (live_request != turn_on_request)}}
+    #         sequence:
+    #           - action: input_text.set_value
+    #             target:
+    #               entity_id: input_text.sanilhac_buanderie_occupancy_occupancy_arbitrator_request
+    #             data:
+    #               value: "{{ turn_on_request }}"
+    #       - conditions:
+    #           - condition: template
+    #             value_template: >
+    #               {{ trigger.id == 'off' and (live_request != turn_off_request) }}
+    #         sequence:
+    #           - action: input_text.set_value
+    #             target:
+    #               entity_id: input_text.sanilhac_buanderie_occupancy_occupancy_arbitrator_request
+    #             data:
+    #               value: "{{ turn_off_request }}"
+    #     default:
+    #       - action: input_text.set_value
+    #         target:
+    #           entity_id: input_text.sanilhac_buanderie_occupancy_occupancy_arbitrator_request
+    #         data:
+    #           value: "{{ turn_off_request }}"
+
+    # mode: single
+
+scene:
+  - name: "sanilhac_buanderie_occupancy_occupancy_scene_mode_normal"
+    id: "sanilhac_buanderie_occupancy_occupancy_scene_mode_normal"
+    entities:
+      automation.sanilhac_buanderie_occupancy_occupancy_monitor: "on"
+
+  - name: "sanilhac_buanderie_occupancy_occupancy_scene_mode_vacancy"
+    id: "sanilhac_buanderie_occupancy_occupancy_scene_mode_vacancy"
+    entities:
+      automation.sanilhac_buanderie_occupancy_occupancy_monitor: "off"
+
+
+
+
+homeassistant:
+  customize:
+    sensor.sanilhac_buanderie_occupancy_occupancy_package:
+      friendly_name: "0 package infos"
+      package_order: 0
+      package_chapter: "05-détecteur de présence"
+
+
+    input_text.sanilhac_buanderie_occupancy_occupancy_arbitrator_request:
+      friendly_name: "3 request"
+      package_order: 3
+      package_chapter: "05-détecteur de présence"
+
+    binary_sensor.sanilhac_buanderie_occupancy_occupancy_occupancy:
+      friendly_name: "5 détecteur de présence"
+      package_order: 5
+      package_chapter: "05-détecteur de présence"
+
+    automation.sanilhac_buanderie_occupancy_occupancy_monitor:
+      friendly_name: "10 logique de commande"
+      package_order: 10
+      package_chapter: "05-détecteur de présence"
+
+    scene.sanilhac_buanderie_occupancy_occupancy_scene_mode_normal:
+      friendly_name: "15 mode normal"
+      package_order: 15
+      package_chapter: "05-détecteur de présence"
+
+    scene.sanilhac_buanderie_occupancy_occupancy_scene_mode_vacancy:
+      friendly_name: "20 mode vacancy"
+      package_order: 20
+      package_chapter: "05-détecteur de présence"
+

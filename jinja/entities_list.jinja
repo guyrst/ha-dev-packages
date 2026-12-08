@@ -1,0 +1,11 @@
+{% set suffix = '_arbitrator_package' %}
+{% set ns = namespace(items=[]) %}
+
+{% for sensor in states.sensor %}
+    {% if sensor.entity_id.endswith(suffix)
+        and sensor.attributes.entity is defined %}
+    {% set ns.items = ns.items + [sensor.attributes.entity] %}
+    {% endif %}
+{% endfor %}
+
+{{ ns.items | sort | unique | list }}

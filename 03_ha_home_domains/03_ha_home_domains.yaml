@@ -1,0 +1,85 @@
+input_select:
+  ha_wide_home_domains_list_01:
+    name: "ha_wide_home_domains_list_01" 
+    icon: mdi:state-machine
+    options:
+      - "automation"
+           
+  ha_wide_home_domains_list_02:
+    name: "ha_wide_home_domains_list_02" 
+    icon: mdi:state-machine
+    options:
+      - "automation"
+
+  ha_wide_home_domains_list_03:
+    name: "ha_wide_home_domains_list_03" 
+    icon: mdi:state-machine
+    options:
+      - "automation"
+
+  ha_wide_home_domains_list_04:
+    name: "ha_wide_home_domains_list_04" 
+    icon: mdi:state-machine
+    options:
+      - "automation"
+
+
+
+automation:
+  - alias: ha_wide_home_domains_list_engine
+    id: ha_wide_home_domains_list_engine
+    triggers:
+      - trigger: homeassistant
+        event: start
+
+    actions:
+      - variables:
+          option_list: >-
+            {% set domains = states
+                | map(attribute='domain')
+                | unique
+                | sort
+                | list
+            %}
+
+            {{ domains }}
+
+      - if:
+          - condition: template
+            value_template: "{{ option_list | count > 0 }}"
+        then:
+
+          - action: input_select.set_options
+            target:
+              entity_id:
+                - input_select.ha_wide_home_domains_list_01
+                - input_select.ha_wide_home_domains_list_02
+                - input_select.ha_wide_home_domains_list_03
+                - input_select.ha_wide_home_domains_list_04
+            data:
+              options: "{{ option_list }}"
+
+
+homeassistant:
+  customize:
+
+    input_select.ha_wide_home_domains_list_01:
+      friendly_name: "#ha.020.000 liste 01"
+      package_chapter: "ha.020 domains_list"
+      package_order: 0
+
+    input_select.ha_wide_home_domains_list_02:
+      friendly_name: "#ha.020.010 liste 02"
+      package_chapter: "ha.020 domains_list"
+      package_order: 10
+
+    input_select.ha_wide_home_domains_list_03:
+      friendly_name: "#ha.020.020 liste 03"
+      package_chapter: "ha.020 domains_list"
+      package_order: 20
+
+    input_select.ha_wide_home_domains_list_04:
+      friendly_name: "#ha.020.030 liste 04"
+      package_chapter: "ha.020 domains_list"
+      package_order: 30
+

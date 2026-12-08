@@ -1,0 +1,74 @@
+{% set schedule = states('input_text.prefix_schedule') | trim %}
+
+{% set result = namespace(msg='OK') %}
+
+{% set time_pattern =
+'^(?:[01]\\d|2[0-3]):[0-5]\\d$' %}
+
+{% set solar_pattern =
+'^(?:sunrise|sunset)(?:(?:\\+|\\-)(?:[01]\\d|2[0-3]):[0-5]\\d)?$' %}
+
+{% if schedule == '' %}
+  {% set result.msg = 'Erreur : programme vide' %}
+{% endif %}
+
+{% if result.msg == 'OK' %}
+
+  {% for range in schedule.split('],') %}
+
+    {% set range_no = loop.index %}
+
+    {% set r = range
+      | replace('[','')
+      | replace(']','')
+      | trim %}
+
+    {% if r == '' %}
+      {% set result.msg =
+        'Erreur plage #' ~ range_no ~ ' : plage vide' %}
+    {% endif %}
+
+    {% if result.msg == 'OK' %}
+
+      {% set bounds = r.split(',') %}
+
+      {% if bounds | length != 2 %}
+
+        {% set result.msg =
+          'Erreur plage #' ~ range_no
+          ~ ' : nombre de bornes attendu = 2, trouvé = '
+          ~ (bounds | length)
+        %}
+
+      {% else %}
+
+        {% for bound in bounds %}
+
+          {% set token = bound | trim %}
+
+          {% if not (
+              token is match(time_pattern)
+              or
+              token is match(solar_pattern)
+            )
+          %}
+
+            {% set result.msg =
+              'Erreur plage #' ~ range_no
+              ~ ' : borne "' ~ token
+              ~ '" invalide'
+            %}
+
+          {% endif %}
+
+        {% endfor %}
+
+      {% endif %}
+
+    {% endif %}
+
+  {% endfor %}
+
+{% endif %}
+
+{{ result.msg }}

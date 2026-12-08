@@ -1,0 +1,80 @@
+
+
+input_select:
+  ha_wide_mode_selector:
+    name: "Mode de la Maison"
+    icon: mdi:home-automation
+    initial: "Présent (Normal)"
+    options:
+      # --- Modes Fondamentaux ---
+      - "Présent (Normal)"
+      - "Absence Courte"
+      - "Vacances"
+      - "Nuit"
+      # --- Modes Spécifiques ---
+      - "Réveil / Matin"
+      - "Soirée / Invités"
+      - "Canicule / Protection"
+      - "Maintenance / Travaux"
+      - "Test"
+
+template:
+  - sensor:
+      - name: "ha_wide_mode_selector_key"
+        icon: mdi:swap-horizontal
+        state: >
+          {% set map = {
+            'Présent (Normal)': 'scene_mode_normal',
+            'Absence Courte': 'scene_mode_abscence_courte',
+            'Vacances': 'scene_mode_vacancy',
+            'Nuit': 'scene_mode_nuit',
+            'Réveil / Matin': 'scene_mode_matin',
+            'Soirée / Invités': 'scene_mode_invites',
+            'Canicule / Protection': 'scene_mode_canicule',
+            'Maintenance / Travaux': 'scene_mode_maintenance',
+            'Test': 'scene_mode_test'
+          } %}
+          {% set current = states('input_select.ha_wide_mode_selector') %}
+          {{ map.get(current, 'Inconnu') }}
+
+
+automation:
+  - alias: "ha_wide_mode_selector_scene_activation"
+    id: "ha_wide_mode_selector_scene_activation"
+    description: "Active toutes les scènes se terminant par le postfix du mode sélectionné"
+    trigger:
+      - platform: state
+        entity_id: input_select.ha_wide_mode_selector
+    condition:
+      - condition: template
+        value_template: "{{ states('sensor.ha_wide_mode_selector_key') != 'Inconnu' }}"
+    action:
+      - service: homeassistant.turn_on
+        target:
+          entity_id: >-
+            {% set postfix = states('sensor.ha_wide_mode_selector_key') %}
+            {{ states.scene | map(attribute='entity_id') | select('search', postfix ~ '$') | list }}
+    mode: restart
+
+
+
+
+
+homeassistant:
+  customize:
+    input_select.ha_wide_mode_selector:
+      friendly_name: "#01.4.00 - Sélecteur de mode global"
+      package_order: 0
+      package_chapter: "01.4 sélecteur de mode"
+
+    sensor.ha_wide_mode_selector_key:
+      friendly_name: "#01.4.10 - mode en cours"
+      package_order: 10
+      package_chapter: "01.4 sélecteur de mode"
+
+
+
+    automation.ha_wide_mode_selector_scene_activation:
+      friendly_name: "#01.4.20 - mode engine"
+      package_order: 20
+      package_chapter: "01.4 sélecteur de mode"

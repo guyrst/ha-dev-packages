@@ -1,0 +1,37 @@
+type: custom:mod-card
+style: |
+  ha-card {
+    border: 2px solid #4169E1;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+  }
+card:
+  type: vertical-stack
+  cards:
+    - type: entities
+      entities:
+        - entity: input_select.ha_wide_home_domains_list_01
+          name: displayer 01
+          icon: mdi:alphabetical
+          tap_action:
+            action: none
+          hold_action:
+            action: none
+      show_header_toggle: false
+    - type: custom:expander-card
+      title-card:
+        type: markdown
+        content: A - entités associées
+      cards:
+        - type: custom:auto-entities
+          card:
+            type: entities
+            title: Sélection
+            show_name: true
+            show_header_toggle: false
+          filter:
+            template: >-
+              {% import 'dashboard_tech.jinja' as tech %} {% set regex_str =
+              states('input_select.ha_wide_home_domains_list_01') %}
+              {{tech.render_regex_filter('^' ~ regex_str,false)}}

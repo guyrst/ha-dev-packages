@@ -1,0 +1,49 @@
+template:
+  - sensor:
+      - name: "sanilhac_buanderie_guirlande_detector_package"
+        unique_id: sanilhac_buanderie_guirlande_detector_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "sanilhac_buanderie_guirlande"
+          sub_function_id: "ddp"
+          # sensor_entity: "to_be_fill_in"
+          # sensor_on_state: "to_be_fill_in"
+          # sensor_off_state: "to_be_fill_in"
+          # target_request_entity: "to_be_fill_in"
+
+          # request_on_state: "5_on"
+          # request_off_state: "5_off"
+          # is_disabled_state: "0_disable"
+
+          # target_list: >
+          #    {{ [
+          #         'input_text.function_1_arbitrator_request', 
+          #         'input_text.function_2_arbitrator_request'
+          #       ] 
+          #       | to_json 
+          #     }}
+
+
+
+
+
+
+
+
+# input_text:
+#   function_1_arbitrator_request:
+#     name: function_1_arbitrator_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
+#     initial: "0_disable"
+
+
+# input_text:
+#   function_2_arbitrator_request:
+#     name: function_2_arbitrator_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
+#     initial: "0_disable"

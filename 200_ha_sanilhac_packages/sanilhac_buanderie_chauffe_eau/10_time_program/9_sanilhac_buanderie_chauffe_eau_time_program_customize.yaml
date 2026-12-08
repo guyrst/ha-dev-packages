@@ -1,0 +1,118 @@
+homeassistant:
+  customize:
+    sensor.sanilhac_buanderie_chauffe_eau_time_program_package:
+      friendly_name: "#10.000 time_program package"
+      package_order: 0
+      package_chapter: "10-time program"
+    
+    input_boolean.sanilhac_buanderie_chauffe_eau_time_program_enabled:    
+      friendly_name: "#10.010 time_program autorisé"
+      package_order: 10
+      package_chapter: "10-time program"
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_on_request:
+      friendly_name: "#10.012 on request"
+      package_order: 12
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_off_request:
+      friendly_name: "#10.014 off request"
+      package_order: 14
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_disable_request:
+      friendly_name: "#10.016 disable request"
+      package_order: 16
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_arbitrator_request:
+      friendly_name: "#10.020 arbitrator request"
+      package_order: 20
+      package_chapter: "10-time program"
+
+    input_select.sanilhac_buanderie_chauffe_eau_time_program_set_selection:
+      friendly_name: "#10.030 time_list selection"
+      package_order: 30
+      package_chapter: "10-time program"
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_start_list:
+      friendly_name: "#10.040 time_list en cours"
+      package_order: 40
+      package_chapter: "10-time program"
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_01:
+      friendly_name: "#10.050 time_list 01"
+      package_order: 50
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+    
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_02:
+      friendly_name: "#10.060 time_list 02"
+      package_order: 60
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+  
+
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_03:
+      friendly_name: "#10.070 time_list 03"
+      package_order: 70
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+
+
+    input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_04:
+      friendly_name: "#10.080 time_list 04"
+      package_order: 80
+      package_chapter: "10-time program"
+      card_ui: "render_green_border" 
+
+
+
+
+
+
+    # input_text.sanilhac_buanderie_chauffe_eau_time_program_arbitrator_request_on_state:
+    #   friendly_name: request on state
+    #   package_order: 15
+    #   package_chapter: "10-time program"
+
+    # input_text.sanilhac_buanderie_chauffe_eau_time_program_arbitrator_request_off_state:
+    #   friendly_name: request off state
+    #   package_order: 20
+    #   package_chapter: "10-time program"
+
+    # input_text.sanilhac_buanderie_chauffe_eau_time_program_start_list:
+    #   friendly_name: liste horaire
+    #   package_order: 25
+    #   package_chapter: "10-time program"
+
+    binary_sensor.sanilhac_buanderie_chauffe_eau_time_program_is_on:
+      friendly_name: "#10.090 ON"
+      package_order: 90
+      package_chapter: "10-time program"
+
+    automation.sanilhac_buanderie_chauffe_eau_time_program_engine:
+      friendly_name: "#10.100 engine"
+      package_order: 100
+      package_chapter: "10-time program"
+
+    automation.sanilhac_buanderie_chauffe_eau_time_program_time_list_setup:
+      friendly_name: "#10.110 list engine"
+      package_order: 110
+      package_chapter: "10-time program"
+
+
+    scene.sanilhac_buanderie_chauffe_eau_time_program_scene_mode_enabled:
+      friendly_name: "#10.120 enable"
+      package_order: 120
+      package_chapter: "10-time program"
+
+    scene.sanilhac_buanderie_chauffe_eau_time_program_scene_mode_disabled:
+      friendly_name: "#10.130 disable"
+      package_order: 130
+      package_chapter: "10-time program"

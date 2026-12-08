@@ -1,0 +1,93 @@
+# template:
+#   - sensor:
+#       - name: "ha_wide_dashboard_content"
+#         unique_id: ha_wide_dashboard_content
+#         state: "Generated"
+#         attributes:
+#           card_config: >
+
+#             {# 1. Définition des macros de rendu #}
+#             {% macro render_default(ent_id) %}
+#               {{ {
+#                 "entity": ent_id,
+#                 "name": state_attr(ent_id, 'friendly_name') | default(ent_id)
+#               } | to_json }}
+#             {% endmacro %}
+
+#             {% macro render_green_border(ent_id) %}
+#               {{ {
+#                 "entity": ent_id,
+#                 "name": state_attr(ent_id, 'friendly_name') | default(ent_id),
+#                 "card_mod": {
+#                   "style": ":host { border: 2px solid #4CAF50; border-radius: 12px; padding: 4px 8px; margin: 2px 0; display: block; }"
+#                 }
+#               } | to_json }}
+#             {% endmacro %}
+
+#             {% macro render_target(ent_id) %}
+#               {% set target_entity = states(ent_id) %}
+#               {{ [
+#                 {
+#                   "entity": target_entity,
+#                   "name": state_attr(target_entity, 'friendly_name') | default(target_entity)
+#                 },
+#                 {   
+#                   "entity": ent_id,
+#                   "name": state_attr(ent_id, 'friendly_name') | default(ent_id),
+#                   "card_mod": {
+#                     "style": ":host { border: 2px solid #4CAF50; border-radius: 12px; padding: 4px 8px; margin: 2px 0; display: block; }"
+#                   }
+#                 }
+#               ] | to_json }}
+#             {% endmacro %}
+
+#             {# 2. Registre de macros #}
+#             {% set macro_registry = {
+#                 'render_default': render_default,
+#                 'render_green_border': render_green_border,
+#                 'render_target': render_target
+#             } %}
+
+#             {% set ns = namespace(last_chapter='', raw_entities=[]) %} 
+#             {% set prefix = states('input_text.ha_wide_displayer_01') | lower %}
+
+#             {% set sorted_entities = states 
+#             | selectattr('object_id', 'search', '^' ~ prefix) 
+#             | selectattr('attributes.package_chapter', 'defined')
+#             | selectattr('attributes.package_order', 'defined')
+#             | sort(attribute='attributes.package_order')
+#             | sort(attribute='attributes.package_chapter') %}
+
+#             {% for e in sorted_entities %}
+#                 {% set current_chapter = e.attributes.package_chapter %}
+
+#                 {% if current_chapter != ns.last_chapter %}
+#                     {# Réaffectation sécurisée pour la section #}
+#                     {% set ns.raw_entities = ns.raw_entities + [{'type': 'section', 'label': current_chapter}] %}
+#                     {% set ns.last_chapter = current_chapter %}
+#                 {% endif %}
+
+#                 {% set card_ui = e.attributes.get('card_ui') %} 
+              
+#                 {% set macro_to_call = macro_registry.get(card_ui, render_default) %}
+#                 {% set res = macro_to_call(e.entity_id) | from_json %}
+
+#                 {# Réaffectation sécurisée selon que la macro retourne une liste ou un dictionnaire unique #}
+#                 {% if res is iterable and res is not mapping %}
+#                     {% set ns.raw_entities = ns.raw_entities + res %}
+#                 {% else %}
+#                     {% set ns.raw_entities = ns.raw_entities + [res] %}
+#                 {% endif %}
+
+#             {% endfor %}
+
+#             {{ {
+#               "type": "custom:config-template-card",
+#               "entities": ["input_boolean.ha_wide_dashboard_refresh"],
+#               "card": {
+#                 "type": "entities",
+#                 "title": prefix,
+#                 "show_header_toggle": false,
+#                 "entities": ns.raw_entities
+#               }
+#             } | to_json }}

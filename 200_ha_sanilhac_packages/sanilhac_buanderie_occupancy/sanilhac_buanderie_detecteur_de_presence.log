@@ -1,0 +1,12 @@
+=== Début du traitement - Fri Nov 13 10:36:47 CET 2026 ===
+Répertoire de travail : /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence
+Remplacement de 'sanilhac_buanderie_occupancy' par 'sanilhac_buanderie_detecteur_de_presence'
+--------------------------------------------------
+[INFO] Début de l'analyse du contenu des fichiers...
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence/05_occupancy/1_sanilhac_buanderie_occupancy_occupancy_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence/05_occupancy/2_sanilhac_buanderie_occupancy_occupancy.yaml
+[INFO] Début du renommage des fichiers et dossiers...
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence/05_occupancy/1_sanilhac_buanderie_occupancy_occupancy_package_sensor.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence/05_occupancy/1_sanilhac_buanderie_detecteur_de_presence_occupancy_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence/05_occupancy/2_sanilhac_buanderie_occupancy_occupancy.yaml -> /root/homeassistant/packages/home/sanilhac_buanderie_detecteur_de_presence/05_occupancy/2_sanilhac_buanderie_detecteur_de_presence_occupancy.yaml
+--------------------------------------------------
+=== Fin du traitement - Fri Nov 13 10:36:47 CET 2026 ===

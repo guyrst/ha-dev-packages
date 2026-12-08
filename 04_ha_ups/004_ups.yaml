@@ -1,0 +1,35 @@
+homeassistant:
+  customize:
+    sensor.ha_home_ups_alarms:
+      friendly_name: "04.000 - alarms"
+      package_order: 0
+      package_chapter: "04 home_ups"
+
+    sensor.ha_home_ups_battery_charge:
+      friendly_name: "04.010 - charge batterie"
+      package_order: 10
+      package_chapter: "04 home_ups"
+
+    sensor.ha_home_ups_input_voltage:
+      friendly_name: "04.020 - tension d'entrée"
+      package_order: 20
+      package_chapter: "04 home_ups"
+
+    sensor.ha_home_ups_load:
+      friendly_name: "04.030 - charge"
+      package_order: 30
+      package_chapter: "04 home_ups"
+
+    sensor.ha_home_ups_status:
+      friendly_name: "04.040 - statut"
+      package_order: 40
+      package_chapter: "04 home_ups"
+
+
+    sensor.ha_home_ups_status_data:
+      friendly_name: "04.050 - status-data"
+      package_order: 50
+      package_chapter: "04 home_ups"
+
+
+

@@ -1,0 +1,100 @@
+input_text:
+
+  ha_wide_displayer_01:
+    name: "ha_wide_displayer_01"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+
+  ha_wide_displayer_02:
+    name: "ha_wide_displayer_02"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+  ha_wide_displayer_03:
+    name: "ha_wide_displayer_03"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+  ha_wide_displayer_04:
+    name: "ha_wide_displayer_04"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  ha_wide_displayer_05:
+    name: "ha_wide_displayer_05"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  ha_wide_displayer_06:
+    name: "ha_wide_displayer_06"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  ha_wide_displayer_07:
+    name: "ha_wide_displayer_07"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  ha_wide_displayer_08:
+    name: "ha_wide_displayer_08"
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+homeassistant:
+  customize:
+    input_text.ha_wide_displayer_01:
+      friendly_name: "#01.3.10 - displayer 01"
+      package_order: 10
+      package_chapter: "01.3 text displayer"
+
+    input_text.ha_wide_displayer_02:
+      friendly_name: "#01.3.20 - displayer 02"
+      package_order: 20
+      package_chapter: "01.3 text displayer"
+
+    input_text.ha_wide_displayer_03:
+      friendly_name: "#01.3.30 - displayer 03"
+      package_order: 30
+      package_chapter: "01.3 text displayer"
+
+    input_text.ha_wide_displayer_04:
+      friendly_name: "#01.3.40 - displayer 04"
+      package_order: 40
+      package_chapter: "01.3 text displayer"
+
+
+    input_text.ha_wide_displayer_05:
+      friendly_name: "#01.3.50 - displayer 05"
+      package_order: 50
+      package_chapter: "01.3 text displayer"
+
+
+    input_text.ha_wide_displayer_06:
+      friendly_name: "#01.3.60 - displayer 06"
+      package_order: 60
+      package_chapter: "01.3 text displayer"
+
+
+    input_text.ha_wide_displayer_07:
+      friendly_name: "#01.3.70 - displayer 07"
+      package_order: 70
+      package_chapter: "01.3 text displayer"
+
+    input_text.ha_wide_displayer_08:
+      friendly_name: "#01.3.80 - displayer 08"
+      package_order: 80
+      package_chapter: "01.3 text displayer"
+

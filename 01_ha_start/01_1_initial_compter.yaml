@@ -1,0 +1,62 @@
+input_number:
+  ha_wide_initial_delay:
+    name: "ha_wide_initial_delay"
+    min: 0
+    max: 3600 
+    step: 1
+    initial: 0
+    unit_of_measurement: s
+
+input_datetime:
+  ha_wide_datetime:
+    name: ha_wide_datetime
+    has_date: true
+    has_time: true
+
+
+automation:
+  - alias: ha_wide_initial_delay_increment
+    description: Incrémente le compteur pendant 60 secondes après le démarrage
+    mode: restart
+
+    triggers:
+      - trigger: homeassistant
+        event: start
+
+    actions:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.ha_wide_initial_delay
+        data:
+          value: 0
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.ha_wide_datetime
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - repeat:
+          count: 60
+          sequence:
+            - delay:
+                seconds: 1
+
+            - action: input_number.increment
+              target:
+                entity_id: input_number.ha_wide_initial_delay
+
+homeassistant:
+  customize:
+    input_number.ha_wide_initial_delay:
+      friendly_name: "#01.1.00 - compteur de démarrage"
+      package_order: 0
+      package_chapter: "01.1 initial compteur"
+
+    automation.ha_wide_initial_delay_increment:
+      friendly_name: "#01.1.05 - logique de gestion"
+      package_order: 5
+      package_chapter: "01.1 initial compteur"
+
+    input_datetime.ha_wide_datetime:
+      friendly_name: "#01.1.10 - date et heure de démarrage"
+      package_order: 10
+      package_chapter: "01.1 initial compteur"

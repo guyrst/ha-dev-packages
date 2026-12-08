@@ -1,0 +1,140 @@
+
+# ============================================================
+# APP NOTIFICATION MANAGER
+# Version 1.0
+# Gestion centralisée des notifications Pushover
+# ============================================================
+
+script:
+
+  app_notification_send:
+    alias: "APP - Envoyer une notification"
+    description: "Point d'entrée unique des notifications"
+
+    fields:
+
+      title:
+        name: Titre
+        required: false
+        default: "Information"
+        selector:
+          text:
+
+      message:
+        name: Message
+        required: true
+        selector:
+          text:
+            multiline: true
+
+      priority:
+        name: Priorité
+        required: false
+        default: 0
+        selector:
+          number:
+            min: -2
+            max: 2
+            step: 1
+            mode: slider
+
+      sound:
+        name: Son
+        required: false
+        default: "pushover"
+        selector:
+          text:
+
+      retry:
+        name: Intervalle de répétition (secondes)
+        required: false
+        default: 30
+        selector:
+          number:
+            min: 30
+            max: 300
+            step: 30
+            mode: box
+
+      expire:
+        name: Durée maximale (secondes)
+        required: false
+        default: 600
+        selector:
+          number:
+            min: 60
+            max: 10800
+            step: 60
+            mode: box
+
+    variables:
+      site_name: "SANILHAC"
+      notification_title: >
+        [{{ site_name }}] {{ title | default('Information') }}
+      notification_priority: "{{ priority | default(0) | int }}"
+      notification_sound: "{{ sound | default('pushover') }}"
+      notification_retry: "{{ retry | default(30) | int }}"
+      notification_expire: "{{ expire | default(600) | int }}"
+
+    sequence:
+
+      - choose:
+
+          # --------------------------------------------------
+          # NOTIFICATION URGENTE
+          # --------------------------------------------------
+          - conditions:
+              - condition: template
+                value_template: "{{ notification_priority == 2 }}"
+
+            sequence:
+              - action: notify.pushover
+                data:
+                  title: "{{ notification_title }}"
+                  message: "{{ message }}"
+                  data:
+                    priority: 2
+                    sound: "{{ notification_sound }}"
+                    retry: "{{ notification_retry }}"
+                    expire: "{{ notification_expire }}"
+
+        # ----------------------------------------------------
+        # NOTIFICATION NORMALE
+        # ----------------------------------------------------
+        default:
+          - action: notify.pushover
+            data:
+              title: "{{ notification_title }}"
+              message: "{{ message }}"
+              data:
+                priority: "{{ notification_priority }}"
+                sound: "{{ notification_sound }}"
+
+    mode: parallel
+    max: 20
+
+
+
+# exemples:
+
+# - action: script.app_notification_send
+#   data:
+#     title: "UPS"
+#     message: "Coupure secteur détectée."
+#     priority: 1
+#     sound: "siren"
+
+# - action: script.app_notification_send
+#   data:
+#     title: "Energie"
+#     message: "Le délestage est terminé."
+
+# - action: script.app_notification_send
+#   data:
+#     title: "SECURITE"
+#     message: "Défaut électrique critique."
+#     priority: 2
+#     sound: "siren"
+#     retry: 30
+#     expire: 600
+

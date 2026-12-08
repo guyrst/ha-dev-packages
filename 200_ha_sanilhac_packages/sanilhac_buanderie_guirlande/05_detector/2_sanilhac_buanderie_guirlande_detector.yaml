@@ -1,0 +1,185 @@
+input_boolean:
+    sanilhac_buanderie_guirlande_detector_enabled:
+      name: "sanilhac_buanderie_guirlande_detector_enabled"
+
+input_text:
+  sanilhac_buanderie_guirlande_detector_sensor_entity:
+    name: sanilhac_buanderie_guirlande_detector_sensor_entity
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_guirlande_detector_sensor_on_state:
+    name: sanilhac_buanderie_guirlande_detector_sensor_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_guirlande_detector_sensor_off_state:
+    name: sanilhac_buanderie_guirlande_detector_sensor_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_guirlande_detector_request_on_state:
+    name: sanilhac_buanderie_guirlande_detector_request_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_guirlande_detector_request_off_state:
+    name: sanilhac_buanderie_guirlande_detector_request_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_guirlande_detector_request_is_disabled_state:
+    name: sanilhac_buanderie_guirlande_detector_request_is_disabled_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_guirlande_detector_arbitrator_request:
+    name: sanilhac_buanderie_guirlande_detector_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+automation:
+  - alias: "sanilhac_buanderie_guirlande_detector_engine"
+    id: "sanilhac_buanderie_guirlande_detector_engine"
+    mode: restart
+    description: ""
+    triggers:
+      - trigger: template
+        value_template: >
+          {{
+            states(states('input_text.sanilhac_buanderie_guirlande_detector_sensor_entity'))
+            ==
+            states('input_text.sanilhac_buanderie_guirlande_detector_sensor_on_state')
+          }}
+        id: "on"
+
+      - trigger: template
+        value_template: >
+          {{
+            states(states('input_text.sanilhac_buanderie_guirlande_detector_sensor_entity'))
+            ==
+            states('input_text.sanilhac_buanderie_guirlande_detector_sensor_off_state')
+          }}
+        id: "off"
+
+      - trigger: state
+        entity_id: input_boolean.sanilhac_buanderie_guirlande_detector_enabled
+        id: "is_disable"
+
+      - trigger: homeassistant
+        event: start
+
+
+
+
+    conditions: []
+
+    actions:
+      - variables:
+          is_enabled: >-
+            {{ is_state('input_boolean.sanilhac_buanderie_guirlande_detector_enabled', 'on') }}       
+
+          on_request: >
+            {{ states('input_text.sanilhac_buanderie_guirlande_detector_request_on_state') }}          
+
+          off_request: >
+            {{ states('input_text.sanilhac_buanderie_guirlande_detector_request_off_state') }}  
+
+          is_disabled_request: >
+            {{ states('input_text.sanilhac_buanderie_guirlande_detector_request_is_disabled_state') }}  
+
+          etat_actuel: >
+            {{ states('input_text.sanilhac_buanderie_guirlande_detector_arbitrator_request') }}
+
+          detector_state_is_on: >
+            {{
+              states(states('input_text.sanilhac_buanderie_guirlande_detector_sensor_entity'))
+              ==
+              states('input_text.sanilhac_buanderie_guirlande_detector_sensor_on_state')
+            }}
+
+          detector_state_is_off: >
+            {{
+              states(states('input_text.sanilhac_buanderie_guirlande_detector_sensor_entity'))
+              ==
+              states('input_text.sanilhac_buanderie_guirlande_detector_sensor_off_state')
+            }}          
+
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ not is_enabled }}"
+              - condition: template
+                value_template: "{{ etat_actuel != is_disabled_request }}" 
+            sequence:
+              # - action: logbook.log
+              #   data:
+              #     name: "Prefix Detector"
+              #     message: "Arbitrage : Détecteur désactivé (Application de l'état : {{ is_disabled_request }})"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.sanilhac_buanderie_guirlande_detector_arbitrator_request
+                data:
+                  value: "{{ is_disabled_request }}"    
+
+          - conditions:
+              - condition: template
+                value_template: "{{ detector_state_is_on }}"
+              - condition: template
+                value_template: "{{ etat_actuel != on_request }}" 
+            sequence:
+              # - action: logbook.log
+              #   data:
+              #     name: "Prefix Detector"
+              #     message: "Arbitrage : Changement vers la requête {{ on_request }} (Trigger : {{ trigger.id }})"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.sanilhac_buanderie_guirlande_detector_arbitrator_request
+                data:
+                  value: "{{ on_request }}"    
+
+
+          - conditions:
+              - condition: template
+                value_template: "{{ detector_state_is_off }}"
+              - condition: template
+                value_template: "{{ etat_actuel != off_request }}" 
+            sequence:
+              # - action: logbook.log
+              #   data:
+              #     name: "Prefix Detector"
+              #     message: "Arbitrage : Changement vers la requête {{ on_request }} (Trigger : {{ trigger.id }})"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.sanilhac_buanderie_guirlande_detector_arbitrator_request
+                data:
+                  value: "{{ off_request }}"    
+
+        default:
+          - action: logbook.log
+            data:
+              name: "Prefix Detector"
+              message: |
+                Arbitrage : Changement vers la requête {{ off_request }} 
+                            is_enabled: {{ is_enabled }}
+                            on_request: {{ on_request }}
+                            off_request: {{ off_request}}
+                            is_disabled_request: {{ is_disabled_request }}
+                            etat_actuel: {{ etat_actuel }}
+                            detector_state_is_on: {{ detector_state_is_on }}
+                            detector_state_is_off: {{ detector_state_is_off }}
+                            trigger_id: {{ trigger.id }}
+
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.sanilhac_buanderie_guirlande_detector_arbitrator_request
+            data:
+              value: "{{ off_request }}"

@@ -1,0 +1,86 @@
+homeassistant:
+  customize:
+    # sensor.ha_home_ups_alarms:
+    #   friendly_name: "04.000 - alarms"
+    #   package_order: 0
+    #   package_chapter: "04 home_ups"
+
+    # sensor.ha_home_ups_battery_charge:
+    #   friendly_name: "04.010 - charge batterie"
+    #   package_order: 10
+    #   package_chapter: "04 home_ups"
+
+    # sensor.ha_home_ups_input_voltage:
+    #   friendly_name: "04.020 - tension d'entrée"
+    #   package_order: 20
+    #   package_chapter: "04 home_ups"
+
+
+
+    # sensor.ha_home_ups_load:
+    #   friendly_name: "04.030 - charge"
+    #   package_order: 30
+    #   package_chapter: "04 home_ups"
+
+    # sensor.ha_home_ups_status:
+    #   friendly_name: "04.040 - statut"
+    #   package_order: 40
+    #   package_chapter: "04 home_ups"
+
+
+    # sensor.ha_home_ups_status_data:
+    #   friendly_name: "04.050 - statut"
+    #   package_order: 50
+    #   package_chapter: "04 home_ups"
+
+
+
+
+
+
+
+
+
+    # ==================================================
+    # Mesures générales
+    # ==================================================
+
+    sensor.home_grid_main_current:
+      friendly_name: "00.000 - courant total"
+      package_order: 1
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_power:
+      friendly_name: "00.010 - puissance totale"
+      package_order: 10
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_phase_1_current:
+      friendly_name: "00.020 - courant phase 1"
+      package_order: 20
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_phase_2_current:
+      friendly_name: "00.030 - courant phase 2"
+      package_order: 30
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_phase_3_current:
+      friendly_name: "00.040 - courant phase 3"
+      package_order: 40
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_phase_1_power:
+      friendly_name: "00.050 - puissance phase 1"
+      package_order: 50
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_phase_2_power:
+      friendly_name: "00.060 - puissance phase 2"
+      package_order: 60
+      package_chapter: "00 home_grid"
+
+    sensor.home_grid_main_phase_3_power:
+      friendly_name: "00.070 - puissance phase 3"
+      package_order: 70
+      package_chapter: "00 home_grid"

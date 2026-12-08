@@ -1,0 +1,78 @@
+input_select:
+  sanilhac_buanderie_chauffe_eau_time_program_set_selection:
+    name: "sanilhac_buanderie_chauffe_eau_time_program_set_selection" 
+    icon: mdi:state-machine
+    options:                  
+      - "program_set_01"         
+      - "program_set_02"             
+      - "program_set_03"    
+      - "program_set_04"                      
+
+
+
+input_text:
+  sanilhac_buanderie_chauffe_eau_time_program_program_set_01:
+    name: "liste 01"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_chauffe_eau_time_program_program_set_02:
+    name: "liste 02"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_chauffe_eau_time_program_program_set_03:
+    name: "liste 03"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_chauffe_eau_time_program_program_set_04:
+    name: "liste 04"
+    icon: mdi:clock-start
+    max: 255
+    mode: text
+
+
+automation:
+  - alias: "sanilhac_buanderie_chauffe_eau_time_program_time_list_setup"
+    id: sanilhac_buanderie_chauffe_eau_time_program_time_list_setup
+    description: "Charge le contenu du champ input_text correspondant au program_set sélectionné vers input_text.sanilhac_buanderie_chauffe_eau_time_program_start_list"
+    trigger:
+      - trigger: time_pattern
+        minutes: "/1"
+        id: time_pattern
+      - trigger: homeassistant
+        event: start
+      - platform: state
+        entity_id: input_select.sanilhac_buanderie_chauffe_eau_time_program_set_selection
+      - trigger: state
+        entity_id:
+          - input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_01
+          - input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_02   
+          - input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_03
+          - input_text.sanilhac_buanderie_chauffe_eau_time_program_program_set_04
+    condition: []
+    action:
+      - variables:
+          nouvel_etat: >
+            {% set sel = states('input_select.sanilhac_buanderie_chauffe_eau_time_program_set_selection') %}
+            {{ states('input_text.sanilhac_buanderie_chauffe_eau_time_program_' ~ sel) }}
+          etat_actuel: >  
+            {{states('input_text.sanilhac_buanderie_chauffe_eau_time_program_start_list')}}             
+
+      - condition: template
+        value_template: >
+          {{ etat_actuel != nouvel_etat }}
+
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.sanilhac_buanderie_chauffe_eau_time_program_start_list
+        data:
+          value: >
+            {% set sel = states('input_select.sanilhac_buanderie_chauffe_eau_time_program_set_selection') %}
+            {{ states('input_text.sanilhac_buanderie_chauffe_eau_time_program_' ~ sel) }}
+    mode: single
+

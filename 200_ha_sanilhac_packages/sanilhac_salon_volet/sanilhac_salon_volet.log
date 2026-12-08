@@ -1,0 +1,20 @@
+=== Début du traitement - Mon Nov 23 05:32:47 CET 2026 ===
+Répertoire de travail : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet
+Remplacement de 'prefix' par 'sanilhac_salon_volet'
+--------------------------------------------------
+[INFO] Début de l'analyse du contenu des fichiers...
+[CONTENU] Modification : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml
+[CONTENU] Modification : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/2_prefix_arbitrator.yaml
+[CONTENU] Modification : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/9_prefix_arbitrator_customize.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/10_time_program/sanilhac_salon_volet--time_program.md
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/10_time_program/2_sanilhac_salon_volet_time_program.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/10_time_program/3_sanilhac_salon_volet_time_program_sets_selection.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/10_time_program/9_sanilhac_salon_volet_time_program_customize.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/10_time_program/1_sanilhac_salon_volet_time_program_package_sensor.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/10_time_program/8_sanilhac_salon_volet_time_program_scenes.yaml
+[INFO] Début du renommage des fichiers et dossiers...
+[RENOMMAGE] /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/1_prefixe_arbitrator_package_sensor.yaml -> /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/1_sanilhac_salon_volete_arbitrator_package_sensor.yaml
+[RENOMMAGE] /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/2_prefix_arbitrator.yaml -> /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/2_sanilhac_salon_volet_arbitrator.yaml
+[RENOMMAGE] /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/9_prefix_arbitrator_customize.yaml -> /root/homeassistant/packages/200_ha_sanilhac_packages/sanilhac_salon_volet/00_arbitrator/9_sanilhac_salon_volet_arbitrator_customize.yaml
+--------------------------------------------------
+=== Fin du traitement - Mon Nov 23 05:32:47 CET 2026 ===

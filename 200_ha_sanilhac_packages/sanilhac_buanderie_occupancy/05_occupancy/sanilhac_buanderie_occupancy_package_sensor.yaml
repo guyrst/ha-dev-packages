@@ -1,0 +1,39 @@
+template:
+  - sensor:
+      - name: "sanilhac_buanderie_occupancy_occupancy_package"
+        unique_id: sanilhac_buanderie_occupancy_occupancy_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "sanilhac_buanderie_occupancy"
+          sub_function_id: "occupancy"
+          request_on_state: "5_on"
+          request_off_state: "5_off"
+          is_disabled_state: "0_disable"
+
+          target_list: >
+             {{ [
+                  'input_text.sanilhac_buanderie_guirlande_arbitrator_request'
+                ] 
+                | to_json 
+              }}
+
+
+
+
+input_text:
+  sanilhac_buanderie_guirlande_arbitrator_request:
+    name: sanilhac_buanderie_guirlande_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+
+# input_text:
+#   function_2_arbitrator_request:
+#     name: function_2_arbitrator_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
+#     initial: "0_disable"

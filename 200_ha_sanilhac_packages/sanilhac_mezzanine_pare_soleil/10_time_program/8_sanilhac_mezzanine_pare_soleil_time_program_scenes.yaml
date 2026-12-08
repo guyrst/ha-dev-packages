@@ -1,0 +1,13 @@
+scene:
+  - name: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_enabled"
+    id: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_enabled"
+    entities:
+      automation.sanilhac_mezzanine_pare_soleil_time_program: "on"
+      input_boolean.sanilhac_mezzanine_pare_soleil_time_program_enabled: "on"
+
+  - name: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_disabled"
+    id: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_disabled"
+    entities:
+      automation.sanilhac_mezzanine_pare_soleil_time_program: "off"
+      input_boolean.sanilhac_mezzanine_pare_soleil_time_program_enabled: "off"
+      input_text.sanilhac_mezzanine_pare_soleil_time_program_arbitrator_request: "0_disable"

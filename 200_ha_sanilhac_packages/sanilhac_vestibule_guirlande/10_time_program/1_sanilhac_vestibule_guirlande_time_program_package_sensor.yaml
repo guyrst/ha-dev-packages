@@ -1,0 +1,13 @@
+template:
+  - sensor:
+      - name: "sanilhac_vestibule_guirlande_time_program_package"
+        unique_id: sanilhac_vestibule_guirlande_time_program_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "sanilhac_vestibule_guirlande"
+          sub_function_id: "time_program"
+          # request_on_state: "10_on"
+          # request_off_state: "10_off"
+          # is_disabled_state: "0_disable"
+

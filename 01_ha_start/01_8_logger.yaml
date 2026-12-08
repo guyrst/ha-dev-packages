@@ -1,0 +1,70 @@
+
+
+
+input_select:
+  ha_wide_log_level:
+    name: "ha_wide_log_level"
+    icon: mdi:file-document-outline
+    initial: "warning"
+    options:
+      - "debug"
+      - "info"
+      - "warning"
+      - "error"
+      - "critical"
+
+      
+automation:
+  - alias: "ha_wide_log_level_engine"
+    id: "ha_wide_log_level_engine"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_select.ha_wide_log_level
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.to_state.state in ['debug', 'info', 'warning', 'error', 'critical'] }}
+    actions:
+      - action: logger.set_level
+        data:
+          pkg: "{{ trigger.to_state.state }}"
+
+
+
+homeassistant:
+  customize:
+    input_select.ha_wide_log_level:
+      friendly_name: "selecteur de niveau de log"
+      package_order: 0
+      package_chapter: "01.8 pkg log" 
+      card_ui: "render_green_border" 
+
+    automation.ha_wide_log_level_engine:
+      friendly_name: "selection du log_level"
+      package_order: 10
+      package_chapter: "01.8 pkg log" 
+      card_ui: "render_navigate"
+
+
+
+
+
+# # action: system_log.write
+# # data:
+# #   message: Something went wrong
+# #   logger: pkg
+# #   level: debug
+
+
+# # action: logger.set_level
+# # data:
+# #   pkg: debug
+
+
+
+# action: system_log.write
+# data:
+#   message: message de test
+#   logger: pkg.sanilhac_sdb1_chauffe_eau
+#   level: info
