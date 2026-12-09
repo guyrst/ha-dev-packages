@@ -1,0 +1,6 @@
+# input_text:
+#   prefix_statistic_current_sensor:
+#     name: prefix_statistic_current_sensor
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text

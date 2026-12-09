@@ -1,0 +1,28 @@
+input_select:
+  prefix_log_level:
+    name: "prefix_log_level"
+    icon: mdi:file-document-outline
+    initial: "warning"
+    options:
+      - "debug"
+      - "info"
+      - "warning"
+      - "error"
+      - "critical"
+
+      
+automation:
+  - alias: "prefix_log_level_engine"
+    id: "prefix_log_level_engine"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_select.prefix_log_level
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.to_state.state in ['debug', 'info', 'warning', 'error', 'critical'] }}
+    actions:
+      - action: logger.set_level
+        data:
+          pkg.prefix: "{{ trigger.to_state.state }}"

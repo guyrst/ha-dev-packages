@@ -1,0 +1,105 @@
+input_boolean:
+    prefix_slave_enabled:
+      name: "prefix_slave_enabled"
+
+input_text:
+  prefix_slave_master_entity:
+    name: prefix_slave_master_entity
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_slave_master_current_sensor_entity:
+    name: prefix_slave_master_current_sensor_entity
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_slave_entity:
+    name: prefix_slave_entity
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+
+input_number:
+  prefix_slave_master_current_threshold:
+    name: "prefix_slave_master_current_threshold"
+    min: 0
+    max: 45 
+    step: 1
+    mode: box
+    unit_of_measurement: A
+
+  prefix_slave_master_current_offset:
+    name: "prefix_slave_master_current_offset"
+    min: 0
+    max: 45 
+    step: 1
+    mode: box
+    initial: 0
+    unit_of_measurement: A
+
+
+
+template:
+  sensor:
+    - name: "prefix_slave_state"
+      unique_id: "prefix_slave_state"
+      icon: mdi:code-braces
+      state: >-
+        {% set master_entity = states('input_text.prefix_slave_master_entity') %}
+        {% set current_sensor = states('input_text.prefix_slave_master_current_sensor_entity') %}
+        {% set master_current = 
+            (states('input_number.prefix_slave_master_current_offset') | float(0))
+            +
+            (states(current_sensor) | float(0))
+        %}
+        {% set threshold = states('input_number.prefix_slave_master_current_threshold') | float(0) %}
+
+        {% if master_current <= threshold %}
+          on
+        {% else %}
+          off
+        {% endif %}
+
+automation:
+  - alias: prefix_slave_engine
+    id: prefix_slave_engine
+    description: "gestion de l'équipement esclave"
+
+    triggers:
+      - trigger: homeassistant
+        event: start
+
+      - trigger: state
+        entity_id: 
+          - sensor.prefix_slave_state
+
+      - trigger: time_pattern
+        minutes: "/1"
+        id: time_pattern
+    conditions:
+      - condition: state
+        entity_id: input_boolean.prefix_slave_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: sensor.prefix_slave_state
+                state: "on"
+            sequence:
+              - action: homeassistant.turn_on
+                data:
+                  entity_id: "{{ states('input_text.prefix_slave_entity') }}"
+
+          - conditions:
+              - condition: state
+                entity_id: sensor.prefix_slave_state
+                state: "off"
+            sequence:
+              - action: homeassistant.turn_off
+                data:
+                  entity_id: "{{ states('input_text.prefix_slave_entity') }}"

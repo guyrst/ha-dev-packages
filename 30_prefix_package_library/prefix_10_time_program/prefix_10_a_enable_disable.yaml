@@ -1,0 +1,73 @@
+
+
+
+
+
+
+
+input_boolean:
+  prefix_time_program_enabled:
+    name: "prefix_time_program_enabled"
+    icon: mdi:check-circle-outline
+
+automation:
+  - alias: prefix_time_program_disable_request
+    id: "prefix_time_program_disable_request"
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.prefix_time_program_enabled
+      - trigger: homeassistant
+        event: start
+    conditions:  
+      []
+    actions:
+      - variables:
+          disable_state_request: >
+            {{states('input_text.prefix_time_program_disable_request')}} 
+          is_enabled: >
+            {{ states('input_boolean.prefix_time_program_enabled')}}
+          request_is: >
+            {{states('input_text.prefix_time_program_arbitrator_request')}}
+
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: >
+                  {{
+                    is_enabled == 'on' 
+                  }}
+            sequence:
+              []
+          - conditions:
+              - condition: template
+                value_template: >
+                  {{
+                    is_enabled == 'off' and (request_is == disabled_state_request)
+                  }}
+            sequence:
+              []
+          - conditions:        
+              - condition: template
+                value_template: >
+                  {{
+                    is_enabled == 'off' and (request_is != disabled_state_request)
+                  }}
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_time_program_arbitrator_request
+                data:
+                  value: "{{ disable_state_request }}"    
+        default:
+          - action: system_log.write
+            data:
+              level: error
+              logger: pkg.prefix
+              message: >-
+                CHOOSE_DEFAULT | 
+                [{{this.attributes.id | replace('prefix'~'_','')}}] | 
+                disable_state_request: {{disable_state_request}} | 
+                is_enabled: {{ is_enabled}} |
+                request_is: {{request_is}}

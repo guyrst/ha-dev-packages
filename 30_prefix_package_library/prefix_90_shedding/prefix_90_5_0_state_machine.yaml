@@ -1,0 +1,20 @@
+input_select:
+  prefix_shedding_state_machine:
+    name: "prefix_shedding_state_machine" 
+    icon: mdi:state-machine
+    options:
+      - "idle"                      # 1
+#      - "overload_process"          # état fugitif           # 3
+      - "shedding_arbitration"      # 4
+      - "shed"                      # 5
+      - "reconnection_process"      # état fugitif
+#      - "reconnection_arbitration"  # 
+      - "disabled"                  # 9 idle <-> disabled => disabled_transition.yaml
+      - "error_enabled_disabled"
+    initial: idle
+
+input_boolean:
+  prefix_shedding_dry_run:
+    name: "prefix_shedding_dry_run"
+    icon: mdi:shield-bug-outline
+

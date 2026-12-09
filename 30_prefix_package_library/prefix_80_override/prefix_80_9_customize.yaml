@@ -1,0 +1,65 @@
+
+
+homeassistant:
+  customize:
+    input_boolean.prefix_override_enabled:
+      friendly_name: "#80.000 autorisation override"
+      package_order: 0
+      package_chapter: "80-override"
+
+    input_datetime.prefix_override_timer_value:
+      friendly_name: "#80.010 durée override"
+      package_order: 10
+      package_chapter: "80-override"
+      card_ui: "render_green_border" 
+
+    input_text.prefix_override_request_on_state:
+      friendly_name: "#80.020 requête état ON"
+      package_order: 20
+      package_chapter: "80-override"
+      card_ui: "render_green_border" 
+
+    input_text.prefix_override_request_off_state:
+      friendly_name: "#80.030 requête état OFF"
+      package_order: 30
+      package_chapter: "80-override"
+      card_ui: "render_green_border" 
+
+    input_text.prefix_override_request_disable_state:
+      friendly_name: "#80.040 requête état DISABLED"
+      package_order: 40
+      package_chapter: "80-override"
+      card_ui: "render_green_border" 
+
+    input_text.prefix_override_arbitrator_request:
+      friendly_name: "#80.045 override request"
+      package_order: 45
+      package_chapter: "80-override"
+   
+
+    timer.prefix_override_timer:
+      friendly_name: "#80.050 timer override"
+      package_order: 50
+      package_chapter: "80-override"
+
+
+    automation.prefix_override_engine:
+      friendly_name: "#80.060 logique de commande"
+      package_order: 60
+      package_chapter: "80-override"
+      card_ui: "render_navigate"
+
+    script.prefix_override_toggle:
+      friendly_name: "#80.070 override on/off"
+      package_order: 70
+      package_chapter: "80-override"
+
+    # scene.prefix_override_scene_mode_enabled:
+    #   friendly_name: activer mode-forcé
+    #   package_order: 20
+    #   package_chapter: "80-override"
+
+    # scene.prefix_override_scene_mode_disabled:
+    #   friendly_name: désactiver mode-forcé
+    #   package_order: 25
+    #   package_chapter: "80-override"

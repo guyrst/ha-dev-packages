@@ -1,0 +1,9 @@
+# template:
+#   - sensor:
+#       - name: "prefix_statistic_package"
+#         unique_id: prefix_statistic_package
+#         icon: mdi:package-variant-closed
+#         state: "loaded"
+#         attributes:
+#           entity: "prefix"
+#           sub_function_id: "statistic"

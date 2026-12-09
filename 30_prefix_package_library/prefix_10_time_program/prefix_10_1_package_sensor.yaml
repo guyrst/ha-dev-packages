@@ -1,0 +1,15 @@
+template:
+  - sensor:
+      - name: "prefix_time_program_package"
+        unique_id: prefix_time_program_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "prefix"
+          sub_function_id: "time_program"
+          friendly_name: "programme horaire"
+          regex: "prefix_time_program"
+          # request_on_state: "10_on"
+          # request_off_state: "10_off"
+          # is_disabled_state: "0_disable"
+

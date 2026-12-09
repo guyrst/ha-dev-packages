@@ -1,0 +1,17 @@
+template:
+  - sensor:
+      - name: "prefix_shedding_package"
+        unique_id: prefix_shedding_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "prefix"
+          sub_function_id: "shedding"
+          friendly_name: "délestage"
+          regex: "prefix_shedding"
+          # request_on_state: "90_off"
+          # request_off_state: "0_disable"          
+          # home_grid_current_sensor: "sensor.home_grid_main_current"
+          # home_grid_load_factor: "sensor.home_grid_main_current_load_factor"
+          # load_current_sensor: "sensor.sanilhac_sdb1_chauffe_eau_current"
+          # load_forecast_current: 5

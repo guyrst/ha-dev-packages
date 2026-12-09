@@ -1,0 +1,156 @@
+
+
+input_text:
+  prefix_shedding_arbitrator_request:
+    name: prefix_shedding_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  prefix_shedding_request_on_state:
+    name: prefix_shedding_request_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+  prefix_shedding_request_off_state:
+    name: prefix_shedding_request_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_shedding_request_disable_state:
+    name: prefix_shedding_request_disable_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_shedding_home_grid_current_sensor:
+    name: prefix_shedding_home_grid_current_sensor
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_shedding_load_current_sensor:
+    name: prefix_shedding_load_current_sensor
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_shedding_sequence_id:
+    name: prefix_shedding_sequence_id
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "none"
+
+
+#
+# permet le test en temps réel en ajoutant/supprimant un offset au courant réel.
+#
+input_number:
+  prefix_shedding_grid_offset:
+    name: "prefix_shedding_grid_offset"
+    min: -60
+    max: +60 
+    step: 1
+    initial: 0
+    mode: box
+    unit_of_measurement: A
+
+  prefix_shedding_grid_max_current:
+    name: "prefix_shedding_grid_max_current"
+    min: -60
+    max: +60 
+    step: 1
+    mode: box
+    unit_of_measurement: A
+
+
+
+
+  prefix_shedding_load_offset:
+    name: "prefix_shedding_load_offset"
+    min: -60
+    max: +60 
+    step: 1
+    initial: 0
+    mode: box
+    unit_of_measurement: A
+
+  prefix_shedding_load_max_current:
+    name: "prefix_shedding_load_max_current"
+    min: 0
+    max: +60 
+    step: 1
+    mode: box
+    unit_of_measurement: A
+
+  prefix_shedding_high_threshold:
+    name: "prefix_shedding_high_threshold"
+    min: 0
+    max: +100
+    step: 5
+    mode: box
+    unit_of_measurement: "%"
+
+  prefix_shedding_low_threshold:
+    name: "prefix_shedding_low_threshold"
+    min: 0
+    max: +100 
+    step: 5
+    mode: box
+    unit_of_measurement: "%"
+
+
+
+template:
+  - sensor:
+      - name: "prefix_shedding_grid_sum_current"
+        unique_id: "prefix_shedding_grid_sum_current"
+        state: >
+          {{
+            states(states('input_text.prefix_shedding_home_grid_current_sensor')) | float(0)
+            +
+            states('input_number.prefix_shedding_grid_offset') | float(0)
+          }}
+
+      - name: "prefix_shedding_load_sum_current" 
+        unique_id: "prefix_shedding_load_sum_current"
+        state: >  
+          {{
+            states(states('input_text.prefix_shedding_load_current_sensor')) | float(0)
+            +
+            states('input_number.prefix_shedding_load_offset') | float(0)
+          }}
+
+      - name: "prefix_shedding_threshold_live_load_factor"
+        unique_id: prefix_shedding_threshold_live_load_factor
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: >
+          {% set current = states('sensor.prefix_shedding_grid_sum_current') | float(0) %}
+          {% set maximum = states('input_number.prefix_shedding_grid_max_current') | float(0) %}
+          {% if maximum > 0 %}
+            {% set factor = (current / maximum * 100) | round(0) %}
+            {{ [[(factor / 5) | round(0) * 5, 0] | max, 200] | min }}
+          {% else %}
+            0
+          {% endif %}
+
+      - name: "prefix_shedding_threshold_forecasted_load_factor"
+        unique_id: prefix_shedding_threshold_forecasted_load_factor
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: >
+          {% set current = states('sensor.prefix_shedding_grid_sum_current') | float(0) %}
+          {% set forecast_load_current = states('input_number.prefix_shedding_load_max_current') | float(0) %}          
+          {% set maximum = states('input_number.prefix_shedding_grid_max_current') | float(0) %}
+          {% if maximum > 0 %}
+            {% set factor = ((current + forecast_load_current) / maximum * 100) | round(0) %}
+            {{ [[(factor / 5) | round(0) * 5, 0] | max, 100] | min }}
+          {% else %}
+            0
+          {% endif %}

@@ -1,0 +1,113 @@
+
+input_boolean:
+  prefix_shedding_enabled:
+    name: "prefix_shedding_enabled"
+    icon: mdi:check-circle-outline
+
+
+automation:
+  - alias: prefix_shedding_state_change_watcher
+    id: "prefix_shedding_state_change_watcher"
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_select.prefix_shedding_state_machine
+          - input_boolean.prefix_shedding_enabled
+          - input_boolean.prefix_shedding_dry_run
+          - input_text.prefix_shedding_arbitrator_request
+          - timer.prefix_shedding_idle_transition_timer
+          - sensor.prefix_shedding_grid_sum_current
+          - sensor.prefix_shedding_load_sum_current
+          - sensor.prefix_shedding_threshold_live_load_factor
+          - sensor.prefix_shedding_threshold_forecasted_load_factor
+          - input_text.prefix_shedding_sequence_id
+    conditions:
+      - condition: template
+        value_template: >
+          {{
+            is_state('input_boolean.prefix_shedding_enabled', 'on')
+            or (trigger.entity_id | default('') == 'input_boolean.prefix_shedding_enabled')
+          }}
+
+    actions:
+      #
+      #
+      # lecture puis \s*\|\s* par \n + 4 espaces
+      - action: system_log.write
+        data:
+          level: info
+          logger: pkg.prefix
+          message: >-
+            {%- set attrs = trigger.to_state.attributes if trigger.to_state is defined and trigger.to_state.attributes is defined else {} -%}
+            {%- set ent = trigger.from_state.entity_id.split('.')[1] | replace('prefix_', '...') if trigger.from_state.entity_id is defined else 'n/a' -%}
+            {%- set old_s = trigger.from_state.state if trigger.from_state is defined and trigger.from_state is not none else 'n/a' -%}
+            {%- set new_s = trigger.to_state.state if trigger.to_state is defined and trigger.to_state is not none else 'n/a' -%}
+            {%- set attr_txt = attrs if attrs | length > 0 else 'none' -%}
+            {{ this.attributes.id | replace('prefix_', '...') }}:| - entity: {{ ent }} | - from: {{ old_s }} | - to: {{ new_s }} | - attrs: {{ attr_txt }}
+
+
+
+
+
+
+  - alias: prefix_shedding_disable_request
+    id: "prefix_shedding_disable_request"
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.prefix_shedding_enabled
+      - trigger: homeassistant
+        event: start
+    conditions:  
+      []
+    actions:
+      - variables:
+          disable_state_request: >
+            {{states('input_text.prefix_shedding_request_disable_state')}} 
+          is_enabled: >
+            {{ states('input_boolean.prefix_shedding_enabled')}}
+          request_is: >
+            {{states('input_text.prefix_shedding_arbitrator_request')}}
+
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: >
+                  {{
+                    is_enabled == 'on' 
+                  }}
+            sequence:
+              []
+          - conditions:
+              - condition: template
+                value_template: >
+                  {{
+                    is_enabled == 'off' and (request_is == disabled_state_request)
+                  }}
+            sequence:
+              []
+          - conditions:        
+              - condition: template
+                value_template: >
+                  {{
+                    is_enabled == 'off' and (request_is != disabled_state_request)
+                  }}
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_shedding_arbitrator_request
+                data:
+                  value: "{{ disable_state_request }}"    
+        default:
+          - action: system_log.write
+            data:
+              level: error
+              logger: pkg.prefix
+              message: >-
+                CHOOSE_DEFAULT | 
+                [{{this.attributes.id | replace('prefix'~'_','')}}] | 
+                disable_state_request: {{disable_state_request}} | 
+                is_enabled: {{ is_enabled}} |
+                request_is: {{request_is}}

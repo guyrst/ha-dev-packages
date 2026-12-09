@@ -1,0 +1,126 @@
+homeassistant:
+  customize:
+    sensor.prefix_arbitrator_package:
+      friendly_name: "#00.005 package"
+      package_order: 5
+      package_chapter: "00.0 arbitrator"  
+
+    input_boolean.prefix_arbitrator_enabled:
+      friendly_name: "#00.007 enabled/disabled"
+      package_order: 7
+      package_chapter: "00.0 arbitrator"            
+      card_ui: "render_green_border" 
+
+    input_text.prefix_target:
+      friendly_name: "#00.010  target id"
+      package_order: 10
+      package_chapter: "00.0 arbitrator"
+      card_ui: "render_green_border" 
+      card_target: true
+      
+    sensor.prefix_target_state:
+      friendly_name: "#00.012  target state"
+      package_order: 12
+      package_chapter: "00.0 arbitrator"
+  
+
+    input_text.prefix_target_friendly_name: 
+      friendly_name: "#00.015 target friendly_name"
+      package_order: 15
+      package_chapter: "00.0 arbitrator" 
+      card_ui: "render_green_border" 
+
+    input_text.prefix_arbitrator_test_01_arbitrator_request:
+      friendly_name: "#00.020 requête de test N°1"
+      package_order: 20
+      package_chapter: "00.0 arbitrator"
+
+    input_text.prefix_arbitrator_test_02_arbitrator_request:
+      friendly_name: "#00.030 requête de test N°2"
+      package_order: 30
+      package_chapter: "00.0 arbitrator"
+
+    input_text.prefix_arbitrator_fallback_arbitrator_request:
+      friendly_name: "#00.035 requête de secours"
+      package_order: 35
+      package_chapter: "00.0 arbitrator"
+      card_ui: "render_green_border" 
+
+    input_text.prefix_arbitrator_winning_request:
+      friendly_name: "arbitrator_winning_request"
+      package_order: 37
+      package_chapter: "00.0 arbitrator"
+
+
+    # input_text.prefix_arbitrator_force_on_request:
+
+
+
+
+    input_boolean.prefix_arbitrator_synchro:
+      friendly_name: "#00.040 synchro minute"
+      package_order: 40
+      package_chapter: "00.0 arbitrator"
+
+
+    automation.prefix_arbitrator_engine:
+      friendly_name: "#00.050 - engine"
+      package_order: 50
+      package_chapter: "00.0 arbitrator"
+      card_ui: "render_navigate"
+
+    # automation.prefix_arbitrator_startup_engine:
+    #   friendly_name: 60) - initialisation contextuelle
+    #   package_order: 60
+    #   package_chapter: "00.0 arbitrator"
+    #   card_id: "render_navigate"
+
+    scene.prefix_arbitrator_scene_mode_enabled:
+      friendly_name: "#00.070 mode enabled"
+      package_order: 70
+      package_chapter: "00.0 arbitrator"
+
+    scene.prefix_arbitrator_scene_mode_disabled:
+      friendly_name: "#00.080 mode disabled"
+      package_order: 80
+      package_chapter: "00.0 arbitrator"
+
+    scene.prefix_arbitrator_scene_mode_parameters:
+      friendly_name: "#00.090 mode parameters"
+      package_order: 90
+      package_chapter: "00.0 arbitrator"
+
+
+    sensor.prefix_arbitrator_request_change:
+      friendly_name: "#00.100  request_list"
+      package_order: 100
+      package_chapter: "00.0 arbitrator"
+
+
+    input_select.prefix_log_level:
+      friendly_name: "log_level"
+      package_order: 110
+      package_chapter: "00.0 arbitrator"  
+
+    automation.prefix_log_level_engine:
+      friendly_name: "log_level - engine"
+      package_order: 120
+      package_chapter: "00.0 arbitrator"
+      card_ui: "render_navigate"
+
+    automation.prefix_arbitrator_state_change_watcher:  
+      friendly_name: "watcher - engine"
+      package_order: 130
+      package_chapter: "00.0 arbitrator"
+      card_ui: "render_navigate"
+
+    input_select.prefix_arbitrator_sub_function:
+      friendly_name: "sub_function"
+      package_order: 140
+      package_chapter: "00.0 arbitrator"
+
+    automation.prefix_arbitrator_sync_select_options:
+      friendly_name: "sync select options"
+      package_order: 150
+      package_chapter: "00.0 arbitrator"
+      card_ui: "render_navigate"

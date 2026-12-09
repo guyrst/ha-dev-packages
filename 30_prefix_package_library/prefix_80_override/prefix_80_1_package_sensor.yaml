@@ -1,0 +1,9 @@
+template:
+  - sensor:
+      - name: "prefix_override_package"
+        unique_id: prefix_override_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "prefix"
+          sub_function_id: "override"

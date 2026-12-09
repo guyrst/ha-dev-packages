@@ -1,0 +1,43 @@
+input_text:
+  prefix_detector_sensor_entity:
+    name: prefix_detector_sensor_entity
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_detector_sensor_on_state:
+    name: prefix_detector_sensor_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_detector_sensor_off_state:
+    name: prefix_detector_sensor_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_detector_request_on_state:
+    name: prefix_detector_request_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_detector_request_off_state:
+    name: prefix_detector_request_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_detector_request_disable_state:
+    name: prefix_detector_request_disable_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_detector_arbitrator_request:
+    name: prefix_detector_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+

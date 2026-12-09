@@ -1,0 +1,11 @@
+template:
+  - sensor:
+      - name: "prefix_detector_package"
+        unique_id: prefix_detector_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "prefix"
+          sub_function_id: "detector"
+          friendly_name: "capteur associé"
+          regex: "prefix_detector"

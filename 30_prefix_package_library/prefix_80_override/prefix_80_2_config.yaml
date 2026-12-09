@@ -1,0 +1,47 @@
+
+input_boolean:
+    prefix_override_enabled:
+      name: "prefix_override_enabled"
+
+
+input_text:
+  prefix_override_arbitrator_request:
+    name: prefix_override_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  prefix_override_request_on_state:  
+    name: prefix_override_request_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_override_request_off_state:  
+    name: prefix_override_request_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_override_request_disable_state:  
+    name: prefix_override_request_disable_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+input_datetime:
+  prefix_override_timer_value:
+    name: "prefix_override_timer_value"
+    has_date: false
+    has_time: true
+    initial: "01:00"
+
+timer:
+  prefix_override_timer:
+    name: "prefix_override_timer"
+    icon: mdi:timer-outline
+    duration: "01:00:00" # Valeur initiale (HH:MM:SS)
+    restore: true
+
+

@@ -1,0 +1,75 @@
+automation:
+  - alias: "prefix_detector_engine"
+    id: "prefix_detector_engine"
+    mode: restart
+    description: ""
+    triggers:
+      - trigger: template
+        value_template: >
+          {% set ent = states('input_text.prefix_detector_sensor_entity') %}
+          {{ ent != '' and states(ent) == states('input_text.prefix_detector_sensor_on_state') }}
+        id: "on"
+
+      - trigger: template
+        value_template: >
+          {% set ent = states('input_text.prefix_detector_sensor_entity') %}
+          {{ ent != '' and states(ent) == states('input_text.prefix_detector_sensor_off_state') }}
+        id: "off"
+
+      - trigger: homeassistant
+        event: start
+        id: "ha_start"
+
+    conditions:
+      - condition: state
+        entity_id: input_boolean.prefix_detector_enabled
+        state: "on"
+
+    actions:
+      - variables:
+          sensor_ent: "{{ states('input_text.prefix_detector_sensor_entity') }}"
+          sensor_val: >-
+            {% set ent = states('input_text.prefix_detector_sensor_entity') %}
+            {{ states(ent) if ent != '' else 'unknown' }}
+          is_enabled: "{{ is_state('input_boolean.prefix_detector_enabled', 'on') }}"
+          on_request: "{{ states('input_text.prefix_detector_request_on_state') }}"
+          off_request: "{{ states('input_text.prefix_detector_request_off_state') }}"
+          is_disabled_request: "{{ states('input_text.prefix_detector_request_disable_state') }}"
+          etat_actuel: "{{ states('input_text.prefix_detector_arbitrator_request') }}"
+          detector_state_is_on: "{{ sensor_val == states('input_text.prefix_detector_sensor_on_state') }}"
+          detector_state_is_off: "{{ sensor_val == states('input_text.prefix_detector_sensor_off_state') }}"
+
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ detector_state_is_on and etat_actuel != on_request }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_detector_arbitrator_request
+                data:
+                  value: "{{ on_request }}"
+
+          - conditions:
+              - condition: template
+                value_template: "{{ detector_state_is_off and etat_actuel != off_request }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_detector_arbitrator_request
+                data:
+                  value: "{{ off_request }}"
+
+        default:
+          - action: system_log.write
+            data:
+              level: warning
+              logger: pkg.prefix
+              message: >-
+                NO_TRANSITION |
+                trigger_id: {{ trigger.id | default('none') }} |
+                sensor_ent: {{ sensor_ent }} |
+                sensor_val: {{ sensor_val }} |
+                etat_actuel: {{ etat_actuel }} |
+                on_request: {{ on_request }} |
+                off_request: {{ off_request }}

@@ -1,0 +1,63 @@
+type: vertical-stack
+cards:
+  - type: custom:button-card
+    layout: icon_name_state
+    grid_options:
+      columns: full
+      rows: auto
+    entity: switch.prefix
+    show_state: true
+    show_icon: true
+    icon: mdi:target
+    styles:
+      card:
+        - height: 48px
+        - padding: 0px 16px
+        - display: flex
+        - align-items: center
+      grid:
+        - grid-template-columns: auto 1fr auto
+        - align-items: center
+      img_cell:
+        - justify-content: flex-start
+        - width: 32px
+      icon:
+        - width: 24px
+        - height: 24px
+      name:
+        - justify-self: start
+        - font-weight: bold
+        - font-size: 15px
+        - margin-left: 8px
+      state:
+        - justify-self: end
+        - font-size: 14px
+        - opacity: "0.8"
+
+
+  - type: entities
+    entities:
+      - entity: input_select.prefix_arbitrator_sub_function
+
+  - type: entities
+    entities:
+      - entity: input_text.prefix_arbitrator_winning_request
+
+
+  - type: custom:auto-entities
+    card:
+      type: entities
+      show_header_toggle: false
+      card_mod:
+        style: |
+          ha-card {
+            max-height: 1000px;
+            overflow-y: auto;
+            overflow-x: hidden;
+          }
+    filter:
+      template: >-
+        {% import 'dashboard_tech.jinja' as tech %} {% set regex_str =
+        states('input_text.ha_wide_displayer_02') %} {{
+        tech.render_regex_filter(regex_str,true) }}
+

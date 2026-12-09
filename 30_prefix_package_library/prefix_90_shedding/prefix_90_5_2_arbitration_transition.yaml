@@ -1,0 +1,51 @@
+automation:
+  alias: "prefix_shedding_arbitration_transition"
+  id: "prefix_shedding_arbitration_transition"
+  mode: single
+  description: >
+    decision
+  triggers:
+    - trigger: state
+      entity_id: input_select.prefix_shedding_state_machine
+      from: "idle"
+      to: "shedding_arbitration"
+  conditions:
+    - condition: state
+      entity_id: input_boolean.prefix_shedding_enabled
+      state: "on" 
+  actions:
+    - variables:
+        grid_load_factor: >
+          {{ states('sensor.prefix_shedding_threshold_live_load_factor') | float(0)}}
+
+        load_current: >
+          {{ states('sensor.prefix_shedding_load_sum_current') | float(0) }}  
+
+        high_threshold: >
+          {{ states('input_number.prefix_shedding_high_threshold') | float(0)}}
+
+        state_to_go: >
+          {% if load_current < 1 %}
+            {{ "idle" }}
+          {% elif grid_load_factor <  high_threshold %}  
+            {{ "idle" }}
+          {% else %} 
+            {{ "shed" }}
+          {% endif %} 
+
+    # - action: system_log.write
+    #   data:
+    #     level: debug
+    #     logger: pkg.prefix
+    #     message: >-
+    #       TRACE PASSAGE |
+    #       [{{this.attributes.id | replace('prefix'~'_','')}}] |
+
+
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.prefix_shedding_state_machine
+      data:
+        option: "{{ state_to_go }}"
+
+

@@ -1,0 +1,56 @@
+automation:
+  - id: prefix_override_engine
+    alias: "prefix_override_engine"
+    description: "Remet l'override à false lorsque le timer arrive à expiration."
+    triggers:
+      - trigger: state
+        entity_id: 
+          - timer.prefix_override_timer
+          - input_boolean.prefix_override_enabled
+
+      - trigger: homeassistant
+        event: start
+
+
+    conditions:
+      []
+    actions:
+      - variables:
+          is_enabled: >
+            {{ is_state('input_boolean.prefix_override_enabled', 'on') }} 
+          timer_state: >
+            {{states('timer.prefix_override_timer')}} 
+
+          on_request: > 
+            {{states('input_text.prefix_override_request_on_state')}} 
+
+          off_request: > 
+            {{states('input_text.prefix_override_request_off_state')}} 
+
+          disable_request: > 
+            {{states('input_text.prefix_override_request_disable_state')}} 
+
+          present_request: >
+            {{states('input_text.prefix_override_arbitrator_request')}} 
+
+          desired_request: >
+            {% if not is_enabled %}
+              {{ disable_request }}
+            {% elif timer_state == 'active' %}
+              {{ on_request }}
+            {% elif timer_state == 'idle' %}
+              {{ off_request }}
+            {% else %}
+              {{ disable_request }}
+            {% endif %}
+  
+      - condition: template
+        value_template: "{{ present_request != desired_request }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.prefix_override_arbitrator_request
+        data:
+          value: "{{ desired_request }}"   
+
+
+

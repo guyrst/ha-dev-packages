@@ -1,0 +1,13 @@
+scene:
+  - name: "prefix_override_scene_mode_enabled"
+    id: "prefix_override_scene_mode_enabled"
+    entities:
+      automation.prefix_override_timer_end: "on"
+      input_boolean.prefix_override_enabled: "on"
+
+  - name: "prefix_override_scene_mode_disabled"
+    id: "prefix_override_scene_mode_disabled"
+    entities:
+      automation.prefix_override_timer_end: "off"
+      input_boolean.prefix_override_enabled: "off"
+      input_boolean.prefix_override_flag: "off"

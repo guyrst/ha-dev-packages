@@ -1,0 +1,22 @@
+
+scene:
+  - name: "prefix_arbitrator_scene_mode_enabled"
+    id: "prefix_arbitrator_scene_mode_enabled"
+    entities:
+      automation.prefix_arbitrator_engine: "on"
+
+  - name: "prefix_arbitrator_scene_mode_disabled"
+    id: "prefix_arbitrator_scene_mode_disabled"
+    entities:
+      automation.prefix_arbitrator_engine: "off"
+
+  - name: "prefix_arbitrator_scene_mode_parameters"
+    id: "prefix_arbitrator_scene_mode_parameters"
+    entities:
+      input_text.ha_wide_displayer_01: "prefix"
+      input_text.ha_wide_displayer_02: "switch.prefix"
+
+  # - name: "prefix_arbitrator_scene_force_on"
+  #   id: "prefix_arbitrator_scene_force_on"
+
+

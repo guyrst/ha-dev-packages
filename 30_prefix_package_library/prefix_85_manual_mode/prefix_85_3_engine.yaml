@@ -1,0 +1,48 @@
+automation:
+  - alias: prefix_manual_mode_engine
+    id: "prefix_manual_mode_engine"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_select.prefix_manual_mode_selection
+
+    conditions: []
+
+    actions:
+      - variables:
+          on_request: "{{ states('input_text.prefix_manual_mode_request_on_state') | default('0_disable', true) }}"
+          off_request: "{{ states('input_text.prefix_manual_mode_request_off_state') | default('0_disable', true) }}"
+          disable_request: "{{ states('input_text.prefix_manual_mode_request_disable_state') | default('0_disable', true) }}"
+          selection: "{{ states('input_select.prefix_manual_mode_selection') | default('disable', true) }}"
+          current_request: "{{ states('input_text.prefix_manual_mode_arbitrator_request') | default('', true) }}"
+
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ selection == 'disable' and current_request != disable_request }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_manual_mode_arbitrator_request
+                data:
+                  value: "{{ disable_request }}"
+
+          - conditions:
+              - condition: template
+                value_template: "{{ selection == 'on' and current_request != on_request }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_manual_mode_arbitrator_request
+                data:
+                  value: "{{ on_request }}"
+
+          - conditions:
+              - condition: template
+                value_template: "{{ selection == 'off' and current_request != off_request }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.prefix_manual_mode_arbitrator_request
+                data:
+                  value: "{{ off_request }}"

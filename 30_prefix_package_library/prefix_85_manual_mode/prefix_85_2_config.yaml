@@ -1,0 +1,35 @@
+input_select:
+  prefix_manual_mode_selection:
+    name: "prefix_manual_mode_selection" 
+    icon: mdi:state-machine
+    options:                  
+      - "on"         
+      - "off"             
+      - "disable"    
+    initial: "disable"               
+
+input_text:
+  prefix_manual_mode_arbitrator_request:
+    name: prefix_manual_mode_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  prefix_manual_mode_request_on_state:  
+    name: prefix_manual_mode_request_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_manual_mode_request_off_state:  
+    name: prefix_manual_mode_request_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_manual_mode_request_disable_state:  
+    name: prefix_manual_mode_request_disable_state
+    icon: mdi:text-box
+    max: 255
+    mode: text

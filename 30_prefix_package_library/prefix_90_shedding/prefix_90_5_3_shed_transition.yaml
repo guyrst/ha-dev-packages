@@ -1,0 +1,201 @@
+automation:
+  - alias: "prefix_shedding_shed_transition"
+    id: "prefix_shedding_shed_transition"
+    mode: restart
+
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.prefix_shedding_enabled
+          - sensor.prefix_shedding_threshold_forecasted_load_factor
+
+      - trigger: homeassistant
+        event: start
+
+      # - trigger: time_pattern
+      #   minutes: "/1"
+      #   id: "time_pattern"
+
+    conditions:
+        - condition: template
+          value_template: >
+            {{
+              states('input_select.prefix_shedding_state_machine') in ['shed']
+            }}
+
+        - condition: template
+          value_template: > 
+            {{
+              states('sensor.prefix_shedding_threshold_forecasted_load_factor') | float(0)
+              <=
+              states('input_number.prefix_shedding_low_threshold') | float(0)
+            }}       
+
+    actions:
+      - variables:
+          tempos:
+            95: [960, 2000]
+            90: [480, 960]
+            85: [240, 480]
+            80: [120, 240]
+            75: [60, 120]
+            70: [40, 80]
+            65: [35, 70]
+            60: [30, 60]
+            55: [25, 50]
+            50: [20, 40]
+            45: [75, 125]
+            40: [30, 60]
+            35: [5, 30]
+            30: [0, 5]
+            25: [0, 0]
+            20: [0, 0]
+            15: [0, 0]
+            10: [0, 0]
+            0: [0, 0]
+          load_factor: >
+            {{ states('sensor.prefix_shedding_threshold_forecasted_load_factor') | int(0) }}
+          delay_min: >
+            {{ tempos.get(load_factor | int, [123,1234])[0] }}
+          delay_max: >
+            {{ tempos.get(load_factor | int, [123,1234])[1] }}
+          delay_to_go: >
+            {{ range(delay_min | int, delay_max | int + 1) | random }}
+          duration_string: >
+            {% set s = delay_to_go | int %}
+              {{ "%02d:%02d:%02d" | format(
+                  s // 3600,
+                  (s % 3600) // 60,
+                  s % 60
+                ) }}
+
+      - action: timer.cancel
+        target:
+          entity_id: timer.prefix_shedding_shed_timer
+
+      # - action: system_log.write
+      #   data:
+      #     level: debug
+      #     logger: pkg.prefix
+      #     message: >-
+      #       [{{this.attributes.id | replace('prefix'~'_','')}}] |
+      #       state_machine: {{states('input_select.prefix_shedding_state_machine')}} | 
+      #       forecasted_load_factor: {{load_factor}}% | 
+      #       timer_duration: {{duration_string}}
+
+      - action: timer.start
+        target:
+          entity_id: timer.prefix_shedding_shed_timer
+        data:
+          duration: "{{ duration_string }}"
+
+
+
+
+
+
+
+
+
+
+  - alias: "prefix_shedding_shed_transition_abort"
+    id: "prefix_shedding_shed_transition_abort"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id:
+          - sensor.prefix_shedding_threshold_forecasted_load_factor
+
+      - trigger: homeassistant
+        event: start
+
+      # - trigger: time_pattern
+      #   minutes: "/1"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.prefix_shedding_enabled
+        state: "on" 
+        # Vérification que le timer n'est pas 'idle'    
+      - condition: template
+        value_template: >
+          {{
+            states('timer.prefix_shedding_shed_timer') not in ['idle']
+          }}
+        # vérification que la state_machine est à l'état shed
+      - condition: template
+        value_template: >
+          {{
+            states('input_select.prefix_shedding_state_machine') in ['shed']
+          }}
+
+        # vérification que la charge prévisionnelle dépasse le seuil de délestage
+      - condition: template
+        value_template: > 
+          {{
+            states('sensor.prefix_shedding_threshold_forecasted_load_factor') | float(0)
+            >=
+            states('input_number.prefix_shedding_high_threshold') | float(0)
+          }}  
+
+    actions:
+      - variables:
+          load_factor: >
+            {{states('sensor.prefix_shedding_threshold_forecasted_load_factor')}}
+
+      - action: timer.cancel
+        target:
+          entity_id: timer.prefix_shedding_shed_timer
+
+      # - action: system_log.write
+      #   data:
+      #     level: debug
+      #     logger: pkg.prefix
+      #     message: >-
+      #       [{{this.attributes.id | replace('prefix'~'_','')}}] |
+      #       load_factor: {{load_factor}}% | 
+      #       state_machine: {{states('input_select.prefix_shedding_state_machine')}} 
+
+
+
+
+  - alias: prefix_shedding_shed_transition_timer_finish
+    id: "prefix_shedding_shed_transition_timer_finish"
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.prefix_shedding_shed_timer
+
+    conditions:
+      - condition: state
+        entity_id: input_boolean.prefix_shedding_enabled
+        state: "on" 
+      - condition: state
+        entity_id: input_select.prefix_shedding_state_machine
+        state: "shed"
+
+    actions:
+      # - action: system_log.write
+      #   data:
+      #     level: debug
+      #     logger: pkg.prefix
+      #     message: >-
+      #       [{{this.attributes.id | replace('prefix'~'_','')}}] |
+      #       state_machine: {{states('input_select.prefix_shedding_state_machine')}} 
+
+
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.prefix_shedding_state_machine
+        data:
+          option: "idle"
+
+
+
+timer:
+  prefix_shedding_shed_timer:
+    name: "prefix_shedding_shed_timer"
+    icon: mdi:timer-outline
+    duration: "01:00:00" # Valeur initiale (HH:MM:SS)
+    restore: true

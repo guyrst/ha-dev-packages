@@ -1,0 +1,51 @@
+script:
+  prefix_manual_mode_on:
+    alias: "prefix_manual_mode_on"
+    icon: mdi:play-circle-outline
+    mode: single
+    sequence:
+      - variables:
+          selection: "{{ states('input_select.prefix_manual_mode_selection') | default('disable', true) }}"
+      - if:
+          - condition: template
+            value_template: "{{ selection != 'on' }}"
+        then:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.prefix_manual_mode_selection
+            data:
+              option: "on"
+
+  prefix_manual_mode_off:
+    alias: "prefix_manual_mode_off"
+    icon: mdi:play-circle-outline
+    mode: single
+    sequence:
+      - variables:
+          selection: "{{ states('input_select.prefix_manual_mode_selection') | default('disable', true) }}"
+      - if:
+          - condition: template
+            value_template: "{{ selection != 'off' }}"
+        then:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.prefix_manual_mode_selection
+            data:
+              option: "off"
+
+  prefix_manual_mode_disable:
+    alias: "prefix_manual_mode_disable"
+    icon: mdi:stop-circle-outline
+    mode: single
+    sequence:
+      - variables:
+          selection: "{{ states('input_select.prefix_manual_mode_selection') | default('disable', true) }}"
+      - if:
+          - condition: template
+            value_template: "{{ selection != 'disable' }}"
+        then:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.prefix_manual_mode_selection
+            data:
+              option: "disable"

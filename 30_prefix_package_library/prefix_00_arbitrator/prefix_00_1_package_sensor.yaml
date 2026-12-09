@@ -1,0 +1,38 @@
+template:
+  - sensor:
+      - name: "prefix_arbitrator_package"
+        unique_id: prefix_arbitrator_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "prefix"
+          sub_function_id: "arbitrator"
+          friendly_name: "arbitre"
+          regex: ""
+          sub_functions_list: >
+            {%- set entete = 'prefix' -%}
+            {%- set postfix = 'package' -%}
+            {%- set ns = namespace(items=[]) -%}
+
+            {%- set matching = states
+              | selectattr('entity_id', 'search', entete)
+              | selectattr('entity_id', 'search', postfix ~ '$')
+              | map(attribute='entity_id')
+              | list
+              | sort -%}
+
+            {%- for eid in matching -%}
+              {%- set object_id = eid.split('.', 1)[1] -%}
+              {%- set short_name = object_id
+                | replace(entete, '')
+                | replace(postfix, '')
+                | regex_replace('_+', '_')
+                | trim('_') -%}
+              {%- if short_name | length > 0 -%}
+                {%- set ns.items = ns.items + [short_name] -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- set final_list = (['none'] + (ns.items | unique | reject('equalto', 'none') | list)) -%}
+            {{ final_list }}
+

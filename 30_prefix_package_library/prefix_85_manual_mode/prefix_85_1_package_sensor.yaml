@@ -1,0 +1,15 @@
+template:
+  - sensor:
+      - name: "prefix_manual_mode_package"
+        unique_id: prefix_manual_mode_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          entity: "prefix"
+          sub_function_id: "manual_mode"
+          friendly_name: "mode manuel"
+          regex: "prefix_manual_mode"
+
+
+      # - name: "prefix_manual_mode_state"
+      #   unique_id: "prefix_manual_mode_state"

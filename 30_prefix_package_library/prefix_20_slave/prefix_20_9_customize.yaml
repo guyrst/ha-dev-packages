@@ -1,0 +1,61 @@
+homeassistant:
+  customize:
+    sensor.prefix_slave_package_sensor:
+      friendly_name: "#20.000 package"
+      package_order: 0
+      package_chapter: "20 slave" 
+
+
+    input_boolean.prefix_slave_enabled:
+      friendly_name: "#20.010 enable/disable"
+      package_order: 10
+      package_chapter: "20 slave"
+      required: true 
+
+    sensor.prefix_slave_state:
+      friendly_name: "#20.015 consigne d'état pour esclave"
+      package_order: 15
+      package_chapter: "20 slave"    
+
+
+    input_text.prefix_slave_master_entity:
+      friendly_name: "#20.020 master entity"
+      package_order: 20
+      package_chapter: "20 slave"
+      required: true 
+      card_ui: "render_green_border"
+      card_target: true
+
+    input_text.prefix_slave_master_current_sensor_entity:
+      friendly_name: "#20.030 master entity current sensor"
+      package_order: 30
+      package_chapter: "20 slave"
+      card_ui: "render_green_border" 
+      card_target: true  
+      
+    input_number.prefix_slave_master_current_offset:
+      friendly_name: "#20.035 master current offset"
+      package_order: 35
+      package_chapter: "20 slave"
+      card_ui: "render_green_border"  
+
+
+    input_number.prefix_slave_master_current_threshold:
+      friendly_name: "#20.040 seuil de détection"
+      package_order: 40
+      package_chapter: "20 slave"
+      card_ui: "render_green_border"  
+
+    input_text.prefix_slave_entity:
+      friendly_name: "#20.050 slave entity"
+      package_order: 50
+      package_chapter: "20 slave"
+      card_ui: "render_green_border" 
+      card_target: true
+
+    automation.prefix_slave_engine: 
+      friendly_name: "#20.060 master slave engine"
+      package_order: 60
+      package_chapter: "20 slave"
+      card_ui: "render_navigate" 
+

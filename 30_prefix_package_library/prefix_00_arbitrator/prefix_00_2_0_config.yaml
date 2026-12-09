@@ -1,0 +1,136 @@
+# =====================================================================
+# Rôle du package : Hub d'arbitrage et de synchronisation
+# Ce module centralise les demandes de différents packages complémentaires
+# pour piloter une entité cible unique via un système de priorités.
+# =====================================================================
+
+
+#
+# ces entités sont destinées au test local de l'engine
+#
+input_text:
+  prefix_arbitrator_test_01_arbitrator_request:
+    name: prefix_arbitrator_test_01_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  prefix_arbitrator_test_02_arbitrator_request:
+    name: prefix_arbitrator_test_02_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  prefix_arbitrator_fallback_arbitrator_request:
+    name: prefix_arbitrator_fallback_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_arbitrator_winning_request:
+    name: prefix_arbitrator_winning_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_arbitrator_force_mode_1_request:
+    name: prefix_arbitrator_force_mode_1_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  prefix_arbitrator_force_mode_2_request:
+    name: prefix_arbitrator_force_mode_2_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+  prefix_arbitrator_force_mode_3_request:
+    name: prefix_arbitrator_force_mode_3_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+
+#
+# entité cible de l'arbitrage
+#
+  prefix_target:
+    name: prefix_target
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    #initial: "switch.prefix"
+
+  prefix_target_friendly_name:
+    name: prefix_target_friendly_name
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  # prefix_target_current_sensor:
+  #   name: prefix_target_current_sensor
+  #   icon: mdi:text-box
+  #   max: 255
+  #   mode: text
+
+  # prefix_target_power_sensor:
+  #   name: prefix_target_power_sensor
+  #   icon: mdi:text-box
+  #   max: 255
+  #   mode: text
+
+
+
+input_boolean:
+    prefix_arbitrator_synchro:
+      name: prefix_arbitrator_synchro
+      
+    prefix_arbitrator_enabled:
+      name: prefix_arbitrator_enabled
+
+
+
+
+template:
+  - sensor: 
+      - name: prefix_arbitrator_request_change
+        unique_id: "prefix_arbitrator_request_change"
+        state: >-
+          {% set prefix = 'input_text.prefix_' %}
+          {% set suffix = '_arbitrator_request' %}
+          {% set ns = namespace(states=[]) %}
+
+          {% for entity in states.input_text %}
+            {% if entity.entity_id.startswith(prefix)
+                  and entity.entity_id.endswith(suffix) %}
+              {% set ns.states = ns.states + [
+                entity.state
+              ] %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.states | sort | join('|')}}
+
+      - name: prefix_target_state
+        unique_id: prefix_target_state
+        state: >
+          {{ states(states('input_text.prefix_target'))}}
+
+
+
+input_select:
+  prefix_arbitrator_sub_function:
+    name: "prefix_arbitrator_sub_function"
+    icon: mdi:format-list-bulleted
+    options:
+      - "none"
+    initial: "none"
+
+
+
+
+

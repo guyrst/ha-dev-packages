@@ -1,0 +1,11 @@
+template:
+  - sensor:
+      - name: "prefix_slave_package"
+        unique_id: prefix_slave_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "prefix"
+          sub_function_id: "slave"
+          friendly_name: "asservissement"
+          regex: "prefix_slave"

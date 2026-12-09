@@ -1,0 +1,54 @@
+homeassistant:
+  customize:
+    sensor.prefix_manual_mode_package:
+      friendly_name: "#85.005 package"
+      package_order: 5
+      package_chapter: "85.0 marche manuelle"
+
+
+    input_select.prefix_manual_mode_selection:
+      friendly_name: "selecteur de marche manuelle"
+      package_order: 0
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_green_border"    
+
+    input_text.prefix_manual_mode_request_on_state:
+      friendly_name: "on_request"
+      package_order: 10
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_green_border"    
+
+    input_text.prefix_manual_mode_request_off_state:
+      friendly_name: "off_request"
+      package_order: 20
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_green_border"    
+
+    input_text.prefix_manual_mode_request_disable_state:
+      friendly_name: "disable_request"
+      package_order: 30
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_green_border"
+
+    script.prefix_manual_mode_on:
+      friendly_name: "mode on script"
+      package_order: 40
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_navigate"
+
+    script.prefix_manual_mode_off:
+      friendly_name: "mode off script"
+      package_order: 50
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_navigate"
+
+    script.prefix_manual_mode_disable:
+      friendly_name: "mode disable script"
+      package_order: 60
+      package_chapter: "85.0 marche manuelle" 
+      card_ui: "render_navigate"
+
+    input_text.prefix_manual_mode_arbitrator_request:
+      friendly_name: "request"
+      package_order: 70
+      package_chapter: "85.0 marche manuelle" 
