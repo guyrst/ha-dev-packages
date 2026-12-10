@@ -9,6 +9,13 @@ template:
           sub_function_id: "shedding"
           friendly_name: "délestage"
           regex: "prefix_shedding"
+
+          sub_function_entities: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = 'prefix_shedding' %} 
+            {{tech.render_regex_filter(regex_str)}}
+
+
           # request_on_state: "90_off"
           # request_off_state: "0_disable"          
           # home_grid_current_sensor: "sensor.home_grid_main_current"

@@ -120,6 +120,11 @@ template:
         state: >
           {{ states(states('input_text.prefix_target'))}}
 
+      - name: prefix_arbitrator_sub_function_visibility
+        unique_id: prefix_arbitrator_sub_function_visibility
+        state: >
+          {{ 'prefix_'~states('input_select.prefix_arbitrator_sub_function') }}
+
 
 
 input_select:

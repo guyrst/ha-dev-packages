@@ -10,6 +10,7 @@ template:
           friendly_name: "mode manuel"
           regex: "prefix_manual_mode"
 
-
-      # - name: "prefix_manual_mode_state"
-      #   unique_id: "prefix_manual_mode_state"
+          sub_function_entities: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = 'prefix_manual_mode' %} 
+            {{tech.render_regex_filter(regex_str)}}

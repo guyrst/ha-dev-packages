@@ -33,3 +33,15 @@ input_text:
     icon: mdi:text-box
     max: 255
     mode: text
+
+timer:
+  prefix_manual_mode_request_timer:
+    name: "prefix_manual_mode_request_timer"
+    icon: mdi:timer
+    duration: '01:30:00'
+
+input_boolean:
+  prefix_manual_mode_entities_visibility:
+    name: "prefix_manual_mode_entities_visibility"
+    icon: mdi:eye 
+    initial: off

@@ -8,7 +8,7 @@ cards:
     entity: switch.prefix
     show_state: true
     show_icon: true
-    icon: mdi:target
+    icon: mdi:toggle-switch
     styles:
       card:
         - height: 48px
@@ -44,20 +44,14 @@ cards:
       - entity: input_text.prefix_arbitrator_winning_request
 
 
-  - type: custom:auto-entities
-    card:
-      type: entities
-      show_header_toggle: false
-      card_mod:
-        style: |
-          ha-card {
-            max-height: 1000px;
-            overflow-y: auto;
-            overflow-x: hidden;
-          }
-    filter:
-      template: >-
-        {% import 'dashboard_tech.jinja' as tech %} {% set regex_str =
-        states('input_text.ha_wide_displayer_02') %} {{
-        tech.render_regex_filter(regex_str,true) }}
+type: custom:auto-entities
+card:
+  type: entities
+  show_name: true
+  show_header_toggle: false
+filter:
+  template: >-
+    {% import 'dashboard_tech.jinja' as tech %}  {% set regex_str =
+    states('sensor.prefix_arbitrator_sub_function_visibility') %}
+    {{tech.render_regex_filter(regex_str)}}
 

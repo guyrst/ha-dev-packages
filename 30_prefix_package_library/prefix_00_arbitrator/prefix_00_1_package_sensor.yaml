@@ -32,7 +32,11 @@ template:
                 {%- set ns.items = ns.items + [short_name] -%}
               {%- endif -%}
             {%- endfor -%}
-
-            {%- set final_list = (['none'] + (ns.items | unique | reject('equalto', 'none') | list)) -%}
+            {%- set extra = ['.*_arbitrator_request$'] -%}
+            {%- set final_list = (['none'] + (ns.items | unique | reject('equalto', 'none')  | list + extra )) -%}
             {{ final_list }}
 
+          sub_function_entities: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = 'prefix_arbitrator' %} 
+            {{tech.render_regex_filter(regex_str)}}

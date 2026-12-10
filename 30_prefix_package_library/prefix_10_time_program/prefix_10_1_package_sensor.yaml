@@ -12,4 +12,7 @@ template:
           # request_on_state: "10_on"
           # request_off_state: "10_off"
           # is_disabled_state: "0_disable"
-
+          sub_function_entities: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = 'prefix_time_program' %} 
+            {{tech.render_regex_filter(regex_str)}}

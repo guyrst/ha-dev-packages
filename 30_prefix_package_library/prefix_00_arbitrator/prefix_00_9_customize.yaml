@@ -124,3 +124,8 @@ homeassistant:
       package_order: 150
       package_chapter: "00.0 arbitrator"
       card_ui: "render_navigate"
+
+    sensor.prefix_arbitrator_sub_function_visibility:
+      friendly_name: "sub_function visibility"
+      package_order: 160
+      package_chapter: "00.0 arbitrator"

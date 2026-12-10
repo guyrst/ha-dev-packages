@@ -15,6 +15,13 @@ script:
               entity_id: input_select.prefix_manual_mode_selection
             data:
               option: "on"
+          - action: timer.start
+            target:
+              entity_id: timer.prefix_manual_mode_request_timer
+            data:
+              duration: "01:30:00"
+
+
 
   prefix_manual_mode_off:
     alias: "prefix_manual_mode_off"
@@ -32,6 +39,16 @@ script:
               entity_id: input_select.prefix_manual_mode_selection
             data:
               option: "off"
+          - action: timer.start
+            target:
+              entity_id: timer.prefix_manual_mode_request_timer
+            data:
+              duration: "01:30:00"
+
+
+
+
+
 
   prefix_manual_mode_disable:
     alias: "prefix_manual_mode_disable"
@@ -49,3 +66,6 @@ script:
               entity_id: input_select.prefix_manual_mode_selection
             data:
               option: "disable"
+          - action: timer.cancel
+            target:
+              entity_id: timer.prefix_manual_mode_request_timer

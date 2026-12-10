@@ -52,3 +52,13 @@ homeassistant:
       friendly_name: "request"
       package_order: 70
       package_chapter: "85.0 marche manuelle" 
+
+    timer.prefix_manual_mode_request_timer:
+      friendly_name: "timer"
+      package_order: 80
+      package_chapter: "85.0 marche manuelle"
+
+    input_boolean.prefix_manual_mode_entities_visibility:
+      friendly_name: "visibility"
+      package_order: 90
+      package_chapter: "85.0 marche manuelle"
