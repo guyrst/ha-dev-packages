@@ -46,3 +46,21 @@ automation:
                   entity_id: input_text.prefix_manual_mode_arbitrator_request
                 data:
                   value: "{{ off_request }}"
+
+
+
+  - alias: prefix_manual_mode_request_timer_expired
+    id: "prefix_manual_mode_request_timer_expired"
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.prefix_manual_mode_request_timer
+
+    conditions: []
+
+    actions:
+      - action: script.turn_on
+        target:
+          entity_id: script.prefix_manual_mode_disable

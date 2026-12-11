@@ -40,3 +40,9 @@ template:
             {% import 'dashboard_tech.jinja' as tech %}  
             {% set regex_str = 'prefix_arbitrator' %} 
             {{tech.render_regex_filter(regex_str)}}
+
+          target_entity: >-
+            {{ states('input_text.prefix_target')}}
+
+          # taget_state: >-
+          #   {{ states('input_text.prefix_target_state')}}
