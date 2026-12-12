@@ -1,0 +1,182 @@
+type: vertical-stack
+cards:
+  - type: heading
+    icon: ''
+    heading: 00 - arbitrator
+    heading_style: title
+    badges:
+      - type: entity
+        entity: input_boolean.prefix_arbitrator_enabled
+        icon: mdi:toggle-switch
+        color: green
+        tap_action:
+          action: perform-action
+          perform_action: input_boolean.toggle
+          target:
+            entity_id: input_boolean.prefix_arbitrator_enabled
+      - type: button
+        icon: mdi:cog
+        tap_action:
+          action: perform-action
+          perform_action: input_boolean.toggle
+          target:
+            entity_id: input_boolean.prefix_arbitrator_entities_visibility
+  - type: custom:mod-card
+    visibility:
+      - condition: state
+        entity_id: input_boolean.prefix_arbitrator_entities_visibility
+        state:
+          - 'on'
+    style: |
+      ha-card {
+        border: 2px solid #4169E1;
+        background: rgba(76, 175, 80, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+      }
+    card:
+      type: vertical-stack
+      visibility:
+        - condition: state
+          entity_id: input_boolean.prefix_arbitrator_entities_visibility
+          state:
+            - 'on'
+      cards:
+        - type: heading
+          heading: " "
+          card_mod:
+            style: >-
+              ha-card {border-bottom: 1px solid
+              var(--divider-color);border-radius: 0;min-height:
+              12px;padding-bottom: 4px;}
+        - type: heading
+          heading: 00 arbitrator
+        - type: heading
+          heading: 00-005 package
+          badges:
+            - entity: sensor.prefix_arbitrator_package
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-007 enabled/disabled
+          badges:
+            - entity: input_boolean.prefix_arbitrator_enabled
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-020 requête de test N°1
+          badges:
+            - entity: input_text.prefix_arbitrator_test_01_arbitrator_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-030 requête de test N°2
+          badges:
+            - entity: input_text.prefix_arbitrator_test_02_arbitrator_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-035 requête de secours
+          badges:
+            - entity: input_text.prefix_arbitrator_fallback_arbitrator_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-037 arbitrator_winning_request
+          badges:
+            - entity: input_text.prefix_arbitrator_winning_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-040 synchro minute
+          badges:
+            - entity: input_boolean.prefix_arbitrator_synchro
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-050 engine
+          badges:
+            - entity: automation.prefix_arbitrator_engine
+              tap_action:
+                action: navigate
+                navigation_path: /config/automation/trace/prefix_arbitrator_engine
+        - type: heading
+          heading: 00-070 mode enabled
+          badges:
+            - entity: scene.prefix_arbitrator_scene_mode_enabled
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-080 mode disabled
+          badges:
+            - entity: scene.prefix_arbitrator_scene_mode_disabled
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-090 mode parameters
+          badges:
+            - entity: scene.prefix_arbitrator_scene_mode_parameters
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-100 request_list
+          badges:
+            - entity: sensor.prefix_arbitrator_request_change
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-130 watcher - engine
+          badges:
+            - entity: automation.prefix_arbitrator_state_change_watcher
+              tap_action:
+                action: navigate
+                navigation_path: /config/automation/trace/prefix_arbitrator_state_change_watcher
+        - type: heading
+          heading: 00-140 sub_function
+          badges:
+            - entity: input_select.prefix_arbitrator_sub_function
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-150 sync select options
+          badges:
+            - entity: automation.prefix_arbitrator_sync_select_options
+              tap_action:
+                action: navigate
+                navigation_path: /config/automation/trace/prefix_arbitrator_sync_select_options
+        - type: heading
+          heading: 00-160 sub_function visibility
+          badges:
+            - entity: sensor.prefix_arbitrator_sub_function_visibility
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 00-170 visibility
+          badges:
+            - entity: input_boolean.prefix_arbitrator_entities_visibility
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: -9999 prefix_arbitrator_force_mode_1_request
+          badges:
+            - entity: input_text.prefix_arbitrator_force_mode_1_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: -9999 prefix_arbitrator_force_mode_2_request
+          badges:
+            - entity: input_text.prefix_arbitrator_force_mode_2_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: -9999 prefix_arbitrator_force_mode_3_request
+          badges:
+            - entity: input_text.prefix_arbitrator_force_mode_3_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: -9999 prefix_arbitrator_dynamic
+          badges:
+            - entity: scene.prefix_arbitrator_dynamic
+              tap_action:
+                action: more-info

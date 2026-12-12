@@ -1,55 +1,55 @@
 homeassistant:
   customize:
     sensor.prefix_arbitrator_package:
-      friendly_name: "#00.005 package"
+      friendly_name: "package"
       package_order: 5
-      package_chapter: "00.0 arbitrator"  
+      package_chapter: "00 arbitrator"  
 
     input_boolean.prefix_arbitrator_enabled:
-      friendly_name: "#00.007 enabled/disabled"
+      friendly_name: "enabled/disabled"
       package_order: 7
-      package_chapter: "00.0 arbitrator"            
+      package_chapter: "00 arbitrator"            
       card_ui: "render_green_border" 
 
     input_text.prefix_target:
-      friendly_name: "#00.010  target id"
+      friendly_name: "target id"
       package_order: 10
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
       card_ui: "render_green_border" 
       card_target: true
       
     sensor.prefix_target_state:
-      friendly_name: "#00.012  target state"
+      friendly_name: "target state"
       package_order: 12
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
   
 
     input_text.prefix_target_friendly_name: 
-      friendly_name: "#00.015 target friendly_name"
+      friendly_name: "target friendly_name"
       package_order: 15
-      package_chapter: "00.0 arbitrator" 
+      package_chapter: "00 arbitrator" 
       card_ui: "render_green_border" 
 
     input_text.prefix_arbitrator_test_01_arbitrator_request:
-      friendly_name: "#00.020 requête de test N°1"
+      friendly_name: "requête de test N°1"
       package_order: 20
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
     input_text.prefix_arbitrator_test_02_arbitrator_request:
-      friendly_name: "#00.030 requête de test N°2"
+      friendly_name: "requête de test N°2"
       package_order: 30
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
     input_text.prefix_arbitrator_fallback_arbitrator_request:
-      friendly_name: "#00.035 requête de secours"
+      friendly_name: "requête de secours"
       package_order: 35
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
       card_ui: "render_green_border" 
 
     input_text.prefix_arbitrator_winning_request:
       friendly_name: "arbitrator_winning_request"
       package_order: 37
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
 
     # input_text.prefix_arbitrator_force_on_request:
@@ -58,74 +58,79 @@ homeassistant:
 
 
     input_boolean.prefix_arbitrator_synchro:
-      friendly_name: "#00.040 synchro minute"
+      friendly_name: "synchro minute"
       package_order: 40
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
 
     automation.prefix_arbitrator_engine:
-      friendly_name: "#00.050 - engine"
+      friendly_name: "engine"
       package_order: 50
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
       card_ui: "render_navigate"
 
     # automation.prefix_arbitrator_startup_engine:
     #   friendly_name: 60) - initialisation contextuelle
     #   package_order: 60
-    #   package_chapter: "00.0 arbitrator"
+    #   package_chapter: "00 arbitrator"
     #   card_id: "render_navigate"
 
     scene.prefix_arbitrator_scene_mode_enabled:
-      friendly_name: "#00.070 mode enabled"
+      friendly_name: "mode enabled"
       package_order: 70
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
     scene.prefix_arbitrator_scene_mode_disabled:
-      friendly_name: "#00.080 mode disabled"
+      friendly_name: "mode disabled"
       package_order: 80
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
     scene.prefix_arbitrator_scene_mode_parameters:
-      friendly_name: "#00.090 mode parameters"
+      friendly_name: "mode parameters"
       package_order: 90
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
 
     sensor.prefix_arbitrator_request_change:
-      friendly_name: "#00.100  request_list"
+      friendly_name: "request_list"
       package_order: 100
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
 
     input_select.prefix_log_level:
       friendly_name: "log_level"
       package_order: 110
-      package_chapter: "00.0 arbitrator"  
+      package_chapter: "00 arbitrator"  
 
     automation.prefix_log_level_engine:
       friendly_name: "log_level - engine"
       package_order: 120
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
       card_ui: "render_navigate"
 
     automation.prefix_arbitrator_state_change_watcher:  
       friendly_name: "watcher - engine"
       package_order: 130
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
       card_ui: "render_navigate"
 
     input_select.prefix_arbitrator_sub_function:
       friendly_name: "sub_function"
       package_order: 140
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
 
     automation.prefix_arbitrator_sync_select_options:
       friendly_name: "sync select options"
       package_order: 150
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
       card_ui: "render_navigate"
 
     sensor.prefix_arbitrator_sub_function_visibility:
       friendly_name: "sub_function visibility"
       package_order: 160
-      package_chapter: "00.0 arbitrator"
+      package_chapter: "00 arbitrator"
+
+    input_boolean.prefix_arbitrator_entities_visibility:
+      friendly_name: "visibility"
+      package_order: 170
+      package_chapter: "00 arbitrator"

@@ -1,0 +1,199 @@
+type: vertical-stack
+cards:
+  - type: heading
+    icon: ''
+    heading: 10 - time program
+    heading_style: title
+    badges:
+      - type: entity
+        entity: input_boolean.prefix_time_program_enabled
+        icon: mdi:toggle-switch
+        color: green
+        tap_action:
+          action: perform-action
+          perform_action: input_boolean.toggle
+          target:
+            entity_id: input_boolean.prefix_time_program_enabled
+      - type: button
+        icon: mdi:cog
+        tap_action:
+          action: perform-action
+          perform_action: input_boolean.toggle
+          target:
+            entity_id: input_boolean.prefix_time_program_entities_visibility
+  - type: custom:mod-card
+    visibility:
+      - condition: state
+        entity_id: input_boolean.prefix_time_program_entities_visibility
+        state:
+          - 'on'
+    style: |
+      ha-card {
+        border: 2px solid #4169E1;
+        background: rgba(76, 175, 80, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+      }
+    card:
+      - type: vertical-stack
+
+        cards:
+          - type: heading
+            heading: " "
+            card_mod:
+              style: >-
+                ha-card {border-bottom: 1px solid var(--divider-color);border-radius:
+                0;min-height: 12px;padding-bottom: 4px;}
+          - type: heading
+            heading: 10 - time program
+          - type: heading
+            heading: 10-000 time_program package
+            badges:
+              - entity: sensor.prefix_time_program_package
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-010 time_program autorisé
+            badges:
+              - entity: input_boolean.prefix_time_program_enabled
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-011 entities visibility
+            badges:
+              - entity: input_boolean.prefix_time_program_visibility
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-012 on request
+            badges:
+              - entity: input_text.prefix_time_program_on_request
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-014 off request
+            badges:
+              - entity: input_text.prefix_time_program_off_request
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-016 disable request
+            badges:
+              - entity: input_text.prefix_time_program_disable_request
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-020 arbitrator request
+            badges:
+              - entity: input_text.prefix_time_program_arbitrator_request
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-030 time_list selection
+            badges:
+              - entity: input_select.prefix_time_program_set_selection
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-040 time_list en cours
+            badges:
+              - entity: input_text.prefix_time_program_start_list
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-050 time_list 01
+            badges:
+              - entity: input_text.prefix_time_program_program_set_01
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-060 time_list 02
+            badges:
+              - entity: input_text.prefix_time_program_program_set_02
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-070 time_list 03
+            badges:
+              - entity: input_text.prefix_time_program_program_set_03
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-080 time_list 04
+            badges:
+              - entity: input_text.prefix_time_program_program_set_04
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-090 ON
+            badges:
+              - entity: binary_sensor.prefix_time_program_is_on
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-090 watcher
+            badges:
+              - entity: automation.prefix_time_program_state_change_watcher
+                color: green
+                tap_action:
+                  action: navigate
+                  navigation_path: /config/automation/trace/prefix_time_program_state_change_watcher
+          - type: heading
+            heading: 10-100 engine
+            badges:
+              - entity: automation.prefix_time_program_engine
+                color: green
+                tap_action:
+                  action: navigate
+                  navigation_path: /config/automation/trace/prefix_time_program_engine
+          - type: heading
+            heading: 10-110 list setup
+            badges:
+              - entity: automation.prefix_time_program_time_list_setup
+                color: green
+                tap_action:
+                  action: navigate
+                  navigation_path: /config/automation/trace/prefix_time_program_time_list_setup
+          - type: heading
+            heading: 10-120 enable
+            badges:
+              - entity: scene.prefix_time_program_scene_mode_enabled
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-130 disable
+            badges:
+              - entity: scene.prefix_time_program_scene_mode_disabled
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: 10-140 visibility
+            badges:
+              - entity: input_boolean.prefix_time_program_entities_visibility
+                color: green
+                tap_action:
+                  action: more-info
+          - type: heading
+            heading: -9999 prefix_time_program_disable_request
+            badges:
+              - entity: automation.prefix_time_program_disable_request
+                color: green
+                tap_action:
+                  action: navigate
+                  navigation_path: /config/automation/trace/prefix_time_program_disable_request

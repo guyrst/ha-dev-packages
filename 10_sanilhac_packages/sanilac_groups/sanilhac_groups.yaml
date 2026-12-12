@@ -1,0 +1,8 @@
+cover:
+  - platform: group
+    name: sanilhac_tous_les_voleets
+    unique_id: sanilhac_tous_les_voleets
+    entities:
+      - cover.sanilhac_mezzanine_pare_solei
+      - cover.sanilhac_salon_volet
+      - cover.sanilhac_chambre_2_volet

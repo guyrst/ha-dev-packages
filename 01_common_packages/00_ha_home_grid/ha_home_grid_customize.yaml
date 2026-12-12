@@ -50,6 +50,7 @@ homeassistant:
       package_order: 1
       package_chapter: "00 home_grid"
 
+
     sensor.home_grid_main_power:
       friendly_name: "00.010 - puissance totale"
       package_order: 10

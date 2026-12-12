@@ -2,37 +2,48 @@
 homeassistant:
   customize:
     input_boolean.prefix_shedding_enabled:
-      friendly_name: "#90.000 - enabled"
+      friendly_name: "enabled"
       package_order: 0
-      package_chapter: "90.1 autorisation"  
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.1 enable/disable" 
       card_ui: "render_green_border" 
 
     input_boolean.prefix_shedding_dry_run:
       friendly_name: "dry-run"
-      package_order: 1
-      package_chapter: "90.1 autorisation"  
+      package_order: 10
+      package_chapter: "90 shedding"  
+      sub_chapter: "90.1.2 dry-run" 
       card_ui: "render_green_border"     
 
+    input_boolean.prefix_shedding_entities_visibility:
+      friendly_name: "entities visibility"
+      package_order: 20
+      package_chapter: "90 shedding"  
+      sub_chapter: "90.1.3 entities visibility" 
+      card_ui: "render_green_border"
 
 #
 # package_chapter: "90.2 personalisation" 
 #
     input_text.prefix_shedding_request_on_state:
-      friendly_name: "#90.050 - shedding on request"
-      package_order: 10
-      package_chapter: "90.2 requests" 
+      friendly_name: "shedding on request"
+      package_order: 100
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.2 personnalisation"
       card_ui: "render_green_border" 
 
     input_text.prefix_shedding_request_off_state:
-      friendly_name: "#90.060 - shedding off request"
-      package_order: 20
-      package_chapter: "90.2 requests"  
+      friendly_name: "shedding off request"
+      package_order: 105
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.2 personnalisation"
       card_ui: "render_green_border" 
 
     input_text.prefix_shedding_request_disable_state:
-      friendly_name: "#90.070 - shedding disable request"
-      package_order: 30
-      package_chapter: "90.2 requests" 
+      friendly_name: "shedding disable request"
+      package_order: 110
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.2 personnalisation"
       card_ui: "render_green_border"  
 
 #
@@ -40,66 +51,76 @@ homeassistant:
 #
     input_number.prefix_shedding_grid_max_current:
       friendly_name: " max grid current"
-      package_order: 40
-      package_chapter: "90.3 grid_current"
+      package_order: 200
+      package_chapter: "90 shedding"
+      sub_chapter: "90.3 grid_current"
       card_ui: "render_green_border"  
 
     input_text.prefix_shedding_home_grid_current_sensor:
-      friendly_name: "#90.080 - home_grid_current_sensor"
-      package_order: 42
-      package_chapter: "90.3 grid_current" 
+      friendly_name: "home_grid_current_sensor"
+      package_order: 205
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.3 grid_current"
       card_ui: "render_green_border" 
       card_target: true
 
     input_number.prefix_shedding_grid_offset:
-      friendly_name: "#90.030 - grid offset"
-      package_order: 44
-      package_chapter: "90.3 grid_current" 
+      friendly_name: "grid offset"
+      package_order: 210
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.3 grid_current"
 
     sensor.prefix_shedding_grid_sum_current:
       friendly_name: " total grid current"
-      package_order: 46
-      package_chapter: "90.3 grid_current"
+      package_order: 215
+      package_chapter: "90 shedding"
+      sub_chapter: "90.3 grid_current"
 
 
 
     sensor.prefix_shedding_threshold_live_load_factor:
-      friendly_name: " seuil de charge pour délestage"
-      package_order: 48
-      package_chapter: "90.3 grid_current" 
+      friendly_name: "seuil de charge pour délestage"
+      package_order: 300
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.3 grid_current"
       unit_of_measurement: "%" 
       state_class: measurement
 
     sensor.prefix_shedding_threshold_forecasted_load_factor:
-      friendly_name: "seuil  de charge pour la reconnexion"
-      package_order: 50
-      package_chapter: "90.3 grid_current"  
+      friendly_name: "seuil de charge pour la reconnexion"
+      package_order: 310
+      package_chapter: "90 shedding"  
+      sub_chapter: "90.3 grid_current"
 
 #
 # package_chapter: "90.4 load_current" 
 #
     input_number.prefix_shedding_load_max_current:
       friendly_name: "max load current"
-      package_order: 60
-      package_chapter: "90.4 load_current" 
+      package_order: 320
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.4 load_current"
       card_ui: "render_green_border" 
 
     input_text.prefix_shedding_load_current_sensor:
-      friendly_name: "#90.000 - load current sensor"
-      package_order: 62
-      package_chapter: "90.4 load_current" 
+      friendly_name: "load current sensor"
+      package_order: 330
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.4 load_current"
       card_ui: "render_green_border" 
       card_target: true
 
     input_number.prefix_shedding_load_offset:
-      friendly_name: "#90.010 - load offset"
-      package_order: 64
-      package_chapter: "90.4 load_current" 
+      friendly_name: "load offset"
+      package_order: 340
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.4 load_current"
 
     sensor.prefix_shedding_load_sum_current:
       friendly_name: "total load current"
-      package_order: 66
-      package_chapter: "90.4 load_current" 
+      package_order: 350
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.4 load_current"
 
 
 
@@ -111,15 +132,18 @@ homeassistant:
 #
     input_number.prefix_shedding_high_threshold:
       friendly_name: "seuil haut"
-      package_order: 70
-      package_chapter: "90.5 seuil de délestage" 
+      package_order: 400
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.5 seuil de délestage"
       card_ui: "render_green_border" 
 
     input_number.prefix_shedding_low_threshold:
       friendly_name: "seuil bas"
-      package_order: 72
-      package_chapter: "90.5 seuil de délestage" 
+      package_order: 410
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.5 seuil de délestage"
       card_ui: "render_green_border" 
+
 
 
  
@@ -129,14 +153,16 @@ homeassistant:
 
 
     input_select.prefix_shedding_state_machine:
-      friendly_name: "#90.010 - state-machine"
-      package_order: 80
-      package_chapter: "90.6 state machine"  
+      friendly_name: "state-machine"
+      package_order: 500
+      package_chapter: "90 shedding"  
+      sub_chapter: "90.5 state machine state"
 
     automation.prefix_shedding_state_change_watcher:
       friendly_name: "state_machine_change"
-      package_order: 81
-      package_chapter: "90.6 state machine"  
+      package_order: 510
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.5 state machine state" 
       card_ui: "render_navigate"
 #
 # package_chapter: "90.7 state machine transitions"   
@@ -144,65 +170,75 @@ homeassistant:
 
     automation.prefix_shedding_idle_transition_process:
       friendly_name: "idle_to_overload_detected"
-      package_order: 0
-      package_chapter: "90.7.0 idle transition"  
+      package_order: 600
+      package_chapter: "90 shedding"  
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
     timer.prefix_shedding_idle_transition_timer:
       friendly_name: "overload timer"
-      package_order: 10
-      package_chapter: "90.7.0 idle transition"  
+      package_order: 610
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions" 
 
 
     automation.prefix_shedding_idle_transition_timer_abort:
       friendly_name: "abort transition"
-      package_order: 20
-      package_chapter: "90.7.0 idle transition" 
+      package_order: 620
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
     automation.prefix_shedding_idle_transition_timer_finish:
       friendly_name: "finish transition"
-      package_order: 30
-      package_chapter: "90.7.0 idle transition" 
+      package_order: 630
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
     automation.prefix_shedding_arbitration_transition:
       friendly_name: "shedding_arbitration transition"
-      package_order: 0
-      package_chapter: "90.7.1 shedding_arbitration transition" 
+      package_order: 700
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
 
 
     automation.prefix_shedding_shed_transition:
       friendly_name: "shed transition"
-      package_order: 0
-      package_chapter: "90.7.2 shed transition" 
+      package_order: 710
+      package_chapter: "90 shedding"
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
     timer.prefix_shedding_shed_timer:
       friendly_name: "shed timer"
-      package_order: 10
-      package_chapter: "90.7.2 shed transition" 
+      package_order: 720
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"    
 
     automation.prefix_shedding_shed_transition_abort:
       friendly_name: "abort transition"
-      package_order: 20
-      package_chapter: "90.7.2 shed transition" 
+      package_order: 730
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
     automation.prefix_shedding_shed_transition_timer_finish:
-      friendly_name: "abort transition"
-      package_order: 30
-      package_chapter: "90.7.2 shed transition" 
+      friendly_name: "finish transition"
+      package_order: 740
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
 
     automation.prefix_shedding_execution_engine:
       friendly_name: "execution process"
-      package_order: 0
-      package_chapter: "90.7.3 execution process" 
+      package_order: 750
+      package_chapter: "90 shedding" 
+      sub_chapter: "90.7 state machine transitions"
       card_ui: "render_navigate"
 
 
@@ -212,9 +248,10 @@ homeassistant:
 
     input_text.prefix_shedding_arbitrator_request:
       friendly_name: "shedding request"
-      package_order: 0
-      package_chapter: "90.7.4 final request" 
-      card_ui: "render_navigate"
+      package_order: 800
+      package_chapter: "90 shedding"
+      sub_chapter: "90.7.4 final request" 
+    
 
 
 

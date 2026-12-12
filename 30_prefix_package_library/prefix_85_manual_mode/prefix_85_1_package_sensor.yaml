@@ -14,3 +14,15 @@ template:
             {% import 'dashboard_tech.jinja' as tech %}  
             {% set regex_str = 'prefix_manual_mode' %} 
             {{tech.render_regex_filter(regex_str)}}
+
+          sub_function_ui_v1: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = '^prefix_manual_mode' %} 
+            {{tech.render_regex_filter_v1(regex_str)}}            
+
+          sub_function_ui_v2: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = '^prefix_manual_mode' %} 
+            {% set visibility_entity = 'input_boolean.prefix_manual_mode_entities_visibility' %}
+            {{tech.render_regex_filter_v2(regex_str, visibility_entity)}}
+      

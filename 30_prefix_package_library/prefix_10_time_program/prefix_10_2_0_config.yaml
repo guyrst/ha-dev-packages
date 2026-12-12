@@ -4,6 +4,16 @@ input_boolean:
       name: "prefix_time_program_visibility"
       initial: false
 
+    prefix_time_program_entities_visibility:
+      name: "prefix_time_program_entities_visibility"
+      icon: mdi:eye 
+      initial: off
+
+
+
+
+
+
 input_text:
   prefix_time_program_start_list:
     name: "Heures de début (Liste)"

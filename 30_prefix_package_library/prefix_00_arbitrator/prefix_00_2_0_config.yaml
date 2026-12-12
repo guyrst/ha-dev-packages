@@ -93,7 +93,10 @@ input_boolean:
     prefix_arbitrator_enabled:
       name: prefix_arbitrator_enabled
 
-
+    prefix_arbitrator_entities_visibility:
+      name: prefix_arbitrator_entities_visibility
+      icon: mdi:eye 
+      initial: off
 
 
 template:

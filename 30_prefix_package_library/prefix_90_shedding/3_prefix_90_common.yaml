@@ -4,6 +4,12 @@ input_boolean:
     name: "prefix_shedding_enabled"
     icon: mdi:check-circle-outline
 
+  prefix_shedding_entities_visibility:
+    name: "prefix_shedding_entities_visibility"
+    icon: mdi:eye-outline 
+    initial: false
+
+
 
 automation:
   - alias: prefix_shedding_state_change_watcher
