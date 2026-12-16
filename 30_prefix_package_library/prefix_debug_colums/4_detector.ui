@@ -1,0 +1,32 @@
+type: vertical-stack
+cards:
+  - type: custom:bubble-card
+    card_type: separator
+    name: Detector
+  - type: custom:auto-entities
+    card:
+      type: entities
+      title: Timers actifs
+    show_empty: false
+    filter:
+      include:
+        - domain: timer
+          state: active
+          entity_id: /^timer\.prefix_detector.*/
+  - type: markdown
+    content: >-
+
+      {% from 'gpo/prefix_arbitrator_requests_report.jinja' import report %} {{
+      report('prefix_detector') }} 
+  - type: markdown
+    content: >-
+
+      {% from 'gpo/prefix_entities_report.jinja' import report %} {{
+      report('prefix_detector') }}
+  - type: custom:auto-entities
+    card:
+      type: entities
+    filter:
+      template: |-
+        {% from 'gpo/prefix_entities_list.jinja' import prefix_entities %}
+        {{ prefix_entities(regex_filter='prefix_detector') }} 

@@ -35,24 +35,24 @@ input_text:
     max: 255
     mode: text
 
-  prefix_arbitrator_force_mode_1_request:
-    name: prefix_arbitrator_force_mode_1_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
+  # prefix_arbitrator_force_mode_1_request:
+  #   name: prefix_arbitrator_force_mode_1_request
+  #   icon: mdi:text-box
+  #   max: 255
+  #   mode: text
 
-  prefix_arbitrator_force_mode_2_request:
-    name: prefix_arbitrator_force_mode_2_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
+  # prefix_arbitrator_force_mode_2_request:
+  #   name: prefix_arbitrator_force_mode_2_request
+  #   icon: mdi:text-box
+  #   max: 255
+  #   mode: text
 
 
-  prefix_arbitrator_force_mode_3_request:
-    name: prefix_arbitrator_force_mode_3_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
+  # prefix_arbitrator_force_mode_3_request:
+  #   name: prefix_arbitrator_force_mode_3_request
+  #   icon: mdi:text-box
+  #   max: 255
+  #   mode: text
 
 
 

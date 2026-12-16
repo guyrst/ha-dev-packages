@@ -39,6 +39,15 @@ input_text:
     max: 255
     mode: text
 
+  prefix_shedding_second_load_current_sensor:
+    name: prefix_shedding_second_load_current_sensor
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+
+
   prefix_shedding_sequence_id:
     name: prefix_shedding_sequence_id
     icon: mdi:text-box
@@ -122,6 +131,8 @@ template:
         state: >  
           {{
             states(states('input_text.prefix_shedding_load_current_sensor')) | float(0)
+            +
+            states(states('input_text.prefix_shedding_second_load_current_sensor')) | float(0)
             +
             states('input_number.prefix_shedding_load_offset') | float(0)
           }}

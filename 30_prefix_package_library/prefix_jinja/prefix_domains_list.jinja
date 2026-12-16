@@ -1,0 +1,12 @@
+{%- set prefix = 'prefix_' -%}
+{%- set pattern = '^[^.]+\.' ~ prefix -%}
+{%- set domains = states
+   | selectattr('entity_id', 'match', pattern)
+   | rejectattr('state', 'in', ['unknown', 'unavailable'])
+   | map(attribute='entity_id')
+   | map('regex_replace', '\..*$', '')
+   | unique
+   | sort
+   | list -%}
+
+{{ domains }}

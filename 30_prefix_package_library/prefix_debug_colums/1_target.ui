@@ -1,0 +1,39 @@
+type: vertical-stack
+cards:
+  - type: custom:bubble-card
+    card_type: separator
+    name: target
+  - type: custom:auto-entities
+    card:
+      type: entities
+    filter:
+      template: |
+        {% from 'gpo/prefix_target_resolver.jinja' import target_resolver %}
+        {{ target_resolver(states('input_text.ha_wide_debug_prefix')) }} 
+  - type: custom:bubble-card
+    card_type: separator
+    name: Arbitre
+  - type: custom:bubble-card
+    card_type: button
+    entity: input_boolean.prefix_arbitrator_enabled
+    show_icon: true
+    show_name: false
+    state_content: state
+    button_type: switch
+  - type: markdown
+    content: >-
+
+      {% from 'gpo/prefix_arbitrator_requests_report.jinja' import report %} {{
+      report(states('input_text.ha_wide_debug_prefix')) }} 
+  - type: markdown
+    content: >-
+
+      {% from 'gpo/prefix_entities_report.jinja' import report %} {{
+      report(states('input_text.ha_wide_debug_prefix')~'_arbitrator') }}
+  - type: custom:auto-entities
+    card:
+      type: entities
+    filter:
+      template: |-
+        {% from 'gpo/prefix_entities_list.jinja' import prefix_entities %}
+        {{ prefix_entities(regex_filter='prefix_arbitrator') }} 

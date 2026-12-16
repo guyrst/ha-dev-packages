@@ -4,69 +4,79 @@ homeassistant:
       friendly_name: "#05.000 package infos"
       package_order: 0
       package_chapter: "05-détecteur de présence"
+      card_order: "05.0000"
 
     input_boolean.prefix_detector_enabled:
       friendly_name: "#05.005 module enabled"
       package_order: 5
       package_chapter: "05-détecteur de présence"    
-
+      card_order: "05.0005"
 
     input_text.prefix_detector_sensor_entity:
       friendly_name: "#05.010 detector entity_id"
       package_order: 10
       package_chapter: "05-détecteur de présence"
       card_ui: "render_green_border" 
-
+      card_order: "05.0010"
 
     input_text.prefix_detector_sensor_on_state:
       friendly_name: "#05.020 on state"
       package_order: 20
       package_chapter: "05-détecteur de présence"
       card_ui: "render_green_border" 
+      card_order: "05.0020"
 
     input_text.prefix_detector_sensor_off_state:
       friendly_name: "#05.030 off state"
       package_order: 30
       package_chapter: "05-détecteur de présence"
       card_ui: "render_green_border" 
+      card_order: "05.0030"
 
     input_text.prefix_detector_request_on_state:
       friendly_name: "#05.040 request on state"
       package_order: 40
       package_chapter: "05-détecteur de présence"
       card_ui: "render_green_border" 
+      card_order: "05.0040"
 
     input_text.prefix_detector_request_off_state:
       friendly_name: "#05.050 request off state"
       package_order: 50
       package_chapter: "05-détecteur de présence"
       card_ui: "render_green_border" 
+      card_order: "05.0050"
 
     input_text.prefix_detector_request_disable_state:
       friendly_name: "#05.060 request is disabled"
       package_order: 60
       package_chapter: "05-détecteur de présence"
       card_ui: "render_green_border" 
+      card_order: "05.0060"
 
     input_text.prefix_detector_arbitrator_request:
       friendly_name: "#05.070 request"
       package_order: 70
       package_chapter: "05-détecteur de présence"
+      card_order: "05.0070"
 
     automation.prefix_detector_engine:
       friendly_name: "#05.080 logique de pilotage"
       package_order: 80
       package_chapter: "05-détecteur de présence"
       card_ui: "render_navigate"
+      card_order: "05.0080"
 
     automation.prefix_detector_state_change_watcher:
       friendly_name: "state watcher"
       package_order: 90
       package_chapter: "05-détecteur de présence"
       card_ui: "render_navigate"
+      card_order: "05.0090"
 
     automation.prefix_detector_disable_request:
       friendly_name: "disable reaquest"
       package_order: 100
       package_chapter: "05-détecteur de présence"
       card_ui: "render_navigate"
+      card_order: "05.0100"

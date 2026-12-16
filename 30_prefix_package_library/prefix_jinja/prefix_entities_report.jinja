@@ -1,0 +1,39 @@
+{%- set ns = namespace(items=[]) -%}
+{%- set regex_filter = 'prefix_arbitrator_' -%}
+{% set domains = [
+                  'automation', 'binary_sensor', 'input_boolean', 
+                  'input_datetime', 'input_number', 'input_select', 
+                  'input_text', 'scene', 'script', 
+                  'sensor', 'timer'
+                 ] %}
+
+{%- set pool = namespace(entities=[]) -%}
+{%- for d in domains -%}
+  {%- set pool.entities = pool.entities + (states[d] | list) -%}
+{%- endfor -%}
+
+{%- for s in pool.entities
+   | selectattr('entity_id', 'search', regex_filter)
+   | rejectattr('state', 'in', ['unknown', 'unavailable', '']) -%}
+  {%- set chapter = (s.attributes.get('package_chapter', '99') | string | replace('-', ' ') | trim).split(' ')[0] -%}
+  {%- set order = s.attributes.get('package_order', 9999) | int(9999) -%}
+  {%- set name = s.object_id | replace(regex_filter, '[P]') | replace('_arbitrator_request', '') -%}
+  {%- set id_item = chapter ~ '.' ~ order -%}
+  {%- set ns.items = ns.items + [{
+      'name': name,
+      'state': s.state,
+      'chapter': chapter,
+      'order': order,
+      'id_item': id_item
+  }] -%}
+{%- endfor -%}
+
+{%- set sorted_items = ns.items | sort(attribute='order') | sort(attribute='chapter') -%}
+
+**P = {{ regex_filter }}**
+
+~~~
+    
+{%- for item in sorted_items %}
+- {{ item.name.rjust(30, '.') }} {{ (item.chapter ~ '.' ~ item.order).ljust(10, '.') }} → {{ item.state }}
+{%- endfor %}

@@ -23,7 +23,11 @@ input_select:
     options:
       - "prefix"
 
-
+input_text:
+  ha_wide_debug_prefix:
+    name: "ha_wide_debug_prefix" 
+    icon: mdi:state-machine
+    initial: "prefix"
 
 
 
@@ -89,7 +93,11 @@ homeassistant:
       package_chapter: "ha.020 entities_list"
       package_order: 30
 
-
+    input_text.ha_wide_debug_prefix:
+      friendly_name: "debug prefix"
+      package_chapter: "ha.020 entities_list"
+      package_order: 50
+      card_order: "00.0050"
 
 
 

@@ -1,0 +1,24 @@
+
+~~~
+{% set ns = namespace(items=[]) -%}
+{% set regex = '^input_text\.prefix.*_arbitrator_request$' %}
+{%- for s in states.input_text
+   | selectattr('entity_id', 'search', regex )
+   | rejectattr('state', 'in', ['unknown', 'unavailable', '']) -%}
+  {%- set chapter = (s.attributes.get('package_chapter', '99') | string | replace('-', ' ') | trim).split(' ')[0] -%}
+  {%- set order = s.attributes.get('package_order', 9999) | int(9999) -%}
+  {%- set name = s.object_id | replace('prefix_', '[P]') | replace('_arbitrator_request', '') -%}
+  {% set id_item = chapter ~ '.' ~ order%}
+  {%- set ns.items = ns.items + [{
+      'name': name,
+      'state': s.state,
+      'chapter': chapter,
+      'order': order,
+      'id_item': id_item
+  }] -%}
+{%- endfor -%}
+{%- set sorted_items = ns.items | sort(attribute='state', reverse=true  ) -%}
+{%- for item in sorted_items -%}
+- {{ (item.chapter ~ '.' ~ item.order).ljust(10,'.') }} {{ item.name.rjust(30, '.') }} → {{ item.state }}
+{% endfor -%}
+~~~

@@ -26,3 +26,18 @@ automation:
       - action: logger.set_level
         data:
           pkg.prefix: "{{ trigger.to_state.state }}"
+
+homeassistant:
+  customize:
+    input_select.prefix_log_level:
+      friendly_name: "log_level"
+      # package_order: 110
+      # package_chapter: "00 arbitrator"
+      card_order: "00.0000"
+
+    automation.prefix_log_level_engine:
+      friendly_name: "log_level - engine"
+      # package_order: 120
+      # package_chapter: "00 arbitrator"
+      # card_ui: "render_navigate"
+      card_order: "00.0010"
