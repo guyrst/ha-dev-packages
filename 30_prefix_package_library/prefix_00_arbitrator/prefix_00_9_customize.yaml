@@ -13,7 +13,7 @@ homeassistant:
       # package_chapter: "00 arbitrator"            
       # card_ui: "render_green_border" 
       card_order: "00.1000"
-
+      
     input_text.prefix_target:
       friendly_name: "Entité cible"
       # package_order: 10
