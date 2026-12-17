@@ -25,12 +25,12 @@ cards:
 
             {% from 'gpo/prefix_arbitrator_requests_report.jinja' import report
             %} {{
-            report(states('input_text.ha_wide_debug_prefix')~'_manual_mode') }} 
+            report(states('input_text.ha_wide_debug_context')~'_manual_mode') }} 
         - type: markdown
           content: >-
 
             {% from 'gpo/prefix_entities_report.jinja' import report %} {{
-            report(states('input_text.ha_wide_debug_prefix')~'_manual_mode') }}
+            report(states('input_text.ha_wide_debug_context')~'_manual_mode') }}
         - type: custom:auto-entities
           card:
             type: entities
@@ -39,7 +39,7 @@ cards:
               {% from 'gpo/prefix_entities_list.jinja' import prefix_entities %}
 
               {{
-              prefix_entities(regex_filter=states('input_text.ha_wide_debug_prefix')~'_manual_mode')
+              prefix_entities(regex_filter=states('input_text.ha_wide_debug_context')~'_manual_mode')
               }} 
   - type: custom:mod-card
     style: |

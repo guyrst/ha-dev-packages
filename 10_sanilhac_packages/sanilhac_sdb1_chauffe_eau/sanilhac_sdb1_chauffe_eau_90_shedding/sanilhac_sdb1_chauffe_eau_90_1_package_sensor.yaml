@@ -1,0 +1,24 @@
+template:
+  - sensor:
+      - name: "sanilhac_sdb1_chauffe_eau_shedding_package"
+        unique_id: sanilhac_sdb1_chauffe_eau_shedding_package
+        icon: mdi:package-variant-closed
+        state: "loaded"
+        attributes:
+          function_id: "sanilhac_sdb1_chauffe_eau"
+          sub_function_id: "shedding"
+          friendly_name: "délestage"
+          regex: "sanilhac_sdb1_chauffe_eau_shedding"
+
+          sub_function_entities: >-
+            {% import 'dashboard_tech.jinja' as tech %}  
+            {% set regex_str = 'sanilhac_sdb1_chauffe_eau_shedding' %} 
+            {{tech.render_regex_filter(regex_str)}}
+
+
+          # request_on_state: "90_off"
+          # request_off_state: "0_disable"          
+          # home_grid_current_sensor: "sensor.home_grid_main_current"
+          # home_grid_load_factor: "sensor.home_grid_main_current_load_factor"
+          # load_current_sensor: "sensor.sanilhac_sdb1_chauffe_eau_current"
+          # load_forecast_current: 5

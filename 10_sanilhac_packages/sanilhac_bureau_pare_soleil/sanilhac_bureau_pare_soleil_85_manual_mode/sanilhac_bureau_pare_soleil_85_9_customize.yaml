@@ -1,0 +1,109 @@
+homeassistant:
+  customize:
+
+
+    scene.sanilhac_bureau_pare_soleil_manual_mode_scene_mode_en_veille:
+      friendly_name: "passer en mode veille"
+      card_order: "85.0000"
+
+    scene.sanilhac_bureau_pare_soleil_manual_mode_scene_mode_actif:
+      friendly_name: "passer en mode actif"
+      card_order: "85.0010"
+
+    script.sanilhac_bureau_pare_soleil_manual_mode_on:
+      friendly_name: "forçage on"
+      # package_order: 40
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_navigate"
+      card_order: "85.0020"
+
+    script.sanilhac_bureau_pare_soleil_manual_mode_off:
+      friendly_name: "forçage off"
+      # package_order: 50
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_navigate"
+      card_order: "85.0030"
+
+    script.sanilhac_bureau_pare_soleil_manual_mode_disable:
+      friendly_name: "désactivation du forçage"
+      # package_order: 60
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_navigate"
+      card_order: "85.0040"
+
+
+
+
+
+    sensor.sanilhac_bureau_pare_soleil_manual_mode_package:
+      friendly_name: "package"
+      # package_order: 5
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9005"
+
+
+    input_select.sanilhac_bureau_pare_soleil_manual_mode_selection:
+      friendly_name: "selecteur de marche manuelle"
+      # package_order: 0
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_green_border"  
+      card_order: "85.0020"
+
+    input_text.sanilhac_bureau_pare_soleil_manual_mode_request_on_state:
+      friendly_name: "on_request"
+      # package_order: 10
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_green_border"    
+      card_order: "85.1000"
+
+    input_text.sanilhac_bureau_pare_soleil_manual_mode_request_off_state:
+      friendly_name: "off_request"
+      # package_order: 20
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_green_border"    
+      card_order: "85.1010"
+
+    input_text.sanilhac_bureau_pare_soleil_manual_mode_request_disable_state:
+      friendly_name: "disable_request"
+      # package_order: 30
+      # package_chapter: "85 marche manuelle" 
+      # card_ui: "render_green_border"
+      card_order: "85.1020"     
+
+
+
+    input_text.sanilhac_bureau_pare_soleil_manual_mode_arbitrator_request:
+      friendly_name: "request"
+      # package_order: 70
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9070"
+
+    timer.sanilhac_bureau_pare_soleil_manual_mode_request_timer:
+      friendly_name: "timer"
+      # package_order: 80
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9080"
+
+    input_boolean.sanilhac_bureau_pare_soleil_manual_mode_entities_visibility:
+      friendly_name: "visibility"
+      # package_order: 90
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9090"
+
+    automation.sanilhac_bureau_pare_soleil_manual_mode_request_timer_expired:
+      friendly_name: "timer expired"
+      # package_order: 100
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9100"
+
+    automation.sanilhac_bureau_pare_soleil_manual_mode_engine:
+      friendly_name: "engine"
+      # package_order: 110
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9110"
+
+    automation.sanilhac_bureau_pare_soleil_manual_mode_state_change_watcher:
+      friendly_name: "state change watcher"
+      # package_order: 120
+      # package_chapter: "85 marche manuelle"
+      card_order: "85.9120"

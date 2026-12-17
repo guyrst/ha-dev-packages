@@ -1,0 +1,25 @@
+# script:
+#   sanilhac_salon_volet_set_debug:
+#     alias: sanilhac_salon_volet_set_debug
+#     fields:
+#       sanilhac_salon_volet:
+#         description: Préfixe à charger dans input_text.ha_wide_debug_context
+#         example: shedding
+#       sequence:
+#         - action: input_text.set_value
+#           target:
+#             entity_id: input_text.ha_wide_debug_context
+#           data:
+#             value: >
+#               {% set raw = (sanilhac_salon_volet | default('', true)) | string | trim %}
+#               {% if raw | length > 0 and raw is match('^[a-z0-9_]+$') %}
+#                 {{ raw }}
+#               {% else %}
+#                 sanilhac_salon_volet
+#               {% endif %}
+
+
+
+# # action: script.sanilhac_salon_volet_set_debug
+# # data:
+# #   sanilhac_salon_volet: sanilhac_sdb1_chauffe_eau

@@ -1,0 +1,21 @@
+
+scene:
+  - name: "sanilhac_salon_volet_manual_mode_scene_mode_en_veille"
+    id: "sanilhac_salon_volet_manual_mode_scene_mode_en_veille"
+    entities:
+      automation.sanilhac_salon_volet_manual_mode_request_timer_expired: "off"
+      automation.sanilhac_salon_volet_manual_mode_engine: "off"
+      automation.sanilhac_salon_volet_manual_mode_state_change_watcher: "off"
+      input_select.sanilhac_salon_volet_manual_mode_selection: "disable"
+
+
+
+
+  - name: "sanilhac_salon_volet_manual_mode_scene_mode_actif"
+    id: "sanilhac_salon_volet_manual_mode_scene_mode_actif"
+    entities:
+      automation.sanilhac_salon_volet_manual_mode_request_timer_expired: "on"
+      automation.sanilhac_salon_volet_manual_mode_engine: "on"
+      automation.sanilhac_salon_volet_manual_mode_state_change_watcher: "on"
+
+

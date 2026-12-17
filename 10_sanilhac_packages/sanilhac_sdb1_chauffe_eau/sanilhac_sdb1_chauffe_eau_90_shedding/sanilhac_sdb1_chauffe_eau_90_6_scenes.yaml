@@ -1,0 +1,28 @@
+scene:
+  - name: "sanilhac_sdb1_chauffe_eau_shedding_scene_mode_en_veille"
+    id: "sanilhac_sdb1_chauffe_eau_shedding_scene_mode_en_veille"
+    entities:
+      automation.sanilhac_sdb1_chauffe_eau_shedding_state_change_watcher: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_idle_transition_process: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_idle_transition_timer_abort: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_idle_transition_timer_finish: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_arbitration_transition: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_shed_transition: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_shed_transition_abort: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_shed_transition_timer_finish: "off"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_execution_engine: "off"
+      input_boolean.sanilhac_sdb1_chauffe_eau_shedding_enabled: "off"
+      input_text.sanilhac_sdb1_chauffe_eau_shedding_arbitrator_request: "0_disable"
+
+  - name: "sanilhac_sdb1_chauffe_eau_shedding_scene_mode_actif"
+    id: "sanilhac_sdb1_chauffe_eau_shedding_scene_mode_actif"
+    entities:
+      automation.sanilhac_sdb1_chauffe_eau_shedding_idle_transition_process: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_idle_transition_timer_abort: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_idle_transition_timer_finish: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_arbitration_transition: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_shed_transition: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_shed_transition_abort: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_shed_transition_timer_finish: "on"
+      automation.sanilhac_sdb1_chauffe_eau_shedding_execution_engine: "on"
+      input_boolean.sanilhac_sdb1_chauffe_eau_shedding_enabled: "on"

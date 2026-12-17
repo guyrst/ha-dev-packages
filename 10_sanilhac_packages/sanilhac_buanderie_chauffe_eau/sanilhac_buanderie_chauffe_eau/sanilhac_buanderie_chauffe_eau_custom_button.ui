@@ -88,7 +88,7 @@ cards:
               - action: perform-action
                 perform_action: input_text.set_value
                 target:
-                  entity_id: input_text.ha_wide_debug_prefix
+                  entity_id: input_text.ha_wide_debug_context
                 data:
                   value: sanilhac_buanderie_chauffe_eau
               - action: navigate

@@ -28,24 +28,24 @@ cards:
               {% from 'gpo/prefix_target_resolver.jinja' import target_resolver
               %}
 
-              {{ target_resolver(states('input_text.ha_wide_debug_prefix')) }} 
+              {{ target_resolver(states('input_text.ha_wide_debug_context')) }} 
         - type: custom:config-template-card
           variables:
             p: |
-              ${(states['input_text.ha_wide_debug_prefix']?.state || 'prefix')
+              ${(states['input_text.ha_wide_debug_context']?.state || 'prefix')
                 .trim()
                 .replace(/_+$/, '')}
             targetKeyEntity: ${'input_text.' + p + '_target'}
             targetEntity: ${states[targetKeyEntity]?.state || ''}
           entities:
-            - input_text.ha_wide_debug_prefix
+            - input_text.ha_wide_debug_context
             - ${targetKeyEntity}
             - ${targetEntity}
           card:
             type: history-graph
             show_names: false
             entities:
-              - entity: ${targetEntity || 'input_text.ha_wide_debug_prefix'}
+              - entity: ${targetEntity || 'input_text.ha_wide_debug_context'}
   - type: custom:mod-card
     style: |
       ha-card {

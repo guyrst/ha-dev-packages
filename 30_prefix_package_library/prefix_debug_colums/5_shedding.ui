@@ -28,7 +28,7 @@ cards:
               {% from 'gpo/prefix_target_resolver.jinja' import target_resolver
               %}
 
-              {{ target_resolver(states('input_text.ha_wide_debug_prefix')) }} 
+              {{ target_resolver(states('input_text.ha_wide_debug_context')) }} 
         - type: custom:bubble-card
           card_type: separator
           name: Délestage

@@ -1,0 +1,92 @@
+type: vertical-stack
+cards:
+  - type: custom:bubble-card
+    card_type: separator
+    name: Mode Manuel
+  - type: custom:bubble-card
+    card_type: button
+    entity: input_text.sanilhac_chambre_2_volet_manual_mode_arbitrator_request
+    name: >
+      Requête en cours : {{
+      states('input_text.sanilhac_chambre_2_volet_manual_mode_arbitrator_request') }}
+    show_icon: true
+    show_name: true
+    sub_button:
+      main:
+        - entity: script.sanilhac_chambre_2_volet_manual_mode_on
+          icon: mdi:power
+          name: 'on'
+          show_name: true
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.sanilhac_chambre_2_volet_manual_mode_on
+            data: {}
+          show_icon: false
+        - entity: script.sanilhac_chambre_2_volet_manual_mode_off
+          icon: mdi:power-plug-off
+          name: 'off'
+          show_name: true
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.sanilhac_chambre_2_volet_manual_mode_off
+            data: {}
+          show_icon: false
+        - entity: script.sanilhac_chambre_2_volet_manual_mode_off
+          icon: mdi:clock-check-outline
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.sanilhac_chambre_2_volet_manual_mode_disable
+            data: {}
+          name: Disabled
+          show_name: true
+          show_icon: false
+        - entity: input_boolean.sanilhac_chambre_2_volet_manual_mode_entities_visibility
+          icon: mdi:cog
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.sanilhac_chambre_2_volet_manual_mode_entities_visibility
+            data: {}
+    button_type: switch
+    tap_action:
+      action: none
+    button_action:
+      tap_action:
+        action: none
+  - type: custom:auto-entities
+    card:
+      type: entities
+      title: Timers actifs
+    show_empty: false
+    filter:
+      include:
+        - domain: timer
+          state: active
+          entity_id: /^timer\.sanilhac_chambre_2_volet_manual_mode.*/
+  - type: custom:auto-entities
+    visibility:
+      - condition: state
+        entity_id: input_boolean.sanilhac_chambre_2_volet_manual_mode_entities_visibility
+        state:
+          - 'on'
+    card:
+      type: entities
+      show_header_toggle: false
+      card_mod:
+        style: |
+          ha-card {
+            max-height: 1000px;
+            overflow-y: auto;
+            overflow-x: hidden;
+          }
+    filter:
+      template: >-
+        {% import 'dashboard_tech.jinja' as tech %} {% set regex_str =
+        'sanilhac_chambre_2_volet_manual_mode' %} {{ tech.render_regex_filter(regex_str,true) }}

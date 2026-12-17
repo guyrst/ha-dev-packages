@@ -34,14 +34,17 @@ cards:
         - width: 20px
         - color: |
             [[[
-              const target = states['input_text.prefix_target']?.state;
-              const state = states[target]?.state;
+              const target = states['input_text.sanilhac_buanderie_chauffe_eau_target']?.state;
+              const targetEntity = target && states[target] ? states[target] : null;
+              const state = targetEntity?.state;
 
-              if (state === 'on')
+              if (['on', 'open'].includes(state)) {
                 return 'green';
+              }
 
-              if (state === 'off')
+              if (['off', 'closed'].includes(state)) {
                 return 'var(--disabled-text-color)';
+              }
 
               return 'orange';
             ]]]
@@ -88,7 +91,7 @@ cards:
               - action: perform-action
                 perform_action: input_text.set_value
                 target:
-                  entity_id: input_text.ha_wide_debug_prefix
+                  entity_id: input_text.ha_wide_debug_context
                 data:
                   value: prefix
               - action: navigate
@@ -96,7 +99,7 @@ cards:
       'on':
         card:
           type: custom:button-card
-          icon: mdi:power
+          icon: mdi:circle
           show_name: false
           styles:
             card:
@@ -114,7 +117,7 @@ cards:
       'off':
         card:
           type: custom:button-card
-          icon: mdi:power-plug-off
+          icon: mdi:circle
           show_name: false
           styles:
             card:
@@ -132,7 +135,7 @@ cards:
       disable:
         card:
           type: custom:button-card
-          icon: mdi:clock-check-outline
+          icon: mdi:circle
           show_name: false
           styles:
             card:

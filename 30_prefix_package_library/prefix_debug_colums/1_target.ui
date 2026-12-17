@@ -9,7 +9,7 @@ cards:
     filter:
       template: |
         {% from 'gpo/prefix_target_resolver.jinja' import target_resolver %}
-        {{ target_resolver(states('input_text.ha_wide_debug_prefix')) }} 
+        {{ target_resolver(states('input_text.ha_wide_debug_context')) }} 
   - type: custom:bubble-card
     card_type: separator
     name: Arbitre
@@ -24,12 +24,12 @@ cards:
     content: >-
 
       {% from 'gpo/prefix_arbitrator_requests_report.jinja' import report %} {{
-      report(states('input_text.ha_wide_debug_prefix')) }} 
+      report(states('input_text.ha_wide_debug_context')) }} 
   - type: markdown
     content: >-
 
       {% from 'gpo/prefix_entities_report.jinja' import report %} {{
-      report(states('input_text.ha_wide_debug_prefix')~'_arbitrator') }}
+      report(states('input_text.ha_wide_debug_context')~'_arbitrator') }}
   - type: custom:auto-entities
     card:
       type: entities

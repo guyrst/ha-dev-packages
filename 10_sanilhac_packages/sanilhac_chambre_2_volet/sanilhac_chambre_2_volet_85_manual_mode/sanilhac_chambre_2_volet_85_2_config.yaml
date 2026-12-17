@@ -1,0 +1,47 @@
+input_select:
+  sanilhac_chambre_2_volet_manual_mode_selection:
+    name: "sanilhac_chambre_2_volet_manual_mode_selection" 
+    icon: mdi:state-machine
+    options:                  
+      - "on"         
+      - "off"             
+      - "disable"    
+    initial: "disable"               
+
+input_text:
+  sanilhac_chambre_2_volet_manual_mode_arbitrator_request:
+    name: sanilhac_chambre_2_volet_manual_mode_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  sanilhac_chambre_2_volet_manual_mode_request_on_state:  
+    name: sanilhac_chambre_2_volet_manual_mode_request_on_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_chambre_2_volet_manual_mode_request_off_state:  
+    name: sanilhac_chambre_2_volet_manual_mode_request_off_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_chambre_2_volet_manual_mode_request_disable_state:  
+    name: sanilhac_chambre_2_volet_manual_mode_request_disable_state
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+timer:
+  sanilhac_chambre_2_volet_manual_mode_request_timer:
+    name: "sanilhac_chambre_2_volet_manual_mode_request_timer"
+    icon: mdi:timer
+    duration: '01:30:00'
+
+input_boolean:
+  sanilhac_chambre_2_volet_manual_mode_entities_visibility:
+    name: "sanilhac_chambre_2_volet_manual_mode_entities_visibility"
+    icon: mdi:eye 
+    initial: off

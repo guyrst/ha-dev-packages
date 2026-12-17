@@ -27,7 +27,7 @@ cards:
 
                 {% from 'gpo/prefix_arbitrator_requests_report.jinja' import
                 report %} {{
-                report(states('input_text.ha_wide_debug_prefix')~'_time_program')
+                report(states('input_text.ha_wide_debug_context')~'_time_program')
                 }} 
             - type: markdown
               content: >-
@@ -43,7 +43,7 @@ cards:
                   prefix_entities %}
 
                   {{
-                  prefix_entities(regex_filter=states('input_text.ha_wide_debug_prefix')~'_time_program')
+                  prefix_entities(regex_filter=states('input_text.ha_wide_debug_context')~'_time_program')
                   }} 
   - type: custom:mod-card
     style: |

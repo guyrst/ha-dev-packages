@@ -1,25 +1,25 @@
-script:
-  prefix_set_debug:
-    alias: prefix_set_debug
-    fields:
-      prefix:
-        description: Préfixe à charger dans input_text.ha_wide_debug_prefix
-        example: shedding
-      sequence:
-        - action: input_text.set_value
-          target:
-            entity_id: input_text.ha_wide_debug_prefix
-          data:
-            value: >
-              {% set raw = (prefix | default('', true)) | string | trim %}
-              {% if raw | length > 0 and raw is match('^[a-z0-9_]+$') %}
-                {{ raw }}
-              {% else %}
-                prefix
-              {% endif %}
+# script:
+#   prefix_set_debug:
+#     alias: prefix_set_debug
+#     fields:
+#       prefix:
+#         description: Préfixe à charger dans input_text.ha_wide_debug_context
+#         example: shedding
+#       sequence:
+#         - action: input_text.set_value
+#           target:
+#             entity_id: input_text.ha_wide_debug_context
+#           data:
+#             value: >
+#               {% set raw = (prefix | default('', true)) | string | trim %}
+#               {% if raw | length > 0 and raw is match('^[a-z0-9_]+$') %}
+#                 {{ raw }}
+#               {% else %}
+#                 prefix
+#               {% endif %}
 
 
 
-# action: script.prefix_set_debug
-# data:
-#   prefix: sanilhac_sdb1_chauffe_eau
+# # action: script.prefix_set_debug
+# # data:
+# #   prefix: sanilhac_sdb1_chauffe_eau

@@ -27,13 +27,13 @@ cards:
 
                 {% from 'gpo/prefix_arbitrator_requests_report.jinja' import
                 report %} {{
-                report(states('input_text.ha_wide_debug_prefix')~'_detector')
+                report(states('input_text.ha_wide_debug_context')~'_detector')
                 }} 
             - type: markdown
               content: >-
 
                 {% from 'gpo/prefix_entities_report.jinja' import report %} {{
-                report(states('input_text.ha_wide_debug_prefix')~'_detector') }}
+                report(states('input_text.ha_wide_debug_context')~'_detector') }}
             - type: custom:auto-entities
               card:
                 type: entities
@@ -43,7 +43,7 @@ cards:
                   prefix_entities %}
 
                   {{
-                  prefix_entities(regex_filter=states('input_text.ha_wide_debug_prefix')~'_detector')
+                  prefix_entities(regex_filter=states('input_text.ha_wide_debug_context')~'_detector')
                   }} 
   - type: custom:mod-card
     style: |

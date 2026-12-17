@@ -34,13 +34,13 @@ cards:
           content: >-
 
             {% from 'gpo/prefix_arbitrator_requests_report.jinja' import report
-            %} {{ report(states('input_text.ha_wide_debug_prefix')~'_shedding')
+            %} {{ report(states('input_text.ha_wide_debug_context')~'_shedding')
             }} 
         - type: markdown
           content: >-
 
             {% from 'gpo/prefix_entities_report.jinja' import report %} {{
-            report(regex_filter=states('input_text.ha_wide_debug_prefix')~'_shedding',trim=40)
+            report(regex_filter=states('input_text.ha_wide_debug_context')~'_shedding',trim=40)
             }}
         - type: custom:auto-entities
           card:
@@ -50,7 +50,7 @@ cards:
               {% from 'gpo/prefix_entities_list.jinja' import prefix_entities %}
 
               {{
-              prefix_entities(regex_filter=states('input_text.ha_wide_debug_prefix')~'_shedding')
+              prefix_entities(regex_filter=states('input_text.ha_wide_debug_context')~'_shedding')
               }} 
   - type: custom:mod-card
     style: |

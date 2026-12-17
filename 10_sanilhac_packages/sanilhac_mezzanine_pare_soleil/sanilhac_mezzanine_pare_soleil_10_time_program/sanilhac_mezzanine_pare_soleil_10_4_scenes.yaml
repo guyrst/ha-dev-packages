@@ -1,0 +1,33 @@
+scene:
+  - name: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_enabled"
+    id: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_enabled"
+    entities:
+      automation.sanilhac_mezzanine_pare_soleil_time_program: "on"
+      input_boolean.sanilhac_mezzanine_pare_soleil_time_program_enabled: "on"
+
+  - name: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_disabled"
+    id: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_disabled"
+    entities:
+      automation.sanilhac_mezzanine_pare_soleil_time_program: "off"
+      input_boolean.sanilhac_mezzanine_pare_soleil_time_program_enabled: "off"
+      input_text.sanilhac_mezzanine_pare_soleil_time_program_time_program_request: "0_disable"
+
+  - name: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_en_veille"
+    id: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_en_veille"
+    entities:
+      input_boolean.sanilhac_mezzanine_pare_soleil_time_program_enabled: "off"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_state_change_watcher: "off"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_engine: "off"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_time_list_setup: "off"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_disable_request: "off"
+      input_text.sanilhac_mezzanine_pare_soleil_time_program_arbitrator_request: "0_disable"
+
+
+  
+  - name: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_actif"
+    id: "sanilhac_mezzanine_pare_soleil_time_program_scene_mode_actif"
+    entities:
+      input_boolean.sanilhac_mezzanine_pare_soleil_time_program_enabled: "on"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_engine: "on"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_time_list_setup: "on"
+      automation.sanilhac_mezzanine_pare_soleil_time_program_disable_request: "on"
