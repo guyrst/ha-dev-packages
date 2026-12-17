@@ -59,13 +59,13 @@ homeassistant:
       friendly_name: "time_list selection"
       # package_order: 30
       # package_chapter: "10 - time program"
-      card_order: "10.1030"
+      card_order: "10.0090"
 
     input_text.prefix_time_program_start_list:
       friendly_name: "time_list en cours"
       # package_order: 40
       # package_chapter: "10 - time program"
-      card_order: "10.9040"
+      card_order: "10.0100"
 
     input_text.prefix_time_program_base_program:
       friendly_name: "programme de base"

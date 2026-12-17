@@ -1,0 +1,43 @@
+type: custom:layout-card
+layout_type: custom:grid-layout
+layout:
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)
+  grid-gap: 12px
+  mediaquery:
+    '(max-width: 800px)':
+      grid-template-columns: 100%
+cards:
+  - type: custom:mod-card
+    style: |
+      ha-card {
+        height: calc(100vh - 140px);
+        overflow-y: auto;
+        padding: 0;
+      }
+    card:
+      type: vertical-stack
+      cards:
+        - type: custom:bubble-card
+          card_type: separator
+          name: Log
+        - type: custom:auto-entities
+          card:
+            type: entities
+          filter:
+            template: >-
+              {% from 'gpo/prefix_entities_list.jinja' import prefix_entities %}
+
+              {{
+              prefix_entities(regex_filter=states('input_text.ha_wide_debug_prefix')~'_log')
+              }}         
+  - type: custom:mod-card
+    style: |
+      ha-card {
+        height: calc(100vh - 140px);
+        overflow-y: auto;
+        padding: 0;
+      }
+    card:
+      type: iframe
+      url: https://docs.google.com/document/d/106NawYLB33wBTljI_bGa8VNCTBBxO0PxcOyxKwm_wT8/preview
+      aspect_ratio: 100%

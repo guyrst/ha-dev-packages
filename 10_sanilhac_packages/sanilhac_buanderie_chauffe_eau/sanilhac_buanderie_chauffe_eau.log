@@ -1,4 +1,4 @@
-=== Début du traitement - Wed Dec 16 13:01:09 CET 2026 ===
+=== Début du traitement - Thu Dec 17 10:16:21 CET 2026 ===
 Répertoire de travail : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau
 Remplacement de 'prefix' par 'sanilhac_buanderie_chauffe_eau'
 --------------------------------------------------
@@ -13,16 +13,16 @@ Remplacement de 'prefix' par 'sanilhac_buanderie_chauffe_eau'
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_10_time_program/sanilhac_buanderie_chauffe_eau_10_1_package_sensor.yaml
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_10_time_program/sanilhac_buanderie_chauffe_eau_10_2_0_config.yaml
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_10_time_program/sanilhac_buanderie_chauffe_eau_10_a_enable_disable.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_7_watcher.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_6_scenes.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_3_engine.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_9_customize.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_ui_v2.ui
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_ui_v1.ui
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_2_config.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_8_scripts.yaml
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_ui_v0.ui
-[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_1_package_sensor.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_ui_v2.ui
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_ui_v1.ui
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_3_engine.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_7_watcher.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_9_customize.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_6_scenes.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_ui_v0.ui
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_1_package_sensor.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_2_config.yaml
+[DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_8_scripts.yaml
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_00_arbitrator/sanilhac_buanderie_chauffe_eau_00_ui_v1.ui
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_00_arbitrator/sanilhac_buanderie_chauffe_eau_00_1_package_sensor.yaml
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_00_arbitrator/sanilhac_buanderie_chauffe_eau_00_6_scenes.yaml
@@ -32,17 +32,15 @@ Remplacement de 'prefix' par 'sanilhac_buanderie_chauffe_eau'
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_00_arbitrator/sanilhac_buanderie_chauffe_eau_00_3_engine.yaml
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_00_arbitrator/sanilhac_buanderie_chauffe_eau_00_ui_v2.ui
 [DEBUG] Aucun motif dans : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_00_arbitrator/sanilhac_buanderie_chauffe_eau_00_9_ui.ui
+[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_custom_button.ui
+[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_scripts.yaml
+[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_bubble_card.ui
+[CONTENU] Modification : /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_log.yaml
 [INFO] Début du renommage des fichiers et dossiers...
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_7_watcher.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_7_watcher.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_6_scenes.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_6_scenes.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_3_engine.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_3_engine.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_9_customize.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_9_customize.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_ui_v2.ui -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_ui_v2.ui
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_ui_v1.ui -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_ui_v1.ui
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_2_config.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_2_config.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_8_scripts.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_8_scripts.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_ui_v0.ui -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_ui_v0.ui
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/prefix_85_1_package_sensor.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode/sanilhac_buanderie_chauffe_eau_85_1_package_sensor.yaml
-[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix_85_manual_mode -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau_85_manual_mode
+[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_custom_button.ui -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/sanilhac_buanderie_chauffe_eau_custom_button.ui
+[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_scripts.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/sanilhac_buanderie_chauffe_eau_scripts.yaml
+[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_bubble_card.ui -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/sanilhac_buanderie_chauffe_eau_bubble_card.ui
+[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/prefix_log.yaml -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix/sanilhac_buanderie_chauffe_eau_log.yaml
+[RENOMMAGE] /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/prefix -> /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/sanilhac_buanderie_chauffe_eau
 --------------------------------------------------
-=== Fin du traitement - Wed Dec 16 13:01:10 CET 2026 ===
+=== Fin du traitement - Thu Dec 17 10:16:21 CET 2026 ===
