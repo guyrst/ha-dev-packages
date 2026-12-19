@@ -1,0 +1,263 @@
+type: vertical-stack
+visibility:
+  - condition: state
+    entity_id: input_boolean.prefix_shedding_entities_visibility
+    state:
+      - 'on'
+cards:
+  - type: heading
+    heading: " "
+    card_mod:
+      style: >-
+        ha-card {border-bottom: 1px solid var(--divider-color);border-radius:
+        0;min-height: 12px;padding-bottom: 4px;}
+  - type: heading
+    heading: 90 shedding
+  - type: heading
+    heading: 90-000 enabled
+    badges:
+      - entity: input_boolean.prefix_shedding_enabled
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-010 dry-run
+    badges:
+      - entity: input_boolean.prefix_shedding_dry_run
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-020 entities visibility
+    badges:
+      - entity: input_boolean.prefix_shedding_entities_visibility
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-100 shedding on request
+    badges:
+      - entity: input_text.prefix_shedding_request_on_state
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-105 shedding off request
+    badges:
+      - entity: input_text.prefix_shedding_request_off_state
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-110 shedding disable request
+    badges:
+      - entity: input_text.prefix_shedding_request_disable_state
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-200  max grid current
+    badges:
+      - entity: input_number.prefix_shedding_grid_max_current
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-205 home_grid_current_sensor
+    badges:
+      - entity: input_text.prefix_shedding_home_grid_current_sensor
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-210 grid offset
+    badges:
+      - entity: input_number.prefix_shedding_grid_offset
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-215  total grid current
+    badges:
+      - entity: sensor.prefix_shedding_grid_sum_current
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-300 seuil de charge pour délestage
+    badges:
+      - entity: sensor.prefix_shedding_threshold_live_load_factor
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-310 seuil de charge pour la reconnexion
+    badges:
+      - entity: sensor.prefix_shedding_threshold_forecasted_load_factor
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-320 max load current
+    badges:
+      - entity: input_number.prefix_shedding_load_max_current
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-330 load current sensor
+    badges:
+      - entity: input_text.prefix_shedding_load_current_sensor
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-340 load offset
+    badges:
+      - entity: input_number.prefix_shedding_load_offset
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-350 total load current
+    badges:
+      - entity: sensor.prefix_shedding_load_sum_current
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-400 seuil haut
+    badges:
+      - entity: input_number.prefix_shedding_high_threshold
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-410 seuil bas
+    badges:
+      - entity: input_number.prefix_shedding_low_threshold
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-500 state-machine
+    badges:
+      - entity: input_select.prefix_shedding_state_machine
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-510 state_machine_change
+    badges:
+      - entity: automation.prefix_shedding_state_change_watcher
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_state_change_watcher
+  - type: heading
+    heading: 90-600 idle_to_overload_detected
+    badges:
+      - entity: automation.prefix_shedding_idle_transition_process
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_idle_transition_process
+  - type: heading
+    heading: 90-610 overload timer
+    badges:
+      - entity: timer.prefix_shedding_idle_transition_timer
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-620 abort transition
+    badges:
+      - entity: automation.prefix_shedding_idle_transition_timer_abort
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_idle_transition_timer_abort
+  - type: heading
+    heading: 90-630 finish transition
+    badges:
+      - entity: automation.prefix_shedding_idle_transition_timer_finish
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_idle_transition_timer_finish
+  - type: heading
+    heading: 90-700 shedding_arbitration transition
+    badges:
+      - entity: automation.prefix_shedding_arbitration_transition
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_arbitration_transition
+  - type: heading
+    heading: 90-710 shed transition
+    badges:
+      - entity: automation.prefix_shedding_shed_transition
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_shed_transition
+  - type: heading
+    heading: 90-720 shed timer
+    badges:
+      - entity: timer.prefix_shedding_shed_timer
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: 90-730 abort transition
+    badges:
+      - entity: automation.prefix_shedding_shed_transition_abort
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_shed_transition_abort
+  - type: heading
+    heading: 90-740 finish transition
+    badges:
+      - entity: automation.prefix_shedding_shed_transition_timer_finish
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_shed_transition_timer_finish
+  - type: heading
+    heading: 90-750 execution process
+    badges:
+      - entity: automation.prefix_shedding_execution_engine
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_execution_engine
+  - type: heading
+    heading: 90-800 shedding request
+    badges:
+      - entity: input_text.prefix_shedding_arbitrator_request
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: -9999 prefix_shedding_sequence_id
+    badges:
+      - entity: input_text.prefix_shedding_sequence_id
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: -9999 prefix_shedding_package
+    badges:
+      - entity: sensor.prefix_shedding_package
+        color: green
+        tap_action:
+          action: more-info
+  - type: heading
+    heading: -9999 prefix_shedding_disable_request
+    badges:
+      - entity: automation.prefix_shedding_disable_request
+        color: green
+        tap_action:
+          action: navigate
+          navigation_path: /config/automation/trace/prefix_shedding_disable_request

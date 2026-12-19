@@ -1,0 +1,29 @@
+template:
+  - sensor: 
+      - name: sanilhac_mezzanine_pare_soleil_arbitrator_request_change
+        unique_id: "sanilhac_mezzanine_pare_soleil_arbitrator_request_change"
+        state: >-
+          {% set sanilhac_mezzanine_pare_soleil = 'input_text.sanilhac_mezzanine_pare_soleil_' %}
+          {% set suffix = '_arbitrator_request' %}
+          {% set ns = namespace(states=[]) %}
+
+          {% for entity in states.input_text %}
+            {% if entity.entity_id.startswith(sanilhac_mezzanine_pare_soleil)
+                  and entity.entity_id.endswith(suffix) %}
+              {% set ns.states = ns.states + [
+                entity.state
+              ] %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.states | sort | join('|')}}
+
+      - name: sanilhac_mezzanine_pare_soleil_target_state
+        unique_id: sanilhac_mezzanine_pare_soleil_target_state
+        state: >
+          {{ states(states('input_text.sanilhac_mezzanine_pare_soleil_target'))}}
+
+      - name: sanilhac_mezzanine_pare_soleil_arbitrator_sub_function_visibility
+        unique_id: sanilhac_mezzanine_pare_soleil_arbitrator_sub_function_visibility
+        state: >
+          {{ 'sanilhac_mezzanine_pare_soleil_'~states('input_select.sanilhac_mezzanine_pare_soleil_arbitrator_sub_function') }}
+

@@ -1,0 +1,80 @@
+homeassistant:
+  customize:
+    sensor.sanilhac_buanderie_guirlande_arbitrator_package:
+      friendly_name: "package"
+      card_order: "00.9000"
+
+    input_boolean.sanilhac_buanderie_guirlande_arbitrator_enabled:
+      friendly_name: "Module autorisé"
+      card_order: "00.1000"
+      #label: "si on, le module est actif, sinon le module est en veille"
+      
+    input_text.sanilhac_buanderie_guirlande_target:
+      friendly_name: "Entité cible"
+      card_order: "00.1010"
+      #label: "doit contenir l'entité contrôlée par le module. exemple switch.mon_equipement"
+
+    input_text.sanilhac_buanderie_guirlande_arbitrator_fallback_arbitrator_request:
+      friendly_name: "requête en dernier recours de l'arbitrage"
+      card_order: "00.1020"
+      #"Requête ultime à appliquer si aucune autre n'est proposée.En général '1_off', mais toute autre requẑtz est possible selon l'équipement controlé"
+
+    sensor.sanilhac_buanderie_guirlande_target_state:
+      friendly_name: "target state"
+      card_order: "00.9030"
+  
+    input_text.sanilhac_buanderie_guirlande_target_friendly_name: 
+      friendly_name: "target friendly_name"
+      card_order: "00.9040"
+
+    input_text.sanilhac_buanderie_guirlande_arbitrator_test_01_arbitrator_request:
+      friendly_name: "requête de test N°1"
+      card_order: "00.1030"
+
+    input_text.sanilhac_buanderie_guirlande_arbitrator_test_02_arbitrator_request:
+      friendly_name: "requête de test N°2"
+      card_order: "00.1040"
+
+    input_text.sanilhac_buanderie_guirlande_arbitrator_winning_request:
+      friendly_name: "arbitrator_winning_request"
+      card_order: "00.9080"
+
+    input_boolean.sanilhac_buanderie_guirlande_arbitrator_synchro:
+      friendly_name: "synchro minute"
+      card_order: "00.2040"
+
+    automation.sanilhac_buanderie_guirlande_arbitrator_engine:
+      friendly_name: "engine"  
+      card_order: "00.2000"
+
+    sensor.sanilhac_buanderie_guirlande_arbitrator_request_change:
+      friendly_name: "requests states"
+      card_order: "00.9110"
+
+    automation.sanilhac_buanderie_guirlande_arbitrator_state_change_watcher:  
+      friendly_name: "watcher - engine"
+      card_order: "00.2020"
+
+    input_select.sanilhac_buanderie_guirlande_arbitrator_sub_function:
+      friendly_name: "sub_function"
+      card_order: "00.1060"
+
+    automation.sanilhac_buanderie_guirlande_arbitrator_sync_select_options:
+      friendly_name: "sync select options"
+      card_order: "00.2030"
+
+    sensor.sanilhac_buanderie_guirlande_arbitrator_sub_function_visibility:
+      friendly_name: "sub_function visibility"
+      card_order: "00.9170"
+
+    input_boolean.sanilhac_buanderie_guirlande_arbitrator_entities_visibility:
+      friendly_name: "visibility"
+      card_order: "00.9180"
+
+    scene.sanilhac_buanderie_guirlande_arbitrator_scene_mode_en_veille:
+      card_order: "00.0010"
+      friendly_name: "Passer en mode veille"
+
+    scene.sanilhac_buanderie_guirlande_arbitrator_scene_mode_actif:
+      card_order: "00.0000"
+      friendly_name: "Passer en mode actif"

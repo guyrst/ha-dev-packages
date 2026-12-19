@@ -1,0 +1,213 @@
+type: custom:mod-card
+style: |
+  ha-card {
+    border: 2px solid #4169E1;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+  }
+card:
+  type: vertical-stack
+  cards:
+    - type: heading
+      icon: mdi:state-machine
+      heading_style: title
+      heading: 85 - Manual Mode
+    - type: custom:layout-card
+      layout_type: custom:grid-layout
+      layout:
+        grid-template-columns: 2fr 2fr 2fr 1fr
+        grid-gap: 4px
+      cards:
+        - type: custom:button-card
+          layout: icon_name_state
+          grid_options:
+            columns: full
+            rows: auto
+          entity: |
+            [[[ return states['input_text.prefix_target'].state; ]]]
+          name: 'ON'
+          icon: mdi:power
+          show_name: true
+          show_icon: true
+          tap_action:
+            action: call-service
+            service: script.prefix_manual_mode_on
+          styles:
+            card:
+              - height: 48px
+              - padding: 0px 16px
+              - display: flex
+              - align-items: center
+              - border: |
+                  [[[
+                    const req = states['input_text.prefix_manual_mode_arbitrator_request']?.state;
+                    const target = states['input_text.prefix_manual_mode_request_on_state']?.state;
+                    if (req !== undefined && target !== undefined && req === target) {
+                      return '2px solid #2e7d32';
+                    }
+                    return '1px solid var(--divider-color)';
+                  ]]]
+            grid:
+              - grid-template-columns: auto 1fr auto
+              - align-items: center
+            img_cell:
+              - justify-content: flex-start
+              - width: 32px
+            icon:
+              - width: 24px
+              - height: 24px
+              - color: |
+                  [[[
+                    const req = states['input_text.prefix_manual_mode_arbitrator_request']?.state;
+                    const target = states['input_text.prefix_manual_mode_request_on_state']?.state;
+                    const active = req !== undefined && target !== undefined && req === target;
+                    return active ? '#2e7d32' : 'var(--primary-text-color)';
+                  ]]]
+            name:
+              - justify-self: start
+              - font-weight: bold
+              - font-size: 15px
+              - margin-left: 8px
+            state:
+              - justify-self: end
+              - font-size: 14px
+              - opacity: '0.8'
+        - type: custom:button-card
+          layout: icon_name_state
+          grid_options:
+            columns: full
+            rows: auto
+          entity: |
+            [[[ return states['input_text.prefix_target'].state; ]]]
+          name: 'OFF'
+          show_state: false
+          show_icon: true
+          icon: mdi:power-plug-off
+          tap_action:
+            action: call-service
+            service: script.prefix_manual_mode_off
+          styles:
+            card:
+              - height: 48px
+              - padding: 0px 16px
+              - display: flex
+              - align-items: center
+              - border: |
+                  [[[
+                    const req = states['input_text.prefix_manual_mode_arbitrator_request']?.state;
+                    const target = states['input_text.prefix_manual_mode_request_off_state']?.state;
+                    if (req !== undefined && target !== undefined && req === target) {
+                      return '2px solid #2e7d32';
+                    }
+                    return '1px solid var(--divider-color)';
+                  ]]]
+            grid:
+              - grid-template-columns: auto 1fr auto
+              - align-items: center
+            img_cell:
+              - justify-content: flex-start
+              - width: 32px
+            icon:
+              - width: 24px
+              - height: 24px
+              - color: |
+                  [[[
+                    const req = states['input_text.prefix_manual_mode_arbitrator_request']?.state;
+                    const target = states['input_text.prefix_manual_mode_request_off_state']?.state;
+                    const active = req !== undefined && target !== undefined && req === target;
+                    return active ? '#2e7d32' : 'var(--primary-text-color)';
+                  ]]]
+            name:
+              - justify-self: start
+              - font-weight: bold
+              - font-size: 15px
+              - margin-left: 8px
+            state:
+              - justify-self: end
+              - font-size: 14px
+              - opacity: '0.8'
+        - type: custom:button-card
+          layout: icon_only
+          grid_options:
+            columns: full
+            rows: auto
+          entity: |
+            [[[ return states['input_text.prefix_target'].state; ]]]
+          show_name: false
+          show_state: false
+          show_icon: true
+          icon: mdi:clock-check-outline
+          tap_action:
+            action: call-service
+            service: script.prefix_manual_mode_disable
+          styles:
+            card:
+              - height: 48px
+              - padding: 0px 16px
+              - display: flex
+              - align-items: center
+              - justify-content: center
+              - border: |
+                  [[[
+                    const req = states['input_text.prefix_manual_mode_arbitrator_request']?.state;
+                    const target = states['input_text.prefix_manual_mode_request_disable_state']?.state;
+                    if (req !== undefined && target !== undefined && req === target) {
+                      return '2px solid #2e7d32';
+                    }
+                    return '1px solid var(--divider-color)';
+                  ]]]
+            grid:
+              - grid-template-columns: 1fr
+              - grid-template-areas: '"i"'
+              - justify-items: center
+              - align-items: center
+              - width: 100%
+            img_cell:
+              - justify-content: center
+              - align-items: center
+              - justify-self: center
+              - width: 100%
+            icon:
+              - width: 24px
+              - height: 24px
+              - color: |
+                  [[[
+                    const req = states['input_text.prefix_manual_mode_arbitrator_request']?.state;
+                    const target = states['input_text.prefix_manual_mode_request_disable_state']?.state;
+                    const active = req !== undefined && target !== undefined && req === target;
+                    return active ? '#2e7d32' : 'var(--primary-text-color)';
+                  ]]]
+        - type: custom:button-card
+          name: ⚙
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.prefix_manual_mode_entities_visibility
+          styles:
+            card:
+              - height: 48px
+            grid:
+              - grid-template-columns: 1fr
+              - grid-template-areas: '"n"'
+              - justify-items: center
+              - align-items: center
+            name:
+              - justify-self: center
+              - align-self: center
+              - text-align: center
+    - type: custom:auto-entities
+      card:
+        type: entities
+        show_name: true
+        show_header_toggle: false
+      filter:
+        template: >-
+          {{ state_attr("sensor.prefix_manual_mode_package",
+          "sub_function_entities")}}
+      visibility:
+        - condition: state
+          entity_id: input_boolean.prefix_manual_mode_entities_visibility
+          state:
+            - 'on'

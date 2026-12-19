@@ -1,0 +1,164 @@
+homeassistant:
+  customize:
+    sensor.prefix_time_program_package:
+      friendly_name: "time_program package"
+      # package_order: 0
+      # package_chapter: "10 - time program"
+      card_order: "10.9000"
+    
+    input_boolean.prefix_time_program_enabled:    
+      friendly_name: "time_program autorisé"
+      # package_order: 10
+      # package_chapter: "10 - time program"
+      # card_ui: "render_green_border" 
+      card_order: "10.0010"
+      
+    input_boolean.prefix_time_program_visibility:
+      friendly_name: "entities visibility"
+      # package_order: 11
+      # package_chapter: "10 - time program"
+      card_order: "10.9011"
+      # card_ui: "render_green_border" 
+
+    scene.prefix_time_program_scene_mode_en_veille:
+      friendly_name: "passage en mode veille"
+      card_order: "10.1010"
+
+    scene.prefix_time_program_scene_mode_actif:
+      friendly_name: "passage en mode actif"
+      card_order: "10.1020"
+
+    input_text.prefix_time_program_on_request:
+      friendly_name: "on request"
+      # package_order: 12
+      # package_chapter: "10 - time program"
+      # card_ui: "render_green_border" 
+      card_order: "10.0012"
+
+    input_text.prefix_time_program_off_request:
+      friendly_name: "off request"
+      # package_order: 14
+      # package_chapter: "10 - time program"
+      # card_ui: "render_green_border" 
+      card_order: "10.0014"
+
+    input_text.prefix_time_program_disable_request:
+      friendly_name: "disable request"
+      # package_order: 16
+      # package_chapter: "10 - time program"
+      # card_ui: "render_green_border" 
+      card_order: "10.0016"
+
+    input_text.prefix_time_program_arbitrator_request:
+      friendly_name: "arbitrator request"
+      # package_order: 20
+      # package_chapter: "10 - time program"
+      card_order: "10.9020"
+
+    input_select.prefix_time_program_set_selection:
+      friendly_name: "time_list selection"
+      # package_order: 30
+      # package_chapter: "10 - time program"
+      card_order: "10.0090"
+
+    input_text.prefix_time_program_start_list:
+      friendly_name: "time_list en cours"
+      # package_order: 40
+      # package_chapter: "10 - time program"
+      card_order: "10.0100"
+
+    input_text.prefix_time_program_base_program:
+      friendly_name: "programme de base"
+      # package_order: 50
+      # package_chapter: "10 - time program"
+      card_order: "10.0050"
+      # card_ui: "render_green_border" 
+    
+
+    input_text.prefix_time_program_daily_program:
+      friendly_name: "Programme journalier"
+      # package_order: 60
+      # package_chapter: "10 - time program"
+      card_order: "10.0060"
+      # card_ui: "render_green_border" 
+  
+  
+
+
+    input_text.prefix_time_program_vacancy_program:
+      friendly_name: "Programme de vacance"
+      # package_order: 70
+      # package_chapter: "10 - time program"
+      card_order: "10.0070"
+      # card_ui: "render_green_border" 
+
+
+    input_text.prefix_time_program_exeption_program:
+      friendly_name: "Programme exceptionnel"
+      # package_order: 80
+      # package_chapter: "10 - time program"
+      card_order: "10.0080"
+      # card_ui: "render_green_border" 
+
+    automation.prefix_time_program_state_change_watcher:
+      friendly_name: "watcher"
+      # package_order: 90
+      # package_chapter: "10 - time program"
+      # card_ui: "render_navigate" 
+      card_order: "10.9090"
+
+
+    # input_text.prefix_time_program_arbitrator_request_on_state:
+    #   friendly_name: request on state
+    #   package_order: 15
+    #   package_chapter: "10 - time program"
+
+    # input_text.prefix_time_program_arbitrator_request_off_state:
+    #   friendly_name: request off state
+    #   package_order: 20
+    #   package_chapter: "10 - time program"
+
+    # input_text.prefix_time_program_start_list:
+    #   friendly_name: liste horaire
+    #   package_order: 25
+    #   package_chapter: "10 - time program"
+
+    binary_sensor.prefix_time_program_is_on:
+      friendly_name: "ON"
+      # package_order: 90
+      # package_chapter: "10 - time program"
+      card_order: "10.9090"
+
+    automation.prefix_time_program_engine:
+      friendly_name: "engine"
+      # package_order: 100
+      # package_chapter: "10 - time program"
+      # card_ui: "render_navigate" 
+      card_order: "10.7000"
+
+    automation.prefix_time_program_time_list_setup:
+      friendly_name: "list setup"
+      # package_order: 110
+      # package_chapter: "10 - time program"
+      # card_ui: "render_navigate"
+      card_order: "10.7010"
+
+
+    scene.prefix_time_program_scene_mode_enabled:
+      friendly_name: "enable"
+      # package_order: 120
+      # package_chapter: "10 - time program"
+      card_order: "10.9120"
+
+    scene.prefix_time_program_scene_mode_disabled:
+      friendly_name: "disable"
+      # package_order: 130
+      # package_chapter: "10 - time program"
+      card_order: "10.9130"
+
+
+    input_boolean.prefix_time_program_entities_visibility:
+      friendly_name: "visibility"
+      # package_order: 140
+      # package_chapter: "10 - time program"
+      card_order: "10.9140"

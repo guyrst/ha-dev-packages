@@ -1,0 +1,65 @@
+input_text:
+  sanilhac_mezzanine_pare_soleil_arbitrator_test_01_arbitrator_request:
+    name: sanilhac_mezzanine_pare_soleil_arbitrator_test_01_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  sanilhac_mezzanine_pare_soleil_arbitrator_test_02_arbitrator_request:
+    name: sanilhac_mezzanine_pare_soleil_arbitrator_test_02_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  sanilhac_mezzanine_pare_soleil_arbitrator_fallback_arbitrator_request:
+    name: sanilhac_mezzanine_pare_soleil_arbitrator_fallback_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_mezzanine_pare_soleil_arbitrator_winning_request:
+    name: sanilhac_mezzanine_pare_soleil_arbitrator_winning_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_mezzanine_pare_soleil_target:
+    name: sanilhac_mezzanine_pare_soleil_target
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    #initial: "switch.sanilhac_mezzanine_pare_soleil"
+
+  sanilhac_mezzanine_pare_soleil_target_friendly_name:
+    name: sanilhac_mezzanine_pare_soleil_target_friendly_name
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+
+input_boolean:
+    sanilhac_mezzanine_pare_soleil_arbitrator_synchro:
+      name: sanilhac_mezzanine_pare_soleil_arbitrator_synchro
+      
+    sanilhac_mezzanine_pare_soleil_arbitrator_enabled:
+      name: sanilhac_mezzanine_pare_soleil_arbitrator_enabled
+
+    sanilhac_mezzanine_pare_soleil_arbitrator_entities_visibility:
+      name: sanilhac_mezzanine_pare_soleil_arbitrator_entities_visibility
+      icon: mdi:eye 
+      initial: off
+
+
+
+input_select:
+  sanilhac_mezzanine_pare_soleil_arbitrator_sub_function:
+    name: "sanilhac_mezzanine_pare_soleil_arbitrator_sub_function"
+    icon: mdi:format-list-bulleted
+    options:
+      - "none"
+    initial: "none"
+
+

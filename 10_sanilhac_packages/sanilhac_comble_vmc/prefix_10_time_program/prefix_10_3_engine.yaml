@@ -1,0 +1,73 @@
+automation:
+  - alias: prefix_time_program_engine
+    id: prefix_time_program_engine
+    description: "Gestion des plages horaires via listes dynamiques"
+
+    triggers:
+      - trigger: homeassistant
+        event: start
+
+      - trigger: state
+        entity_id: 
+          - binary_sensor.prefix_time_program_is_on
+          - input_boolean.prefix_time_program_enabled
+
+      - trigger: time_pattern
+        minutes: "/1"
+        id: time_pattern
+
+    conditions:
+      []
+    actions:
+      - variables:
+          is_enabled: >-
+            {{ is_state(
+              'input_boolean.prefix_time_program_enabled',
+              'on'
+            ) }}            
+
+          doit_etre_on: >-
+            {{ is_state(
+              'binary_sensor.prefix_time_program_is_on',
+              'on'
+            ) }}
+
+          target_on_state: >-
+            {{ states('input_text.prefix_time_program_on_request')}}
+
+          target_off_state: >-
+            {{ states('input_text.prefix_time_program_off_request')}}
+
+          disable_request: >
+            {{ states('input_text.prefix_time_program_disable_request')}}
+
+
+
+
+          etat_actuel: >-
+            {{ states('input_text.prefix_time_program_arbitrator_request') }}
+
+          valeur_souhaitee: >-
+            {% if not is_enabled %}
+              {{ disable_request }}
+            {% elif doit_etre_on %}
+              {{ target_on_state }}
+            {% else %}
+              {{ target_off_state }}
+            {% endif %}
+
+      # {{ target_on_state if doit_etre_on else target_off_state }}
+
+      # On n'agit que si l'état actuel diffère de la valeur souhaitée.
+      - condition: template
+        value_template: >
+          {{ etat_actuel != valeur_souhaitee }}
+
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.prefix_time_program_arbitrator_request
+        data:
+          value: "{{ valeur_souhaitee }}"
+
+    mode: single
+

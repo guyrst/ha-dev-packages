@@ -1,0 +1,21 @@
+
+scene:
+  - name: "prefix_manual_mode_scene_mode_en_veille"
+    id: "prefix_manual_mode_scene_mode_en_veille"
+    entities:
+      automation.prefix_manual_mode_request_timer_expired: "off"
+      automation.prefix_manual_mode_engine: "off"
+      automation.prefix_manual_mode_state_change_watcher: "off"
+      input_select.prefix_manual_mode_selection: "disable"
+
+
+
+
+  - name: "prefix_manual_mode_scene_mode_actif"
+    id: "prefix_manual_mode_scene_mode_actif"
+    entities:
+      automation.prefix_manual_mode_request_timer_expired: "on"
+      automation.prefix_manual_mode_engine: "on"
+      automation.prefix_manual_mode_state_change_watcher: "on"
+
+

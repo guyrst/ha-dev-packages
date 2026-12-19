@@ -1,0 +1,29 @@
+template:
+  - sensor: 
+      - name: prefix_arbitrator_request_change
+        unique_id: "prefix_arbitrator_request_change"
+        state: >-
+          {% set prefix = 'input_text.prefix_' %}
+          {% set suffix = '_arbitrator_request' %}
+          {% set ns = namespace(states=[]) %}
+
+          {% for entity in states.input_text %}
+            {% if entity.entity_id.startswith(prefix)
+                  and entity.entity_id.endswith(suffix) %}
+              {% set ns.states = ns.states + [
+                entity.state
+              ] %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.states | sort | join('|')}}
+
+      - name: prefix_target_state
+        unique_id: prefix_target_state
+        state: >
+          {{ states(states('input_text.prefix_target'))}}
+
+      - name: prefix_arbitrator_sub_function_visibility
+        unique_id: prefix_arbitrator_sub_function_visibility
+        state: >
+          {{ 'prefix_'~states('input_select.prefix_arbitrator_sub_function') }}
+

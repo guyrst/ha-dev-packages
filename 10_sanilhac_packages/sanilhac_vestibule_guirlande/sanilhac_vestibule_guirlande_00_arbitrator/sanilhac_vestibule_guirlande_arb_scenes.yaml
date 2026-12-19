@@ -1,0 +1,34 @@
+
+scene:
+  # - name: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_enabled"
+  #   id: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_enabled"
+  #   entities:
+  #     automation.sanilhac_vestibule_guirlande_arbitrator_engine: "on"
+
+  # - name: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_disabled"
+  #   id: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_disabled"
+  #   entities:
+  #     automation.sanilhac_vestibule_guirlande_arbitrator_engine: "off"
+
+  # - name: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_parameters"
+  #   id: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_parameters"
+  #   entities:
+  #     input_text.ha_wide_displayer_01: "sanilhac_vestibule_guirlande"
+  #     input_text.ha_wide_displayer_02: "switch.sanilhac_vestibule_guirlande"
+
+  # - name: "sanilhac_vestibule_guirlande_arbitrator_scene_force_on"
+  #   id: "sanilhac_vestibule_guirlande_arbitrator_scene_force_on"
+
+  - name: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_en_veille"
+    id: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_en_veille"
+    entities:
+      input_boolean.sanilhac_vestibule_guirlande_arbitrator_enabled: "off"
+      automation.sanilhac_vestibule_guirlande_arbitrator_engine: "off"
+      automation.sanilhac_vestibule_guirlande_arbitrator_state_change_watcher: "off"
+      input_text.sanilhac_vestibule_guirlande_arbitrator_request: "0_disable"
+
+  - name: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_actif"
+    id: "sanilhac_vestibule_guirlande_arbitrator_scene_mode_actif"
+    entities:
+      input_boolean.sanilhac_vestibule_guirlande_arbitrator_enabled: "on"
+      automation.sanilhac_vestibule_guirlande_arbitrator_engine: "on"

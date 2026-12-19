@@ -1,0 +1,62 @@
+automation:
+  alias: "prefix_shedding_execution_engine"
+  id: "prefix_shedding_execution_engine"
+  mode: single
+  description: >
+    application du délestage
+  triggers:
+    - trigger: state
+      entity_id: input_select.prefix_shedding_state_machine
+      to: "shed"
+    - trigger: state
+      entity_id: input_select.prefix_shedding_state_machine
+      to: "idle"
+  conditions:
+    - condition: state
+      entity_id: input_boolean.prefix_shedding_enabled
+      state: "on" 
+  actions:
+    - variables:
+        from_to_state: >
+          {{trigger.from_state.state}}_to_{{trigger.to_state.state}}
+        on_state_request: >
+          {{states('input_text.prefix_shedding_request_on_state')}} 
+        off_state_request: >
+          {{states('input_text.prefix_shedding_request_off_state')}} 
+        disable_state_request: >
+          {{states('input_text.prefix_shedding_request_disable_state')}}                   
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: >
+                {{ from_to_state == "shedding_arbitration_to_shed"}}
+          sequence:
+            - action: input_text.set_value
+              target:
+                entity_id: input_text.prefix_shedding_arbitrator_request
+              data:
+                value: "{{on_state_request}}"
+        - conditions:
+            - condition: template
+              value_template: >
+                {{ from_to_state == "shed_to_idle"}}                
+          sequence:
+            - action: input_text.set_value
+              target:
+                entity_id: input_text.prefix_shedding_arbitrator_request
+              data:
+                value: "{{off_state_request}}"
+
+      default:
+        - action: system_log.write
+          data:
+            level: error
+            logger: pkg.prefix
+            message: >-
+              {%- set attrs = trigger.to_state.attributes if trigger.to_state is defined and trigger.to_state.attributes is defined else {} -%}
+              {%- set ent = trigger.entity_id.split('.')[1] | replace('prefix_', '...') if trigger.entity_id is defined else 'n/a' -%}
+              {%- set old_s = trigger.from_state.state if trigger.from_state is defined and trigger.from_state is not none else 'n/a' -%}
+              {%- set new_s = trigger.to_state.state if trigger.to_state is defined and trigger.to_state is not none else 'n/a' -%}
+              {%- set attr_txt = attrs if attrs | length > 0 else 'none' -%}
+              {{ this.attributes.id | replace('prefix_', '...') }}:| - entity: {{ ent }} | - from: {{ old_s }} | - to: {{ new_s }} | - attrs: {{ attr_txt }}
+

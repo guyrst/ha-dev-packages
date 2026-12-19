@@ -1,0 +1,65 @@
+input_text:
+  sanilhac_buanderie_chauffe_eau_arbitrator_test_01_arbitrator_request:
+    name: sanilhac_buanderie_chauffe_eau_arbitrator_test_01_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  sanilhac_buanderie_chauffe_eau_arbitrator_test_02_arbitrator_request:
+    name: sanilhac_buanderie_chauffe_eau_arbitrator_test_02_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    initial: "0_disable"
+
+  sanilhac_buanderie_chauffe_eau_arbitrator_fallback_arbitrator_request:
+    name: sanilhac_buanderie_chauffe_eau_arbitrator_fallback_arbitrator_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_chauffe_eau_arbitrator_winning_request:
+    name: sanilhac_buanderie_chauffe_eau_arbitrator_winning_request
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+  sanilhac_buanderie_chauffe_eau_target:
+    name: sanilhac_buanderie_chauffe_eau_target
+    icon: mdi:text-box
+    max: 255
+    mode: text
+    #initial: "switch.sanilhac_buanderie_chauffe_eau"
+
+  sanilhac_buanderie_chauffe_eau_target_friendly_name:
+    name: sanilhac_buanderie_chauffe_eau_target_friendly_name
+    icon: mdi:text-box
+    max: 255
+    mode: text
+
+
+
+input_boolean:
+    sanilhac_buanderie_chauffe_eau_arbitrator_synchro:
+      name: sanilhac_buanderie_chauffe_eau_arbitrator_synchro
+      
+    sanilhac_buanderie_chauffe_eau_arbitrator_enabled:
+      name: sanilhac_buanderie_chauffe_eau_arbitrator_enabled
+
+    sanilhac_buanderie_chauffe_eau_arbitrator_entities_visibility:
+      name: sanilhac_buanderie_chauffe_eau_arbitrator_entities_visibility
+      icon: mdi:eye 
+      initial: off
+
+
+
+input_select:
+  sanilhac_buanderie_chauffe_eau_arbitrator_sub_function:
+    name: "sanilhac_buanderie_chauffe_eau_arbitrator_sub_function"
+    icon: mdi:format-list-bulleted
+    options:
+      - "none"
+    initial: "none"
+
+

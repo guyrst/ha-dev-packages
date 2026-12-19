@@ -1,76 +1,76 @@
-# =====================================================================
-# Rôle du package : Hub d'arbitrage et de synchronisation
-# Ce module centralise les demandes de différents packages complémentaires
-# pour piloter une entité cible unique via un système de priorités.
-# =====================================================================
+# # =====================================================================
+# # Rôle du package : Hub d'arbitrage et de synchronisation
+# # Ce module centralise les demandes de différents packages complémentaires
+# # pour piloter une entité cible unique via un système de priorités.
+# # =====================================================================
 
 
-#
-# ces entités sont destinées au test local de l'engine
-#
-input_text:
-  sanilhac_chambre_2_volet_arbitrator_test_01_arbitrator_request:
-    name: sanilhac_chambre_2_volet_arbitrator_test_01_arbitrator_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
-    initial: "0_disable"
+# #
+# # ces entités sont destinées au test local de l'engine
+# #
+# input_text:
+#   sanilhac_chambre_2_volet_arbitrator_test_01_arbitrator_request:
+#     name: sanilhac_chambre_2_volet_arbitrator_test_01_arbitrator_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
+#     initial: "0_disable"
 
-  sanilhac_chambre_2_volet_arbitrator_test_02_arbitrator_request:
-    name: sanilhac_chambre_2_volet_arbitrator_test_02_arbitrator_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
-    initial: "0_disable"
+#   sanilhac_chambre_2_volet_arbitrator_test_02_arbitrator_request:
+#     name: sanilhac_chambre_2_volet_arbitrator_test_02_arbitrator_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
+#     initial: "0_disable"
 
-  sanilhac_chambre_2_volet_arbitrator_fallback_arbitrator_request:
-    name: sanilhac_chambre_2_volet_arbitrator_fallback_arbitrator_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
+#   sanilhac_chambre_2_volet_arbitrator_fallback_arbitrator_request:
+#     name: sanilhac_chambre_2_volet_arbitrator_fallback_arbitrator_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
 
-  sanilhac_chambre_2_volet_arbitrator_winning_request:
-    name: sanilhac_chambre_2_volet_arbitrator_winning_request
-    icon: mdi:text-box
-    max: 255
-    mode: text
+#   sanilhac_chambre_2_volet_arbitrator_winning_request:
+#     name: sanilhac_chambre_2_volet_arbitrator_winning_request
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
 
-  # sanilhac_chambre_2_volet_arbitrator_force_mode_1_request:
-  #   name: sanilhac_chambre_2_volet_arbitrator_force_mode_1_request
-  #   icon: mdi:text-box
-  #   max: 255
-  #   mode: text
+#   # sanilhac_chambre_2_volet_arbitrator_force_mode_1_request:
+#   #   name: sanilhac_chambre_2_volet_arbitrator_force_mode_1_request
+#   #   icon: mdi:text-box
+#   #   max: 255
+#   #   mode: text
 
-  # sanilhac_chambre_2_volet_arbitrator_force_mode_2_request:
-  #   name: sanilhac_chambre_2_volet_arbitrator_force_mode_2_request
-  #   icon: mdi:text-box
-  #   max: 255
-  #   mode: text
-
-
-  # sanilhac_chambre_2_volet_arbitrator_force_mode_3_request:
-  #   name: sanilhac_chambre_2_volet_arbitrator_force_mode_3_request
-  #   icon: mdi:text-box
-  #   max: 255
-  #   mode: text
+#   # sanilhac_chambre_2_volet_arbitrator_force_mode_2_request:
+#   #   name: sanilhac_chambre_2_volet_arbitrator_force_mode_2_request
+#   #   icon: mdi:text-box
+#   #   max: 255
+#   #   mode: text
 
 
+#   # sanilhac_chambre_2_volet_arbitrator_force_mode_3_request:
+#   #   name: sanilhac_chambre_2_volet_arbitrator_force_mode_3_request
+#   #   icon: mdi:text-box
+#   #   max: 255
+#   #   mode: text
 
-#
-# entité cible de l'arbitrage
-#
-  sanilhac_chambre_2_volet_target:
-    name: sanilhac_chambre_2_volet_target
-    icon: mdi:text-box
-    max: 255
-    mode: text
-    #initial: "switch.sanilhac_chambre_2_volet"
 
-  sanilhac_chambre_2_volet_target_friendly_name:
-    name: sanilhac_chambre_2_volet_target_friendly_name
-    icon: mdi:text-box
-    max: 255
-    mode: text
+
+# #
+# # entité cible de l'arbitrage
+# #
+#   sanilhac_chambre_2_volet_target:
+#     name: sanilhac_chambre_2_volet_target
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
+#     #initial: "switch.sanilhac_chambre_2_volet"
+
+#   sanilhac_chambre_2_volet_target_friendly_name:
+#     name: sanilhac_chambre_2_volet_target_friendly_name
+#     icon: mdi:text-box
+#     max: 255
+#     mode: text
 
   # sanilhac_chambre_2_volet_target_current_sensor:
   #   name: sanilhac_chambre_2_volet_target_current_sensor
@@ -86,57 +86,57 @@ input_text:
 
 
 
-input_boolean:
-    sanilhac_chambre_2_volet_arbitrator_synchro:
-      name: sanilhac_chambre_2_volet_arbitrator_synchro
+# input_boolean:
+#     sanilhac_chambre_2_volet_arbitrator_synchro:
+#       name: sanilhac_chambre_2_volet_arbitrator_synchro
       
-    sanilhac_chambre_2_volet_arbitrator_enabled:
-      name: sanilhac_chambre_2_volet_arbitrator_enabled
+#     sanilhac_chambre_2_volet_arbitrator_enabled:
+#       name: sanilhac_chambre_2_volet_arbitrator_enabled
 
-    sanilhac_chambre_2_volet_arbitrator_entities_visibility:
-      name: sanilhac_chambre_2_volet_arbitrator_entities_visibility
-      icon: mdi:eye 
-      initial: off
-
-
-template:
-  - sensor: 
-      - name: sanilhac_chambre_2_volet_arbitrator_request_change
-        unique_id: "sanilhac_chambre_2_volet_arbitrator_request_change"
-        state: >-
-          {% set sanilhac_chambre_2_volet = 'input_text.sanilhac_chambre_2_volet_' %}
-          {% set suffix = '_arbitrator_request' %}
-          {% set ns = namespace(states=[]) %}
-
-          {% for entity in states.input_text %}
-            {% if entity.entity_id.startswith(sanilhac_chambre_2_volet)
-                  and entity.entity_id.endswith(suffix) %}
-              {% set ns.states = ns.states + [
-                entity.state
-              ] %}
-            {% endif %}
-          {% endfor %}
-          {{ ns.states | sort | join('|')}}
-
-      - name: sanilhac_chambre_2_volet_target_state
-        unique_id: sanilhac_chambre_2_volet_target_state
-        state: >
-          {{ states(states('input_text.sanilhac_chambre_2_volet_target'))}}
-
-      - name: sanilhac_chambre_2_volet_arbitrator_sub_function_visibility
-        unique_id: sanilhac_chambre_2_volet_arbitrator_sub_function_visibility
-        state: >
-          {{ 'sanilhac_chambre_2_volet_'~states('input_select.sanilhac_chambre_2_volet_arbitrator_sub_function') }}
+#     sanilhac_chambre_2_volet_arbitrator_entities_visibility:
+#       name: sanilhac_chambre_2_volet_arbitrator_entities_visibility
+#       icon: mdi:eye 
+#       initial: off
 
 
+# template:
+#   - sensor: 
+#       - name: sanilhac_chambre_2_volet_arbitrator_request_change
+#         unique_id: "sanilhac_chambre_2_volet_arbitrator_request_change"
+#         state: >-
+#           {% set sanilhac_chambre_2_volet = 'input_text.sanilhac_chambre_2_volet_' %}
+#           {% set suffix = '_arbitrator_request' %}
+#           {% set ns = namespace(states=[]) %}
 
-input_select:
-  sanilhac_chambre_2_volet_arbitrator_sub_function:
-    name: "sanilhac_chambre_2_volet_arbitrator_sub_function"
-    icon: mdi:format-list-bulleted
-    options:
-      - "none"
-    initial: "none"
+#           {% for entity in states.input_text %}
+#             {% if entity.entity_id.startswith(sanilhac_chambre_2_volet)
+#                   and entity.entity_id.endswith(suffix) %}
+#               {% set ns.states = ns.states + [
+#                 entity.state
+#               ] %}
+#             {% endif %}
+#           {% endfor %}
+#           {{ ns.states | sort | join('|')}}
+
+#       - name: sanilhac_chambre_2_volet_target_state
+#         unique_id: sanilhac_chambre_2_volet_target_state
+#         state: >
+#           {{ states(states('input_text.sanilhac_chambre_2_volet_target'))}}
+
+#       - name: sanilhac_chambre_2_volet_arbitrator_sub_function_visibility
+#         unique_id: sanilhac_chambre_2_volet_arbitrator_sub_function_visibility
+#         state: >
+#           {{ 'sanilhac_chambre_2_volet_'~states('input_select.sanilhac_chambre_2_volet_arbitrator_sub_function') }}
+
+
+
+# input_select:
+#   sanilhac_chambre_2_volet_arbitrator_sub_function:
+#     name: "sanilhac_chambre_2_volet_arbitrator_sub_function"
+#     icon: mdi:format-list-bulleted
+#     options:
+#       - "none"
+#     initial: "none"
 
 
 

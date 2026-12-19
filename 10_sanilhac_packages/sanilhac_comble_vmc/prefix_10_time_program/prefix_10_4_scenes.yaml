@@ -1,0 +1,33 @@
+scene:
+  - name: "prefix_time_program_scene_mode_enabled"
+    id: "prefix_time_program_scene_mode_enabled"
+    entities:
+      automation.prefix_time_program: "on"
+      input_boolean.prefix_time_program_enabled: "on"
+
+  - name: "prefix_time_program_scene_mode_disabled"
+    id: "prefix_time_program_scene_mode_disabled"
+    entities:
+      automation.prefix_time_program: "off"
+      input_boolean.prefix_time_program_enabled: "off"
+      input_text.prefix_time_program_time_program_request: "0_disable"
+
+  - name: "prefix_time_program_scene_mode_en_veille"
+    id: "prefix_time_program_scene_mode_en_veille"
+    entities:
+      input_boolean.prefix_time_program_enabled: "off"
+      automation.prefix_time_program_state_change_watcher: "off"
+      automation.prefix_time_program_engine: "off"
+      automation.prefix_time_program_time_list_setup: "off"
+      automation.prefix_time_program_disable_request: "off"
+      input_text.prefix_time_program_arbitrator_request: "0_disable"
+
+
+  
+  - name: "prefix_time_program_scene_mode_actif"
+    id: "prefix_time_program_scene_mode_actif"
+    entities:
+      input_boolean.prefix_time_program_enabled: "on"
+      automation.prefix_time_program_engine: "on"
+      automation.prefix_time_program_time_list_setup: "on"
+      automation.prefix_time_program_disable_request: "on"

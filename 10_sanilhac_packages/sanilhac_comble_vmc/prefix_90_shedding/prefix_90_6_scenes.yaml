@@ -1,0 +1,28 @@
+scene:
+  - name: "prefix_shedding_scene_mode_en_veille"
+    id: "prefix_shedding_scene_mode_en_veille"
+    entities:
+      automation.prefix_shedding_state_change_watcher: "off"
+      automation.prefix_shedding_idle_transition_process: "off"
+      automation.prefix_shedding_idle_transition_timer_abort: "off"
+      automation.prefix_shedding_idle_transition_timer_finish: "off"
+      automation.prefix_shedding_arbitration_transition: "off"
+      automation.prefix_shedding_shed_transition: "off"
+      automation.prefix_shedding_shed_transition_abort: "off"
+      automation.prefix_shedding_shed_transition_timer_finish: "off"
+      automation.prefix_shedding_execution_engine: "off"
+      input_boolean.prefix_shedding_enabled: "off"
+      input_text.prefix_shedding_arbitrator_request: "0_disable"
+
+  - name: "prefix_shedding_scene_mode_actif"
+    id: "prefix_shedding_scene_mode_actif"
+    entities:
+      automation.prefix_shedding_idle_transition_process: "on"
+      automation.prefix_shedding_idle_transition_timer_abort: "on"
+      automation.prefix_shedding_idle_transition_timer_finish: "on"
+      automation.prefix_shedding_arbitration_transition: "on"
+      automation.prefix_shedding_shed_transition: "on"
+      automation.prefix_shedding_shed_transition_abort: "on"
+      automation.prefix_shedding_shed_transition_timer_finish: "on"
+      automation.prefix_shedding_execution_engine: "on"
+      input_boolean.prefix_shedding_enabled: "on"

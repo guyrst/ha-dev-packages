@@ -1,0 +1,138 @@
+type: vertical-stack
+cards:
+  - type: heading
+    icon: ''
+    heading: 85 - manual_mode
+    heading_style: title
+    badges:
+      - type: button
+        icon: mdi:power
+        tap_action:
+          action: perform-action
+          perform_action: script.prefix_manual_mode_on
+          target: {}
+      - type: button
+        icon: mdi:power-plug-off-outline
+        tap_action:
+          action: perform-action
+          perform_action: script.prefix_manual_mode_off
+          target: {}
+      - type: button
+        icon: mdi:clock-check-outline
+        tap_action:
+          action: perform-action
+          perform_action: script.prefix_manual_mode_disable
+          target: {}
+      - type: button
+        icon: mdi:cog
+        tap_action:
+          action: perform-action
+          perform_action: input_boolean.toggle
+          target:
+            entity_id: input_boolean.prefix_manual_mode_entities_visibility
+  - type: custom:mod-card
+    visibility:
+      - condition: state
+        entity_id: input_boolean.prefix_manual_mode_entities_visibility
+        state:
+          - 'on'
+    style: |
+      ha-card {
+        border: 2px solid #4169E1;
+        background: rgba(76, 175, 80, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+      }
+    card:
+      type: vertical-stack
+      cards:
+        - type: heading
+          heading: 85-000 selecteur de marche manuelle
+          badges:
+            - entity: input_select.prefix_manual_mode_selection
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-005 package
+          badges:
+            - entity: sensor.prefix_manual_mode_package
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-010 on_request
+          badges:
+            - entity: input_text.prefix_manual_mode_request_on_state
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-020 off_request
+          badges:
+            - entity: input_text.prefix_manual_mode_request_off_state
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-030 disable_request
+          badges:
+            - entity: input_text.prefix_manual_mode_request_disable_state
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-040 mode on script
+          badges:
+            - entity: script.prefix_manual_mode_on
+              tap_action:
+                action: navigate
+                navigation_path: /config/script/trace/prefix_manual_mode_on
+        - type: heading
+          heading: 85-050 mode off script
+          badges:
+            - entity: script.prefix_manual_mode_off
+              tap_action:
+                action: navigate
+                navigation_path: /config/script/trace/prefix_manual_mode_off
+        - type: heading
+          heading: 85-060 mode disable script
+          badges:
+            - entity: script.prefix_manual_mode_disable
+              tap_action:
+                action: navigate
+                navigation_path: /config/script/trace/prefix_manual_mode_disable
+        - type: heading
+          heading: 85-070 request
+          badges:
+            - entity: input_text.prefix_manual_mode_arbitrator_request
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-080 timer
+          badges:
+            - entity: timer.prefix_manual_mode_request_timer
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-090 visibility
+          badges:
+            - entity: input_boolean.prefix_manual_mode_entities_visibility
+              tap_action:
+                action: more-info
+        - type: heading
+          heading: 85-100 timer expired
+          badges:
+            - entity: automation.prefix_manual_mode_request_timer_expired
+              tap_action:
+                action: navigate
+                navigation_path: /config/automation/trace/prefix_manual_mode_request_timer_expired
+        - type: heading
+          heading: 85-110 engine
+          badges:
+            - entity: automation.prefix_manual_mode_engine
+              tap_action:
+                action: navigate
+                navigation_path: /config/automation/trace/prefix_manual_mode_engine
+        - type: heading
+          heading: 85-120 state change watcher
+          badges:
+            - entity: automation.prefix_manual_mode_state_change_watcher
+              tap_action:
+                action: navigate
+                navigation_path: /config/automation/trace/prefix_manual_mode_state_change_watcher

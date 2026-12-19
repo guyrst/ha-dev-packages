@@ -1,0 +1,61 @@
+template:
+  - triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+    sensor:
+      - name: "prefix_test_zone_dti_sensor"
+        unique_id: prefix_test_zone_dti_sensor
+        state: >
+          {% set program = '[23:00,02:00,5_on],[03:00,03:00,5_off]' %}
+          {% set now_hm = now().strftime('%H:%M') %}
+          {% set normalized = program | replace('[', '') | replace(']', '') | replace(' ', '') %}
+          {% set parts = normalized.split(',') if normalized | trim != '' else [] %}
+          {% set valid_count = (parts | length) % 3 == 0 %}
+          {% set ns = namespace(consigne='0_disable') %}
+          {% if valid_count %}
+            {% for entry in parts | batch(3) %}
+              {% set debut = entry[0] %}
+              {% set fin = entry[1] %}
+              {% set consigne = entry[2] %}
+              {% if debut == fin %}
+                {% set match = (now_hm == debut) %}
+              {% elif debut > fin %}
+                {% set match = (now_hm >= debut or now_hm < fin) %}
+              {% else %}
+                {% set match = (debut <= now_hm < fin) %}
+              {% endif %}
+              {% if match %}
+                {% set ns.consigne = consigne %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {{ ns.consigne if valid_count else 'error_format' }}
+        attributes:
+          regle_active: >
+            {% set program = states('input_text.programme_horaire') %}
+            {% set now_hm = now().strftime('%H:%M') %}
+            {% set normalized = program | replace('[', '') | replace(']', '') | replace(' ', '') %}
+            {% set parts = normalized.split(',') if normalized | trim != '' else [] %}
+            {% set ns = namespace(regle_active='none') %}
+            {% if (parts | length) % 3 == 0 %}
+              {% for entry in parts | batch(3) %}
+                {% set debut = entry[0] %}
+                {% set fin = entry[1] %}
+                {% if debut == fin %}
+                  {% set match = (now_hm == debut) %}
+                {% elif debut > fin %}
+                  {% set match = (now_hm >= debut or now_hm < fin) %}
+                {% else %}
+                  {% set match = (debut <= now_hm < fin) %}
+                {% endif %}
+                {% if match %}
+                  {% set ns.regle_active = entry | join(',') %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+            {{ ns.regle_active }}
+          format_ok: >
+            {% set program = states('input_text.programme_horaire') %}
+            {% set normalized = program | replace('[', '') | replace(']', '') | replace(' ', '') %}
+            {% set parts = normalized.split(',') if normalized | trim != '' else [] %}
+            {{ (parts | length) % 3 == 0 }}
