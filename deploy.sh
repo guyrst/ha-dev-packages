@@ -1,0 +1,31 @@
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_chauffe_eau/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_guirlande
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_guirlande/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_buanderie_guirlande/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_chambre_2_volet
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_chambre_2_volet/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_chambre_2_volet/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_exterieur_salon_guirlande
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_exterieur_salon_guirlande/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_exterieur_salon_guirlande/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_mezzanine_pare_soleil
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_mezzanine_pare_soleil/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_mezzanine_pare_soleil/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_salon_volet
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_salon_volet/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_salon_volet/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_sdb1_chauffe_eau
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_sdb1_chauffe_eau/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_sdb1_chauffe_eau/import_directories_c.sh --execute
+
+cd /root/homeassistant/packages/10_sanilhac_packages/sanilhac_vestibule_guirlande
+chmod +x /root/homeassistant/packages/10_sanilhac_packages/sanilhac_vestibule_guirlande/import_directories_c.sh
+/root/homeassistant/packages/10_sanilhac_packages/sanilhac_vestibule_guirlande/import_directories_c.sh --execute

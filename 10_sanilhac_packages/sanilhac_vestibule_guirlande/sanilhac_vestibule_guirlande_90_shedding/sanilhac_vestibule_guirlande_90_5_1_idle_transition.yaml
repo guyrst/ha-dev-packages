@@ -1,0 +1,173 @@
+automation:
+  - alias: "sanilhac_vestibule_guirlande_shedding_idle_transition_process"
+    id: "sanilhac_vestibule_guirlande_shedding_idle_transition_process"
+    mode: restart
+    description: >
+      detection de dépassement
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.sanilhac_vestibule_guirlande_shedding_enabled
+          - sensor.sanilhac_vestibule_guirlande_shedding_threshold_live_load_factor
+
+      - trigger: homeassistant
+        event: start
+
+      # - trigger: time_pattern
+      #   minutes: "/1"
+      #   id: "time_pattern"
+
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sanilhac_vestibule_guirlande_shedding_enabled
+        state: "on" 
+      - condition: template
+        value_template: >
+          {{
+            states('input_select.sanilhac_vestibule_guirlande_shedding_state_machine') in ['idle']
+          }}
+      - condition: template
+        value_template: > 
+          {{
+            states('sensor.sanilhac_vestibule_guirlande_shedding_threshold_live_load_factor') | float(0)
+            >=
+            states('input_number.sanilhac_vestibule_guirlande_shedding_high_threshold') | float(0)
+          }}       
+      - condition: template
+        value_template: >
+          {{ states('sensor.sanilhac_vestibule_guirlande_shedding_load_sum_current') | float(0) >= 1 }}
+
+    actions:
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.sanilhac_vestibule_guirlande_shedding_sequence_id
+        data:
+          value : "{{this.attributes.id | default('NO_ID')}}"
+
+      - variables:
+          tempos:
+            80: [300, 500]
+            85: [150, 250]
+            90: [75, 125]
+            95: [30, 60]
+            100: [5, 30]
+            105: [0, 5]
+            110: [0, 0]
+            115: [0, 0]
+            120: [0, 0]
+            125: [0, 0]
+
+          load_factor: >
+            {{ states('sensor.sanilhac_vestibule_guirlande_shedding_threshold_live_load_factor') | int(0) }}
+
+          # timer_range: >
+          #   {{ tempos[load_factor | int] }}
+
+          delay_min: >
+            {{ tempos.get(load_factor | int, [0,0])[0] }}
+          delay_max: >
+            {{ tempos.get(load_factor | int, [0,0])[1] }}
+          delay_to_go: >
+            {{ range(delay_min | int, delay_max | int + 1) | random }}
+          duration_string: >
+            {% set s = delay_to_go | int %}
+              {{ "%02d:%02d:%02d" | format(
+                  s // 3600,
+                  (s % 3600) // 60,
+                  s % 60
+                ) }}
+
+
+
+      - action: timer.cancel
+        target:
+          entity_id: timer.sanilhac_vestibule_guirlande_shedding_idle_transition_timer
+
+      - action: timer.start
+        target:
+          entity_id: timer.sanilhac_vestibule_guirlande_shedding_idle_transition_timer
+        data:
+          duration: "{{ duration_string }}"
+
+
+          
+
+  - alias: sanilhac_vestibule_guirlande_shedding_idle_transition_timer_abort
+    id: "sanilhac_vestibule_guirlande_shedding_idle_transition_timer_abort"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id:
+          # - input_boolean.sanilhac_vestibule_guirlande_shedding_enabled
+          - sensor.sanilhac_vestibule_guirlande_shedding_threshold_live_load_factor
+
+      - trigger: homeassistant
+        event: start
+
+      # - trigger: time_pattern
+      #   minutes: "/1"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sanilhac_vestibule_guirlande_shedding_enabled
+        state: "on"
+
+      - condition: template
+        value_template: >
+          {{
+            states('timer.sanilhac_vestibule_guirlande_shedding_idle_transition_timer') not in ['idle']
+          }}
+
+      - condition: template
+        value_template: > 
+          {{
+            states('sensor.sanilhac_vestibule_guirlande_shedding_threshold_live_load_factor') | float(0)
+            <
+            states('input_number.sanilhac_vestibule_guirlande_shedding_high_threshold') | float(0)
+          }}  
+
+      - condition: template
+        value_template: >
+          {{
+            states('input_select.sanilhac_vestibule_guirlande_shedding_state_machine') in ['idle']
+          }}
+      
+    actions:
+      - variables:
+          live_load_factor: >
+            {{states('sensor.sanilhac_vestibule_guirlande_shedding_threshold_live_load_factor') | float(0)}} 
+          source_log: >
+            {{this.attributes.id | replace('sanilhac_vestibule_guirlande'~'_','')}}
+      - action: timer.cancel
+        target:
+          entity_id: timer.sanilhac_vestibule_guirlande_shedding_idle_transition_timer
+
+  - alias: sanilhac_vestibule_guirlande_shedding_idle_transition_timer_finish
+    id: "sanilhac_vestibule_guirlande_shedding_idle_transition_timer_finish"
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.sanilhac_vestibule_guirlande_shedding_idle_transition_timer
+
+    conditions:
+      - condition: state
+        entity_id: input_select.sanilhac_vestibule_guirlande_shedding_state_machine
+        state: "idle"
+    actions:
+
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.sanilhac_vestibule_guirlande_shedding_state_machine
+        data:
+          option: "shedding_arbitration"
+
+
+
+
+timer:
+  sanilhac_vestibule_guirlande_shedding_idle_transition_timer:
+    name: "sanilhac_vestibule_guirlande_shedding_idle_transition_timer"
+    icon: mdi:timer-outline
+    duration: "01:00:00" # Valeur initiale (HH:MM:SS)
+    restore: true

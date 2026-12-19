@@ -1,8 +1,8 @@
 
-input_boolean:
-  sanilhac_buanderie_guirlande_detector_enabled:
-    name: "sanilhac_buanderie_guirlande_detector_enabled"
-    icon: mdi:check-circle-outline
+# input_boolean:
+#   sanilhac_buanderie_guirlande_detector_enabled:
+#     name: "sanilhac_buanderie_guirlande_detector_enabled"
+#     icon: mdi:check-circle-outline
 
 automation:
   - alias: sanilhac_buanderie_guirlande_detector_state_change_watcher
@@ -37,6 +37,8 @@ automation:
             {%- set new_s = trigger.to_state.state if trigger.to_state is defined and trigger.to_state is not none else 'n/a' -%}
             {%- set attr_txt = attrs if attrs | length > 0 else 'none' -%}
             {{ this.attributes.id | replace('sanilhac_buanderie_guirlande_', '...') }} | - entity: {{ ent }} | - from: {{ old_s }} | - to: {{ new_s }} | - attrs: {{ attr_txt }}
+
+
 
 
   - alias: sanilhac_buanderie_guirlande_detector_disable_request

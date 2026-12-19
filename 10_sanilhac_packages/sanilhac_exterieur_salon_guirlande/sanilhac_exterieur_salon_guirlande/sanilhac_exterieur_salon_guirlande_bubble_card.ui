@@ -1,0 +1,56 @@
+type: vertical-stack
+cards:
+  - type: custom:bubble-card
+    card_type: separator
+    name: Chauffe eau salle de bain N° 1
+  - type: custom:bubble-card
+    card_type: button
+    entity: input_text.sanilhac_exterieur_salon_guirlande_manual_mode_arbitrator_request
+    name: >
+      Requête en cours : {{
+      states('input_text.sanilhac_exterieur_salon_guirlande_manual_mode_arbitrator_request') }}
+    show_icon: true
+    show_name: true
+    sub_button:
+      main:
+        - entity: script.sanilhac_exterieur_salon_guirlande_manual_mode_on
+          icon: mdi:power
+          name: 'on'
+          show_name: true
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.sanilhac_exterieur_salon_guirlande_manual_mode_on
+            data: {}
+          show_icon: false
+        - entity: script.sanilhac_exterieur_salon_guirlande_manual_mode_off
+          icon: mdi:power-plug-off
+          name: 'off'
+          show_name: true
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.sanilhac_exterieur_salon_guirlande_manual_mode_off
+            data: {}
+          show_icon: false
+        - entity: script.sanilhac_exterieur_salon_guirlande_manual_mode_off
+          icon: mdi:clock-check-outline
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.sanilhac_exterieur_salon_guirlande_manual_mode_disable
+            data: {}
+          name: Disabled
+          show_name: true
+          show_icon: false
+        - entity: input_boolean.sanilhac_exterieur_salon_guirlande_manual_mode_entities_visibility
+          icon: mdi:cog
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.sanilhac_exterieur_salon_guirlande_manual_mode_entities_visibility
+            data: {}

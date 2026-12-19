@@ -3,12 +3,12 @@
 #     alias: sanilhac_buanderie_chauffe_eau_set_debug
 #     fields:
 #       sanilhac_buanderie_chauffe_eau:
-#         description: Préfixe à charger dans input_text.ha_wide_debug_sanilhac_buanderie_chauffe_eau
+#         description: Préfixe à charger dans input_text.ha_wide_debug_context
 #         example: shedding
 #       sequence:
 #         - action: input_text.set_value
 #           target:
-#             entity_id: input_text.ha_wide_debug_sanilhac_buanderie_chauffe_eau
+#             entity_id: input_text.ha_wide_debug_context
 #           data:
 #             value: >
 #               {% set raw = (sanilhac_buanderie_chauffe_eau | default('', true)) | string | trim %}

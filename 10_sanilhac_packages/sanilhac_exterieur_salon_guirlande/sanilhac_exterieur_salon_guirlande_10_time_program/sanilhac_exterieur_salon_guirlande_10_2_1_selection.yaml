@@ -3,33 +3,33 @@ input_select:
     name: "sanilhac_exterieur_salon_guirlande_time_program_set_selection" 
     icon: mdi:state-machine
     options:                  
-      - "program_set_01"         
-      - "program_set_02"             
-      - "program_set_03"    
-      - "program_set_04"                      
+      - "base_program"         
+      - "daily_program"             
+      - "vacancy_program"    
+      - "exeption_program"                      
 
 
 
 input_text:
-  sanilhac_exterieur_salon_guirlande_time_program_program_set_01:
+  sanilhac_exterieur_salon_guirlande_time_program_base_program:
     name: "liste 01"
     icon: mdi:clock-start
     max: 255
     mode: text
 
-  sanilhac_exterieur_salon_guirlande_time_program_program_set_02:
+  sanilhac_exterieur_salon_guirlande_time_program_daily_program:
     name: "liste 02"
     icon: mdi:clock-start
     max: 255
     mode: text
 
-  sanilhac_exterieur_salon_guirlande_time_program_program_set_03:
+  sanilhac_exterieur_salon_guirlande_time_program_vacancy_program:
     name: "liste 03"
     icon: mdi:clock-start
     max: 255
     mode: text
 
-  sanilhac_exterieur_salon_guirlande_time_program_program_set_04:
+  sanilhac_exterieur_salon_guirlande_time_program_exeption_program:
     name: "liste 04"
     icon: mdi:clock-start
     max: 255
@@ -50,10 +50,10 @@ automation:
         entity_id: input_select.sanilhac_exterieur_salon_guirlande_time_program_set_selection
       - trigger: state
         entity_id:
-          - input_text.sanilhac_exterieur_salon_guirlande_time_program_program_set_01
-          - input_text.sanilhac_exterieur_salon_guirlande_time_program_program_set_02   
-          - input_text.sanilhac_exterieur_salon_guirlande_time_program_program_set_03
-          - input_text.sanilhac_exterieur_salon_guirlande_time_program_program_set_04
+          - input_text.sanilhac_exterieur_salon_guirlande_time_program_base_program
+          - input_text.sanilhac_exterieur_salon_guirlande_time_program_daily_program   
+          - input_text.sanilhac_exterieur_salon_guirlande_time_program_vacancy_program
+          - input_text.sanilhac_exterieur_salon_guirlande_time_program_exeption_program
     condition: []
     action:
       - variables:

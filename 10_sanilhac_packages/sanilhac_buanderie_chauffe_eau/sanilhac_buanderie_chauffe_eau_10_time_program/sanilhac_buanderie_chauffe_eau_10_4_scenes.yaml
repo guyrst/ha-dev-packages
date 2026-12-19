@@ -10,4 +10,24 @@ scene:
     entities:
       automation.sanilhac_buanderie_chauffe_eau_time_program: "off"
       input_boolean.sanilhac_buanderie_chauffe_eau_time_program_enabled: "off"
+      input_text.sanilhac_buanderie_chauffe_eau_time_program_time_program_request: "0_disable"
+
+  - name: "sanilhac_buanderie_chauffe_eau_time_program_scene_mode_en_veille"
+    id: "sanilhac_buanderie_chauffe_eau_time_program_scene_mode_en_veille"
+    entities:
+      input_boolean.sanilhac_buanderie_chauffe_eau_time_program_enabled: "off"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_state_change_watcher: "off"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_engine: "off"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_time_list_setup: "off"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_disable_request: "off"
       input_text.sanilhac_buanderie_chauffe_eau_time_program_arbitrator_request: "0_disable"
+
+
+  
+  - name: "sanilhac_buanderie_chauffe_eau_time_program_scene_mode_actif"
+    id: "sanilhac_buanderie_chauffe_eau_time_program_scene_mode_actif"
+    entities:
+      input_boolean.sanilhac_buanderie_chauffe_eau_time_program_enabled: "on"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_engine: "on"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_time_list_setup: "on"
+      automation.sanilhac_buanderie_chauffe_eau_time_program_disable_request: "on"

@@ -1,0 +1,43 @@
+input_select:
+  sanilhac_buanderie_guirlande_log_level:
+    name: "sanilhac_buanderie_guirlande_log_level"
+    icon: mdi:file-document-outline
+    initial: "warning"
+    options:
+      - "debug"
+      - "info"
+      - "warning"
+      - "error"
+      - "critical"
+
+      
+automation:
+  - alias: "sanilhac_buanderie_guirlande_log_level_engine"
+    id: "sanilhac_buanderie_guirlande_log_level_engine"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_select.sanilhac_buanderie_guirlande_log_level
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.to_state.state in ['debug', 'info', 'warning', 'error', 'critical'] }}
+    actions:
+      - action: logger.set_level
+        data:
+          pkg.sanilhac_buanderie_guirlande: "{{ trigger.to_state.state }}"
+
+homeassistant:
+  customize:
+    input_select.sanilhac_buanderie_guirlande_log_level:
+      friendly_name: "log_level"
+      # package_order: 110
+      # package_chapter: "00 arbitrator"
+      card_order: "00.0000"
+
+    automation.sanilhac_buanderie_guirlande_log_level_engine:
+      friendly_name: "log_level - engine"
+      # package_order: 120
+      # package_chapter: "00 arbitrator"
+      # card_ui: "render_navigate"
+      card_order: "00.0010"

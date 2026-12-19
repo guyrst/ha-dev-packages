@@ -60,16 +60,16 @@ automation:
                 data:
                   value: "{{ off_request }}"
 
-        default:
-          - action: system_log.write
-            data:
-              level: warning
-              logger: pkg.prefix
-              message: >-
-                NO_TRANSITION |
-                trigger_id: {{ trigger.id | default('none') }} |
-                sensor_ent: {{ sensor_ent }} |
-                sensor_val: {{ sensor_val }} |
-                etat_actuel: {{ etat_actuel }} |
-                on_request: {{ on_request }} |
-                off_request: {{ off_request }}
+        # default:
+        #   - action: system_log.write
+        #     data:
+        #       level: warning
+        #       logger: pkg.prefix
+        #       message: >-
+        #         NO_TRANSITION |
+        #         trigger_id: {{ trigger.id | default('none') }} |
+        #         sensor_ent: {{ sensor_ent }} |
+        #         sensor_val: {{ sensor_val }} |
+        #         etat_actuel: {{ etat_actuel }} |
+        #         on_request: {{ on_request }} |
+        #         off_request: {{ off_request }}

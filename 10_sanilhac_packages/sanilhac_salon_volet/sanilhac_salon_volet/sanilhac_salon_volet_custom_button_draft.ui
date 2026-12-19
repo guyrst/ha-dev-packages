@@ -19,7 +19,8 @@ cards:
       target_entity_state: >
         [[[
           return states[variables.target_entity]?.state ?? 'none';
-        ]]]      
+        ]]]
+              
     tap_action:
       action: none
     triggers_update:

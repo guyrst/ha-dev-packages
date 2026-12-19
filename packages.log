@@ -1,0 +1,2 @@
+[sh: %(%Y-%m-%d %H:%M:%S)T] [%s] %s\n: invalid format
+[sh: %(%Y-%m-%d %H:%M:%S)T] [%s] %s\n: invalid format
